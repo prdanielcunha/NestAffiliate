@@ -65,3 +65,11 @@ describe('Unified evidence',()=>{
   expect(calculateEuropeScore(a).coverage).toBe(0);
  });
 });
+
+it('joins verified manual and provider observations for the same ad without claiming a price',()=>{
+ const manual=makeEvidence(base);
+ const meta=metaObservationEvidence({source:'META_AD_LIBRARY',adId:manual.adId,queriedCountry:'PT',observedAt:'2026-12-17T00:00:00Z'},'q_12345')!;
+ const groups=groupOffers([meta,manual]);
+ expect(groups).toHaveLength(1);expect(groups[0]?.title).toBe(manual.title);expect(groups[0]?.adIds).toHaveLength(1);
+ expect(groups[0]?.countries).toContain('PT');expect(meta.price).toBeNull();
+});

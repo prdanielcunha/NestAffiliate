@@ -56,12 +56,16 @@ export function makeEvidence(input:Omit<Evidence,'sourceUrl'|'source'|'domain'> 
 }
 export function groupOffers(rows:Evidence[]){
   const groups=new Map<string,Evidence[]>();
+  const verifiedKeys=new Map<string,Set<string>>();
+  const domainKey=(row:Evidence)=>JSON.stringify([normalizeTitle(row.advertiser),row.domain,normalizeTitle(row.title)]);
+  for(const row of rows)if(row.domain&&row.source==='MANUAL'){const keys=verifiedKeys.get(row.adId)??new Set<string>();keys.add(domainKey(row));verifiedKeys.set(row.adId,keys);}
   for(const row of rows){
-    // Conservative exact grouping. No domain => do not merge different ad IDs automatically.
-    const key=JSON.stringify(row.domain?[normalizeTitle(row.advertiser),row.domain,normalizeTitle(row.title)]:['ad',row.adId]);
+    // Join by exact ad ID only when the manual association is unambiguous.
+    const candidates=verifiedKeys.get(row.adId);
+    const key=candidates?.size===1?[...candidates][0]!:row.domain?domainKey(row):JSON.stringify(['ad',row.adId]);
     const current=groups.get(key)??[];current.push(row);groups.set(key,current);
   }
-  return [...groups.entries()].map(([key,observations])=>({key,title:observations[0]!.title,advertiser:observations[0]!.advertiser,adIds:[...new Set(observations.map(x=>x.adId))],countries:[...new Set(observations.map(x=>x.country))],observations}));
+  return [...groups.entries()].map(([key,observations])=>({key,title:(observations.find(r=>r.source==='MANUAL')??observations[0]!).title,advertiser:(observations.find(r=>r.source==='MANUAL')??observations[0]!).advertiser,adIds:[...new Set(observations.map(x=>x.adId))],countries:[...new Set(observations.map(x=>x.country))],observations}));
 }
 export type FinancialInput={priceEUR:number;fx:number;vatPercent:number;feePercent:number;feeFixedEUR:number;refundPercent:number;variableBRL:number;productionBRL:number;mediaBRL:number;sales:number;vatAlreadyDeducted:boolean};
 export function simulateEurope(i:FinancialInput){
