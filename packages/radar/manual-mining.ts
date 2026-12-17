@@ -19,3 +19,17 @@ export function summarizeResearch(rows:readonly ResearchObservation[],destinatio
  const distinct=new Set(offers.map(r=>JSON.stringify([r.seller,r.offerKey])));
  return {observations:items.length,distinctOffers:distinct.size,sourceFamilies:[...new Set(offers.map(r=>r.source))],negativeQueries:items.filter(r=>r.outcome==='NO_RESULTS').length,incompleteQueries:items.filter(r=>r.outcome==='ERROR'||r.outcome==='TRUNCATED').length,commercialDemand:'UNVERIFIED' as const,paidLaunchAllowed:false as const};
 }
+
+export function parseResearchExport(raw:string):ResearchObservation[]{
+ if(raw.length>2_000_000)throw new Error('Import exceeds size limit');
+ const parsed:unknown=JSON.parse(raw);
+ if(!parsed||typeof parsed!=='object'||!('schema' in parsed)||parsed.schema!=='nestaffiliate.manual-research.v1'||!('observations' in parsed)||!Array.isArray(parsed.observations)||parsed.observations.length>1000)throw new Error('Invalid research export');
+ return parsed.observations.map((value:unknown)=>{
+  if(!value||typeof value!=='object')throw new Error('Invalid observation');
+  const v=value as Record<string,unknown>;
+  const get=(key:string)=>{if(typeof v[key]!=='string')throw new Error('Missing '+key);return v[key] as string;};
+  const optional=(key:string)=>typeof v[key]==='string'?v[key] as string:undefined;
+  if(v.priceMinor!==undefined&&typeof v.priceMinor!=='number')throw new Error('Invalid price');
+  return normalizeResearchObservation({id:get('id'),origin:get('origin'),destination:get('destination'),query:get('query'),source:get('source') as SourceFamily,url:get('url'),observedAt:get('observedAt'),outcome:get('outcome') as ResearchObservation['outcome'],offerKey:optional('offerKey'),seller:optional('seller'),title:optional('title'),priceMinor:v.priceMinor as number|undefined,currency:optional('currency'),note:get('note')});
+ });
+}
