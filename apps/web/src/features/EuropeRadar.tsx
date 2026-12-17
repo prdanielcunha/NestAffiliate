@@ -2,6 +2,7 @@ import {useEffect,useMemo,useState} from 'react';
 import {collection,doc,getDocs,limit,orderBy,query,setDoc} from 'firebase/firestore';
 import {COUNTRIES,DICTIONARY,WEIGHTS,calculateEuropeScore,groupOffers,makeEvidence,manualSearchUrl,simulateEurope,type Country,type Evidence,type Assessments,type Criterion,type FinancialInput} from '@nestaffiliate/radar';
 import {db} from '../lib/firebase';
+import {useAuth} from '../lib/auth';
 import './europe-radar.css';
 
 const LABELS:Record<Criterion,string>={foreignDemand:'Demanda exterior',persistence:'Persistência publicitária',creativeVariety:'Variedade de criativos',portugalDemand:'Procura em Portugal',portugalGap:'Lacuna competitiva PT',economics:'Economia unitária',execution:'Execução e qualidade'};
@@ -13,6 +14,10 @@ function downloadJson(value:unknown){
  const a=document.createElement('a');a.href=u;a.download='radar-europa.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
 }
 export function EuropeRadar({organizationId,actorId,editable}:{organizationId:string;actorId:string;editable:boolean}){
+ const {user,role}=useAuth();
+ const [apiState,setApiState]=useState('Não testada');
+ const [apiBusy,setApiBusy]=useState(false);
+ const [apiRows,setApiRows]=useState<Array<{adId:string;sourceUrl:string;advertiser:string|null;queriedCountry:string;euReach:number|null}>>([]);
  const [country,setCountry]=useState<Country>('ES');
  const [category,setCategory]=useState<keyof typeof DICTIONARY>('meals');
  const [term,setTerm]=useState('');
@@ -62,9 +67,25 @@ export function EuropeRadar({organizationId,actorId,editable}:{organizationId:st
  }
  const searchTerm=term.trim()||DICTIONARY[category][country][0];
  const link=searchTerm.length<=100?manualSearchUrl(country,searchTerm):null;
+ async function queryMeta(test:boolean){
+   if(!user||apiBusy||!link)return;
+   setApiBusy(true);setApiState('Consultando…');
+   try{
+     const response=await fetch('/api/v1/nestaffiliate/radar/'+(test?'integration/test':'search'),{method:'POST',headers:{Authorization:'Bearer '+await user.getIdToken(),'Content-Type':'application/json'},body:JSON.stringify({organizationId,country,term:searchTerm,status:'ALL'}),signal:AbortSignal.timeout(60000)});
+     const payload=await response.json();
+     if(!response.ok||payload.status!=='QUERY_SUCCEEDED'){
+       const labels:Record<string,string>={META_NOT_CONFIGURED:'Não configurada',META_TOKEN_INVALID_OR_EXPIRED:'Token inválido ou expirado',META_PERMISSION_REQUIRED:'Permissão insuficiente',META_RATE_LIMITED:'Limite Meta atingido',RADAR_DAILY_LIMIT:'Limite diário atingido',OPERATOR_REQUIRED:'Somente operador global autorizado',META_QUERY_OR_FIELD_UNSUPPORTED:'Parâmetro ou campo não suportado'};
+       setApiState(labels[String(payload.error)]??'Consulta indisponível');return;
+     }
+     if(!Array.isArray(payload.rows))throw new Error('INVALID_RESPONSE');
+     setApiRows(payload.rows);
+     setApiState('Consulta real bem-sucedida · '+payload.ads+' anúncios · '+(payload.truncated?'parcial':'completa')+(payload.ads===0?' · ausência de resultados não comprova ausência de mercado':' · revisão comercial necessária'));
+   }catch{setApiState('Backend indisponível ou consulta interrompida. Use o modo manual.');}
+   finally{setApiBusy(false)}
+ }
  return <section className="europe-radar">
   <header className="eu-heading"><div><span className="eu-kicker">INTELIGÊNCIA COMERCIAL · EUROPA</span><h1>Radar Europa</h1><p>Descubra em ES, FR e IT. Valide em Portugal antes de produzir.</p></div><button className="button secondary" onClick={()=>downloadJson({schemaVersion:1,source:'MANUAL',evidence:rows,assessments,financialScenario:finance,limitations:['Avaliações humanas; não representam vendas nem lucro comprovado.','Avaliações e cenário financeiro são mantidos nesta sessão.']})}>Exportar JSON</button></header>
-  <div className="eu-status" role="status"><strong>Pesquisa assistida</strong><span>API Meta não validada · {ready?'Nuvem disponível':'Nuvem não confirmada'}</span></div>
+  <div className="eu-status" role="status"><strong>Pesquisa assistida</strong><span>Meta: {apiState} · {ready?'Nuvem disponível':'Nuvem não confirmada'}</span></div>
   <div className="eu-metrics"><div><span>Ofertas agrupadas</span><strong>{offers.length}</strong></div><div><span>Anúncios distintos</span><strong>{new Set(rows.map(r=>r.adId)).size}</strong></div><div><span>Observações em PT</span><strong>{rows.filter(r=>r.country==='PT').length}</strong></div></div>
   {notice&&<p role="status" className="eu-notice">{notice}</p>}
   <section className="eu-panel"><h2>1. Minerar</h2><p>Abra a Biblioteca oficial. O país indica entrega, não origem do anunciante.</p>
@@ -72,6 +93,9 @@ export function EuropeRadar({organizationId,actorId,editable}:{organizationId:st
    <div className="eu-terms">{DICTIONARY[category][country].map(t=><button key={t} className="button secondary" onClick={()=>setTerm(t)}>{t}</button>)}</div>
    {link&&<a className="button primary" href={link} target="_blank" rel="noopener noreferrer">Pesquisar na Meta</a>}
    <a className="button secondary" href={manualSearchUrl('PT',DICTIONARY[category].PT[0])} target="_blank" rel="noopener noreferrer">Investigar Portugal</a>
+   {(role==='owner'||role==='admin')&&<button className="button secondary" disabled={!link||apiBusy} onClick={()=>void queryMeta(false)}>Consultar API oficial</button>}
+   <p role="status">{apiState}</p>
+   {apiRows.length>0&&<ul>{apiRows.map(a=><li key={a.adId}><a href={'https://www.facebook.com/ads/library/?id='+encodeURIComponent(a.adId)} target="_blank" rel="noopener noreferrer">{a.advertiser??'Anunciante não informado'} · {a.adId}</a> · {a.queriedCountry} · alcance UE {a.euReach??'indisponível'}</li>)}</ul>}
   </section>
   <section className="eu-panel"><h2>2. Registrar evidência</h2><p>Somente informações observadas. Deixe campos desconhecidos em branco.</p>
    <form onSubmit={add}><fieldset disabled={!editable||saving}><div className="eu-fields">
@@ -89,6 +113,6 @@ export function EuropeRadar({organizationId,actorId,editable}:{organizationId:st
    <label className="eu-checkbox"><input type="checkbox" checked={finance.vatAlreadyDeducted} onChange={e=>setFinance(old=>({...old,vatAlreadyDeducted:e.target.checked}))}/> IVA já considerado nas taxas</label></div>
    {result?<div className="eu-metrics"><div><span>Contribuição unitária</span><strong>{money(result.contribution)}</strong></div><div><span>CPA máximo</span><strong>{money(result.cpaMax)}</strong></div><div><span>Resultado estimado</span><strong>{money(result.result)}</strong></div><div><span>Zero vendas</span><strong>{money(result.zeroSales)}</strong></div></div>:<p>Preencha todos os valores válidos.</p>}
   </section>
-  <section className="eu-panel"><h2>5. Conectar a Meta</h2><p>Não configurado neste módulo. Nenhum token deve ser colado no navegador.</p><ol><li><a href="https://www.facebook.com/id" target="_blank" rel="noopener noreferrer">Confirmar identidade e localização</a></li><li><a href="https://www.facebook.com/ads/library/api" target="_blank" rel="noopener noreferrer">Solicitar acesso oficial</a></li><li><a href="https://developers.facebook.com/apps/" target="_blank" rel="noopener noreferrer">Criar aplicativo dedicado</a></li><li><a href="https://developers.facebook.com/tools/debug/" target="_blank" rel="noopener noreferrer">Verificar token no painel oficial</a></li><li>Configurar Secret Manager no backend e validar consultas ES/PT antes de ativar.</li></ol></section>
+  <section className="eu-panel"><h2>5. Conectar a Meta</h2><p>A conexão só é validada após uma consulta real. Nenhum token deve ser colado no navegador.</p><ol><li><a href="https://www.facebook.com/id" target="_blank" rel="noopener noreferrer">Confirmar identidade e localização</a></li><li><a href="https://www.facebook.com/ads/library/api" target="_blank" rel="noopener noreferrer">Solicitar acesso oficial</a></li><li><a href="https://developers.facebook.com/apps/" target="_blank" rel="noopener noreferrer">Criar aplicativo dedicado</a></li><li><a href="https://developers.facebook.com/tools/debug/" target="_blank" rel="noopener noreferrer">Verificar token no painel oficial</a></li><li>Configurar Secret Manager no backend e validar consultas ES/PT antes de ativar.</li></ol>{(role==='owner'||role==='admin')&&<button className="button primary" disabled={apiBusy||!link} onClick={()=>void queryMeta(true)}>Testar API no mercado selecionado</button>}<p role="status">{apiState}</p></section>
  </section>
 }
