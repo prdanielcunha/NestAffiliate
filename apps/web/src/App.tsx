@@ -60,6 +60,7 @@ import { loadLatestRadarV4Coverage, listRadarV4Research, listRadarV4Assessments,
 import { validateStoredProductReference } from './services/productReferenceRepository';
 import { OpportunityV4Panel, opportunityReasonLabel } from './features/OpportunityV4Panel';
 import { RadarDiscovery } from './features/RadarDiscovery';
+import { SeasonalCalendar } from './features/SeasonalCalendar';
 import { RadarComparisonBar, RadarResearchLibrary } from './features/RadarDecisionTools';
 import { radarOfferId, sortRadarOpportunities, useRadarWorkspace, type RadarSort } from './lib/radarWorkspace';
 import { RadarProductImage } from './features/RadarProductImage';
@@ -613,7 +614,7 @@ function Shell({ children, locale, setLocale }: { children: React.ReactNode; loc
     ['/', t('today')], ['/radar', t('radar')], ['/campaigns', t('campaigns')], ['/results', t('results')],
   ];
   const secondary: Array<[string, string]> = [
-    ['/library', t('library')], ['/boards', t('boards')], ['/connections', t('connections')],
+    ['/seasonal', locale==='pt-BR'?'Calendário comercial':locale==='es'?'Calendario comercial':'Seasonal calendar'], ['/library', t('library')], ['/boards', t('boards')], ['/connections', t('connections')],
     ['/video-studio', locale==='pt-BR'?'Vídeos · preparação':locale==='es'?'Vídeos · preparación':'Videos · preparation'], ['/prompt-studio', t('promptStudio')], ['/ai-cost', t('cost')], ['/settings', t('settings')], ['/workspace', t('workspace')], ['/help', t('help')],
   ];
 
@@ -3121,7 +3122,8 @@ export function App() {
       <SyncErrorBanner kind={store.syncError} onDismiss={store.clearSyncError} onRetry={store.retryPending} />
       <Routes>
         <Route path="/" element={<Today campaigns={store.campaigns} schedules={scheduleStore.schedules} agentReport={dailyAgentReport} organizationId={org} />} />
-        <Route path="/radar" element={<Radar addCampaign={store.add} organizationId={org} editable={editable} />} />
+        <Route path="/radar" element={<><NavLink className="button secondary" to="/seasonal">{locale==='pt-BR'?'Calendário comercial':locale==='es'?'Calendario comercial':'Seasonal calendar'}</NavLink><Radar addCampaign={store.add} organizationId={org} editable={editable} /></>} />
+        <Route path="/seasonal" element={<SeasonalCalendar />} />
         <Route path="/campaigns" element={<Campaigns campaigns={store.campaigns} />} />
         <Route path="/review/:id" element={<Review campaigns={store.campaigns} update={store.update} editable={editable} />} />
         <Route path="/publish/:id" element={<Publish campaigns={store.campaigns} update={store.update} preferences={preferenceStore.preferences} onSchedule={scheduleStore.add} completeSchedule={scheduleStore.complete} />} />
