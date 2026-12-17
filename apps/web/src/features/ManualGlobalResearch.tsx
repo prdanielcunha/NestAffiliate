@@ -1,5 +1,5 @@
 import {useState,type FormEvent} from 'react';
-import {normalizeResearchObservation,summarizeResearch,SOURCE_FAMILIES,type ResearchObservation,type SourceFamily} from '../../../../packages/radar/manual-mining';
+import {normalizeResearchObservation,summarizeResearch,parseResearchExport,SOURCE_FAMILIES,type ResearchObservation,type SourceFamily} from '../../../../packages/radar/manual-mining';
 import './seasonal-calendar.css';
 const markets=['PT','ES','IT','GR','FR','IE','HR','PL','RO','CZ','MX','BR','US','GB','CA','AU','DE','NL'];
 const names=new Intl.DisplayNames(['pt-BR'],{type:'region'});
@@ -19,6 +19,14 @@ export function ManualGlobalResearch(){
    setRows(old=>[...old,row]);e.currentTarget.reset();
   }catch{setError('Revise os campos, a identidade da oferta, o preço em unidades menores e o endereço HTTPS.');}
  }
+ async function importFile(file:File){
+  setError('');
+  try{
+   if(file.size>2_000_000)throw new Error('Too large');
+   const incoming=parseResearchExport(await file.text());
+   setRows(old=>{const ids=new Set(old.map(r=>r.id));return [...old,...incoming.filter(r=>{if(ids.has(r.id))return false;ids.add(r.id);return true;})]});
+  }catch{setError('Arquivo de pesquisa inválido ou maior que o limite permitido.');}
+ }
  function download(){
   const url=URL.createObjectURL(new Blob([JSON.stringify({schema:'nestaffiliate.manual-research.v1',observations:rows},null,2)],{type:'application/json'}));
   const a=document.createElement('a');a.href=url;a.download='nestaffiliate-research.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -36,7 +44,7 @@ export function ManualGlobalResearch(){
  <label className="research-note">Observação factual, limitações e contexto<textarea name="note" required rows={3}/></label>
  {error&&<p role="alert">{error}</p>}<button type="submit" disabled={!query.trim()}>Registrar evidência</button>
  </form>
- <div className="seasonal-controls"><button onClick={download} disabled={!rows.length}>Exportar pesquisa JSON</button><span>{rows.length} registros nesta sessão</span></div>
+ <div className="seasonal-controls"><button onClick={download} disabled={!rows.length}>Exportar pesquisa JSON</button><label>Importar pesquisa JSON<input type="file" accept=".json,application/json" onChange={e=>{const file=e.target.files?.[0];if(file)void importFile(file);e.target.value=''}}/></label><span>{rows.length} registros nesta sessão</span></div>
  <div className="seasonal-list">{rows.filter(r=>r.destination===destination).map(r=><article className="seasonal-detail" key={r.id}><h3>{r.title||r.query}</h3><p>{r.origin} → {r.destination} · {r.source} · {r.outcome}</p><p>{r.note}</p><a href={r.url} target="_blank" rel="noreferrer">Fonte observada</a><button onClick={()=>setRows(old=>old.filter(x=>x.id!==r.id))}>Remover registro</button></article>)}</div>
  </section>;
 }
