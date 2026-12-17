@@ -27,3 +27,5 @@
 .seasonal-grid .late{border-color:#dc2626}.seasonal-controls input[type=number]{width:100px}
 
 .manual-research-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;padding:16px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}.manual-research-form label{display:grid;gap:6px;font-size:13px}.manual-research-form input,.manual-research-form select,.manual-research-form textarea{width:100%;min-width:0;padding:10px;background:var(--surface);color:var(--text);border:1px solid var(--border-strong);border-radius:8px;font:inherit}.manual-research-form .research-note,.manual-research-form [role=alert]{grid-column:1/-1}.seasonal-controls a{color:var(--accent);text-decoration:underline;align-self:center}
+
+.manual-research-form fieldset{min-width:0;border:1px solid var(--border);padding:12px;border-radius:8px;max-height:260px;overflow:auto}.manual-research-form .dossier-evidence-choice{display:flex;align-items:center;gap:8px;margin:8px 0;overflow-wrap:anywhere}.manual-research-form .dossier-evidence-choice input{width:auto;flex:none}.seasonal-detail ul{padding-left:20px;line-height:1.7}
