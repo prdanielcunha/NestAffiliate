@@ -3127,7 +3127,7 @@ export function App() {
         <Route path="/radar" element={<><NavLink className="button secondary" to="/radar-europa">Radar Europa · produtos digitais</NavLink><NavLink className="button secondary" to="/seasonal">{locale==='pt-BR'?'Calendário comercial':locale==='es'?'Calendario comercial':'Seasonal calendar'}</NavLink><Radar addCampaign={store.add} organizationId={org} editable={editable} /></>} />
         <Route path="/radar-europa" element={<EuropeRadar key={org+":"+(auth.user?.uid??"")} organizationId={org} actorId={auth.user?.uid??""} editable={editable} />} />
         <Route path="/seasonal" element={<><NavLink className="button secondary" to="/global-research">{locale==='pt-BR'?'Mineração global':locale==='es'?'Investigación global':'Global research'}</NavLink><SeasonalCalendar /></>} />
-        <Route path="/global-research" element={<ManualGlobalResearch key={org+":"+(auth.user?.uid??"")} organizationId={org} />} />
+        <Route path="/global-research" element={<ManualGlobalResearch key={org+":"+(auth.user?.uid??"")} organizationId={org} actorId={auth.user?.uid??""} editable={editable} admin={auth.role==="owner"||auth.role==="admin"} />} />
         <Route path="/campaigns" element={<Campaigns campaigns={store.campaigns} />} />
         <Route path="/review/:id" element={<Review campaigns={store.campaigns} update={store.update} editable={editable} />} />
         <Route path="/publish/:id" element={<Publish campaigns={store.campaigns} update={store.update} preferences={preferenceStore.preferences} onSchedule={scheduleStore.add} completeSchedule={scheduleStore.complete} />} />
