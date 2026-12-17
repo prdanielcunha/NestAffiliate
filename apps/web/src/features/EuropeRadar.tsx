@@ -1,6 +1,6 @@
 import {useEffect,useMemo,useState} from 'react';
 import {collection,doc,getDocs,limit,orderBy,query,setDoc} from 'firebase/firestore';
-import {COUNTRIES,DICTIONARY,WEIGHTS,calculateEuropeScore,groupOffers,makeEvidence,manualSearchUrl,simulateEurope,type Country,type Evidence,type Assessments,type Criterion,type FinancialInput} from '@nestaffiliate/radar';
+import {COUNTRIES,DICTIONARY,WEIGHTS,calculateEuropeScore,groupOffers,makeEvidence,manualSearchUrl,simulateEurope,europeEvidenceCsv,buildEuropeBrief,PRODUCTION_STEPS,type Country,type Evidence,type Assessments,type Criterion,type FinancialInput} from '@nestaffiliate/radar';
 import {db} from '../lib/firebase';
 import {useAuth} from '../lib/auth';
 import './europe-radar.css';
@@ -9,10 +9,11 @@ const LABELS:Record<Criterion,string>={foreignDemand:'Demanda exterior',persiste
 const categories={meals:'Receitas e ementas',education:'Atividades educativas',planning:'Organização e planeamento',crafts:'Artesanato',general:'Produtos digitais'};
 const initialFinancial:FinancialInput={priceEUR:14.9,fx:6.1,vatPercent:0,feePercent:35,feeFixedEUR:0,refundPercent:0,variableBRL:0,productionBRL:0,mediaBRL:42,sales:0,vatAlreadyDeducted:false};
 const money=(v:number|null)=>v===null?'Indisponível':v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-function downloadJson(value:unknown){
- const u=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));
- const a=document.createElement('a');a.href=u;a.download='radar-europa.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
+function downloadFile(content:string,name:string,type:string){
+ const u=URL.createObjectURL(new Blob([content],{type}));
+ const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
 }
+function downloadJson(value:unknown){downloadFile(JSON.stringify(value,null,2),'radar-europa.json','application/json')}
 export function EuropeRadar({organizationId,actorId,editable}:{organizationId:string;actorId:string;editable:boolean}){
  const {user,role}=useAuth();
  const [apiState,setApiState]=useState('Não testada');
@@ -28,6 +29,20 @@ export function EuropeRadar({organizationId,actorId,editable}:{organizationId:st
  const [selected,setSelected]=useState('');
  const [assessments,setAssessments]=useState<Record<string,Assessments>>({});
  const [finance,setFinance]=useState(initialFinancial);
+ const [brief,setBrief]=useState({title:'',buyer:'',problem:'',differential:'',format:'Guia digital',priceEUR:14.9});
+ const [checklist,setChecklist]=useState<string[]>([]);
+ const [apiHistory,setApiHistory]=useState<Array<{id:string;country:string;term:string;state:string;ads?:number;createdAt:string}>>([]);
+ const [historyState,setHistoryState]=useState('Histórico ainda não consultado.');
+ async function refreshHistory(){
+  if(!user)return;
+  try{
+   const res=await fetch('/api/v1/nestaffiliate/radar/history?organizationId='+encodeURIComponent(organizationId),{headers:{Authorization:'Bearer '+await user.getIdToken()},signal:AbortSignal.timeout(15000)});
+   const body=await res.json();
+   if(!res.ok||!Array.isArray(body.queries))throw new Error('HISTORY_UNAVAILABLE');
+   setApiHistory(body.queries);setHistoryState('Até 30 consultas recentes.');
+  }catch{setHistoryState('Histórico indisponível no backend.');}
+ }
+ function exportBrief(){try{downloadFile(buildEuropeBrief(brief),'briefing-produto-pt.md','text/markdown')}catch{setNotice('Preencha os campos do briefing e um preço válido.')}}
  const offers=useMemo(()=>groupOffers(rows),[rows]);
  const offer=offers.find(o=>o.key===selected);
  const score=calculateEuropeScore(assessments[selected]??{},WEIGHTS,['Revisão de riscos, procura local e economia conservadora ainda não certificada']);
@@ -84,7 +99,7 @@ export function EuropeRadar({organizationId,actorId,editable}:{organizationId:st
    finally{setApiBusy(false)}
  }
  return <section className="europe-radar">
-  <header className="eu-heading"><div><span className="eu-kicker">INTELIGÊNCIA COMERCIAL · EUROPA</span><h1>Radar Europa</h1><p>Descubra em ES, FR e IT. Valide em Portugal antes de produzir.</p></div><button className="button secondary" onClick={()=>downloadJson({schemaVersion:1,source:'MANUAL',evidence:rows,assessments,financialScenario:finance,limitations:['Avaliações humanas; não representam vendas nem lucro comprovado.','Avaliações e cenário financeiro são mantidos nesta sessão.']})}>Exportar JSON</button></header>
+  <header className="eu-heading"><div><span className="eu-kicker">INTELIGÊNCIA COMERCIAL · EUROPA</span><h1>Radar Europa</h1><p>Descubra em ES, FR e IT. Valide em Portugal antes de produzir.</p></div><button className="button secondary" onClick={()=>downloadJson({schemaVersion:1,source:'MANUAL',evidence:rows,assessments,financialScenario:finance,productDraft:brief,productionChecklist:checklist,limitations:['Avaliações humanas; não representam vendas nem lucro comprovado.','Avaliações e cenário financeiro são mantidos nesta sessão.']})}>Exportar JSON</button><button className="button secondary" onClick={()=>downloadFile(europeEvidenceCsv(rows),'radar-europa.csv','text/csv;charset=utf-8')}>Exportar CSV</button></header>
   <div className="eu-status" role="status"><strong>Pesquisa assistida</strong><span>Meta: {apiState} · {ready?'Nuvem disponível':'Nuvem não confirmada'}</span></div>
   <div className="eu-metrics"><div><span>Ofertas agrupadas</span><strong>{offers.length}</strong></div><div><span>Anúncios distintos</span><strong>{new Set(rows.map(r=>r.adId)).size}</strong></div><div><span>Observações em PT</span><strong>{rows.filter(r=>r.country==='PT').length}</strong></div></div>
   {notice&&<p role="status" className="eu-notice">{notice}</p>}
@@ -113,6 +128,13 @@ export function EuropeRadar({organizationId,actorId,editable}:{organizationId:st
    <label className="eu-checkbox"><input type="checkbox" checked={finance.vatAlreadyDeducted} onChange={e=>setFinance(old=>({...old,vatAlreadyDeducted:e.target.checked}))}/> IVA já considerado nas taxas</label></div>
    {result?<div className="eu-metrics"><div><span>Contribuição unitária</span><strong>{money(result.contribution)}</strong></div><div><span>CPA máximo</span><strong>{money(result.cpaMax)}</strong></div><div><span>Resultado estimado</span><strong>{money(result.result)}</strong></div><div><span>Zero vendas</span><strong>{money(result.zeroSales)}</strong></div></div>:<p>Preencha todos os valores válidos.</p>}
   </section>
-  <section className="eu-panel"><h2>5. Conectar a Meta</h2><p>A conexão só é validada após uma consulta real. Nenhum token deve ser colado no navegador.</p><ol><li><a href="https://www.facebook.com/id" target="_blank" rel="noopener noreferrer">Confirmar identidade e localização</a></li><li><a href="https://www.facebook.com/ads/library/api" target="_blank" rel="noopener noreferrer">Solicitar acesso oficial</a></li><li><a href="https://developers.facebook.com/apps/" target="_blank" rel="noopener noreferrer">Criar aplicativo dedicado</a></li><li><a href="https://developers.facebook.com/tools/debug/" target="_blank" rel="noopener noreferrer">Verificar token no painel oficial</a></li><li>Configurar Secret Manager no backend e validar consultas ES/PT antes de ativar.</li></ol>{(role==='owner'||role==='admin')&&<button className="button primary" disabled={apiBusy||!link} onClick={()=>void queryMeta(true)}>Testar API no mercado selecionado</button>}<p role="status">{apiState}</p></section>
+  <section className="eu-panel"><h2>5. Histórico de pesquisas</h2><p>{historyState}</p><button className="button secondary" onClick={()=>void refreshHistory()}>Atualizar histórico</button>
+  {apiHistory.length>0&&<ul>{apiHistory.map(q=><li key={q.id}>{q.createdAt.slice(0,10)} · {q.country} · {q.term} · {q.state} · {q.ads??'indisponível'} anúncios</li>)}</ul>}</section>
+  <section className="eu-panel"><h2>6. Laboratório de produtos · rascunho</h2><p>Prepare uma hipótese original, sem declarar produto selecionado. Os dados deste laboratório ficam na sessão e na exportação JSON.</p>
+  {offer&&<button className="button secondary" disabled={!editable} onClick={()=>setBrief(old=>({...old,title:offer.title}))}>Usar título observado como referência provisória</button>}
+  <div className="eu-fields">{([['title','Título provisório'],['buyer','Comprador adulto'],['problem','Problema'],['differential','Diferencial original'],['format','Formato']] as const).map(([key,label])=><label key={key}>{label}<input disabled={!editable} value={brief[key]} maxLength={500} onChange={e=>setBrief(old=>({...old,[key]:e.target.value}))}/></label>)}<label>Preço experimental EUR<input disabled={!editable} type="number" min={0.01} step={0.01} value={brief.priceEUR} onChange={e=>setBrief(old=>({...old,priceEUR:e.target.valueAsNumber}))}/></label></div>
+  <p>Checklist de revisão humana ({checklist.length}/{PRODUCTION_STEPS.length})</p><div className="eu-fields">{PRODUCTION_STEPS.map(step=><label className="eu-checkbox" key={step}><input type="checkbox" disabled={!editable} checked={checklist.includes(step)} onChange={e=>setChecklist(old=>e.target.checked?[...old,step]:old.filter(x=>x!==step))}/>{step}</label>)}</div>
+  <button className="button secondary" onClick={exportBrief}>Exportar briefing e plano de campanha</button><p>Não publica campanhas nem configura checkout; a conformidade e o rastreamento precisam ser testados antes de vender.</p></section>
+  <section className="eu-panel"><h2>7. Conectar a Meta</h2><p>A conexão só é validada após uma consulta real. Nenhum token deve ser colado no navegador.</p><ol><li><a href="https://www.facebook.com/id" target="_blank" rel="noopener noreferrer">Confirmar identidade e localização</a></li><li><a href="https://www.facebook.com/ads/library/api" target="_blank" rel="noopener noreferrer">Solicitar acesso oficial</a></li><li><a href="https://developers.facebook.com/apps/" target="_blank" rel="noopener noreferrer">Criar aplicativo dedicado</a></li><li><a href="https://developers.facebook.com/tools/debug/" target="_blank" rel="noopener noreferrer">Verificar token no painel oficial</a></li><li>Configurar Secret Manager no backend e validar consultas ES/PT antes de ativar.</li></ol>{(role==='owner'||role==='admin')&&<button className="button primary" disabled={apiBusy||!link} onClick={()=>void queryMeta(true)}>Testar API no mercado selecionado</button>}<p role="status">{apiState}</p></section>
  </section>
 }
