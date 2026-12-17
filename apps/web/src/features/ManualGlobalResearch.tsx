@@ -1,16 +1,22 @@
 import {useState,type FormEvent} from 'react';
+import {collection,getDocs,limit,orderBy,query as firestoreQuery} from 'firebase/firestore';
+import {metaObservationEvidence,type Evidence} from '@nestaffiliate/radar';
+import {metaSignalsForResearch} from '../../../../packages/radar/meta-research-bridge';
+import {db} from '../lib/firebase';
 import {normalizeResearchObservation,summarizeResearch,parseResearchExport,SOURCE_FAMILIES,type ResearchObservation,type SourceFamily} from '../../../../packages/radar/manual-mining';
 import './seasonal-calendar.css';
 import {OfferDossierPanel} from './OfferDossierPanel';
 import {ConservativeMarginPanel} from './ConservativeMarginPanel';
 const markets=['PT','ES','IT','GR','FR','IE','HR','PL','RO','CZ','MX','BR','US','GB','CA','AU','DE','NL'];
 const names=new Intl.DisplayNames(['pt-BR'],{type:'region'});
-export function ManualGlobalResearch(){
+export function ManualGlobalResearch({organizationId}:{organizationId:string}){
  const [rows,setRows]=useState<ResearchObservation[]>([]);
  const [destination,setDestination]=useState('ES');
  const [outcome,setOutcome]=useState<ResearchObservation['outcome']>('OFFER');
  const [error,setError]=useState('');
  const [query,setQuery]=useState('');
+ const [importingMeta,setImportingMeta]=useState(false);
+ const [metaNotice,setMetaNotice]=useState('');
  const summary=summarizeResearch(rows,destination);
  function add(e:FormEvent<HTMLFormElement>){
   e.preventDefault();setError('');
@@ -29,14 +35,27 @@ export function ManualGlobalResearch(){
    setRows(old=>{const ids=new Set(old.map(r=>r.id));return [...old,...incoming.filter(r=>{if(ids.has(r.id))return false;ids.add(r.id);return true;})]});
   }catch{setError('Arquivo de pesquisa inválido ou maior que o limite permitido.');}
  }
+ async function importMetaSignals(){
+  if(!db||!organizationId||importingMeta)return;
+  const target=destination;setImportingMeta(true);setError('');setMetaNotice('');
+  try{
+   const result=await getDocs(firestoreQuery(collection(db,'organizations',organizationId,'products','nestaffiliate','radarEuropeMetaObservations'),orderBy('observedAt','desc'),limit(200)));
+   const evidence=result.docs.flatMap(d=>{const value=d.data();if(value.organizationId!==organizationId)return [];const row=metaObservationEvidence(value,d.id);return row?[row]:[];});
+   const incoming=metaSignalsForResearch(evidence as Evidence[],target);
+   setRows(old=>{const ids=new Set(old.map(r=>r.id));return [...old,...incoming.filter(r=>!ids.has(r.id))]});
+   setMetaNotice(incoming.length+' sinais Meta disponíveis para '+target+'; não são ofertas ou vendas comprovadas.');
+  }catch{setError('Histórico Meta indisponível. Verifique a conexão e as permissões do Radar Europa.');}
+  finally{setImportingMeta(false);}
+ }
  function download(){
   const url=URL.createObjectURL(new Blob([JSON.stringify({schema:'nestaffiliate.manual-research.v1',observations:rows},null,2)],{type:'application/json'}));
   const a=document.createElement('a');a.href=url;a.download='nestaffiliate-research.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  }
  return <section className="seasonal-workspace">
- <header><p className="seasonal-eyebrow">GLOBAL RADAR / CASH-FIRST</p><h1>Mineração manual</h1><p>Pesquise ofertas públicas e registre observações. Sem API, sem orçamento automático. Dados desta sessão: exporte antes de sair.</p></header>
+ <header><p className="seasonal-eyebrow">GLOBAL RADAR / CASH-FIRST</p><h1>Mineração manual</h1><p>Pesquise ofertas públicas e registre observações. Reúna fontes manuais e sinais da API oficial consultados no Radar Europa. Sem orçamento automático. Dados desta sessão: exporte antes de sair.</p></header>
  <div className="seasonal-controls"><label>Destino<select value={destination} onChange={e=>setDestination(e.target.value)}>{markets.map(m=><option key={m} value={m}>{names.of(m)}</option>)}</select></label><label>Termo nativo<input value={query} onChange={e=>setQuery(e.target.value)} placeholder="ej. juegos de Reyes Magos"/></label><a target="_blank" rel="noreferrer" href={'https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country='+destination+'&q='+encodeURIComponent(query)+'&search_type=keyword_unordered'}>Biblioteca Meta</a><a target="_blank" rel="noreferrer" href={'https://trends.google.com/trends/explore?geo='+destination+'&q='+encodeURIComponent(query)}>Google Trends</a></div>
- <div className="seasonal-next"><div><small>Progresso no destino</small><h2>{summary.distinctOffers} ofertas distintas</h2><p>{summary.observations} observações · {summary.sourceFamilies.length} famílias · {summary.negativeQueries} buscas negativas · {summary.incompleteQueries} incompletas</p><p>Meta de investigação: 100 ofertas distintas no ciclo global, não uma obrigação por país. Demanda não comprovada.</p></div></div>
+ <div className="seasonal-next"><div><small>Progresso no destino</small><h2>{summary.distinctOffers} ofertas distintas</h2><p>{summary.observations} observações · {summary.adSignals} sinais publicitários · {summary.sourceFamilies.length} famílias de fontes de ofertas observadas · {summary.negativeQueries} buscas negativas · {summary.incompleteQueries} incompletas</p><p>Meta de investigação: 100 ofertas distintas no ciclo global, não uma obrigação por país. Demanda não comprovada.</p></div></div>
+ <div className="seasonal-controls"><button disabled={!db||!organizationId||importingMeta} onClick={()=>void importMetaSignals()}>{importingMeta?'Carregando…':'Importar sinais do Radar Europa'}</button>{metaNotice&&<span role="status">{metaNotice}</span>}</div>
  <form className="manual-research-form" onSubmit={add}>
  <label>Origem<select name="origin" required defaultValue="ES">{markets.map(m=><option key={m} value={m}>{names.of(m)}</option>)}</select></label>
  <label>Fonte<select name="source" required>{SOURCE_FAMILIES.map(s=><option key={s}>{s}</option>)}</select></label>

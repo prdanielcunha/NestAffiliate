@@ -60,6 +60,7 @@ import { loadLatestRadarV4Coverage, listRadarV4Research, listRadarV4Assessments,
 import { validateStoredProductReference } from './services/productReferenceRepository';
 import { OpportunityV4Panel, opportunityReasonLabel } from './features/OpportunityV4Panel';
 import { RadarDiscovery } from './features/RadarDiscovery';
+import { EuropeRadar } from './features/EuropeRadar';
 import { SeasonalCalendar } from './features/SeasonalCalendar';
 import { ManualGlobalResearch } from './features/ManualGlobalResearch';
 import { RadarComparisonBar, RadarResearchLibrary } from './features/RadarDecisionTools';
@@ -580,7 +581,7 @@ function Login() {
 function NavGlyph({route}:{route:string}){
   const base={width:18,height:18,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:1.7,strokeLinecap:'round' as const,strokeLinejoin:'round' as const,'aria-hidden':true as const};
   if(route==='/')return <svg {...base}><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10Z"/><path d="M9 21v-8h6v8"/></svg>;
-  if(route==='/radar')return <svg {...base}><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m12 12 6-6"/></svg>;
+  if(route==='/radar'||route==='/radar-europa')return <svg {...base}><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m12 12 6-6"/></svg>;
   if(route==='/campaigns')return <svg {...base}><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M8 5V3h8v2M7 11h10M7 15h7"/></svg>;
   if(route==='/results')return <svg {...base}><path d="M4 20V12m5 8V7m5 13v-5m5 5V4"/><path d="M2 21h20"/></svg>;
   if(route==='/connections')return <svg {...base}><path d="M9 15l6-6M8 8l-2 2a4 4 0 0 0 6 6l2-2m2-6 2-2a4 4 0 0 0-6-6l-2 2" /></svg>;
@@ -615,7 +616,7 @@ function Shell({ children, locale, setLocale }: { children: React.ReactNode; loc
     ['/', t('today')], ['/radar', t('radar')], ['/campaigns', t('campaigns')], ['/results', t('results')],
   ];
   const secondary: Array<[string, string]> = [
-    ['/seasonal', locale==='pt-BR'?'Calendário comercial':locale==='es'?'Calendario comercial':'Seasonal calendar'], ['/global-research',locale==='pt-BR'?'Mineração global':locale==='es'?'Investigación global':'Global research'], ['/library', t('library')], ['/boards', t('boards')], ['/connections', t('connections')],
+    ['/radar-europa', 'Radar Europa'], ['/seasonal', locale==='pt-BR'?'Calendário comercial':locale==='es'?'Calendario comercial':'Seasonal calendar'], ['/global-research',locale==='pt-BR'?'Mineração global':locale==='es'?'Investigación global':'Global research'], ['/library', t('library')], ['/boards', t('boards')], ['/connections', t('connections')],
     ['/video-studio', locale==='pt-BR'?'Vídeos · preparação':locale==='es'?'Vídeos · preparación':'Videos · preparation'], ['/prompt-studio', t('promptStudio')], ['/ai-cost', t('cost')], ['/settings', t('settings')], ['/workspace', t('workspace')], ['/help', t('help')],
   ];
 
@@ -3123,9 +3124,10 @@ export function App() {
       <SyncErrorBanner kind={store.syncError} onDismiss={store.clearSyncError} onRetry={store.retryPending} />
       <Routes>
         <Route path="/" element={<Today campaigns={store.campaigns} schedules={scheduleStore.schedules} agentReport={dailyAgentReport} organizationId={org} />} />
-        <Route path="/radar" element={<><NavLink className="button secondary" to="/seasonal">{locale==='pt-BR'?'Calendário comercial':locale==='es'?'Calendario comercial':'Seasonal calendar'}</NavLink><Radar addCampaign={store.add} organizationId={org} editable={editable} /></>} />
+        <Route path="/radar" element={<><NavLink className="button secondary" to="/radar-europa">Radar Europa · produtos digitais</NavLink><NavLink className="button secondary" to="/seasonal">{locale==='pt-BR'?'Calendário comercial':locale==='es'?'Calendario comercial':'Seasonal calendar'}</NavLink><Radar addCampaign={store.add} organizationId={org} editable={editable} /></>} />
+        <Route path="/radar-europa" element={<EuropeRadar key={org+":"+(auth.user?.uid??"")} organizationId={org} actorId={auth.user?.uid??""} editable={editable} />} />
         <Route path="/seasonal" element={<><NavLink className="button secondary" to="/global-research">{locale==='pt-BR'?'Mineração global':locale==='es'?'Investigación global':'Global research'}</NavLink><SeasonalCalendar /></>} />
-        <Route path="/global-research" element={<ManualGlobalResearch />} />
+        <Route path="/global-research" element={<ManualGlobalResearch key={org+":"+(auth.user?.uid??"")} organizationId={org} />} />
         <Route path="/campaigns" element={<Campaigns campaigns={store.campaigns} />} />
         <Route path="/review/:id" element={<Review campaigns={store.campaigns} update={store.update} editable={editable} />} />
         <Route path="/publish/:id" element={<Publish campaigns={store.campaigns} update={store.update} preferences={preferenceStore.preferences} onSchedule={scheduleStore.add} completeSchedule={scheduleStore.complete} />} />
