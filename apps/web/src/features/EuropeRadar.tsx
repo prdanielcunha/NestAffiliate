@@ -30,7 +30,7 @@ export function EuropeRadar({organizationId,actorId,editable}:{organizationId:st
  const [finance,setFinance]=useState(initialFinancial);
  const offers=useMemo(()=>groupOffers(rows),[rows]);
  const offer=offers.find(o=>o.key===selected);
- const score=calculateEuropeScore(assessments[selected]??{});
+ const score=calculateEuropeScore(assessments[selected]??{},WEIGHTS,['Revisão de riscos, procura local e economia conservadora ainda não certificada']);
  const result=useMemo(()=>{try{return simulateEurope(finance)}catch{return null}},[finance]);
  useEffect(()=>{
    let active=true;
@@ -63,7 +63,7 @@ export function EuropeRadar({organizationId,actorId,editable}:{organizationId:st
  }
  function setAssessment(k:Criterion,grade:number|null,justification:string){
   if(!offer||!editable)return;
-  setAssessments(old=>({...old,[selected]:{...old[selected],[k]:grade===null?null:{grade,justification,evidenceIds:offer.observations.map(x=>x.id)}}}));
+  setAssessments(old=>({...old,[selected]:{...old[selected],[k]:grade===null?null:{grade,justification,evidenceIds:(k==='portugalDemand'||k==='portugalGap'?offer.observations.filter(x=>x.country==='PT'):offer.observations).map(x=>x.id)}}}));
  }
  const searchTerm=term.trim()||DICTIONARY[category][country][0];
  const link=searchTerm.length<=100?manualSearchUrl(country,searchTerm):null;
@@ -79,7 +79,7 @@ export function EuropeRadar({organizationId,actorId,editable}:{organizationId:st
      }
      if(!Array.isArray(payload.rows))throw new Error('INVALID_RESPONSE');
      setApiRows(payload.rows);
-     setApiState('Consulta real bem-sucedida · '+payload.ads+' anúncios · '+(payload.truncated?'parcial':'completa')+(payload.ads===0?' · ausência de resultados não comprova ausência de mercado':' · revisão comercial necessária'));
+     setApiState('Consulta real bem-sucedida em '+country+' · '+payload.ads+' anúncios · '+(payload.truncated?'parcial':'completa')+(payload.ads===0?' · ausência de resultados não comprova ausência de mercado':' · revisão comercial necessária'));
    }catch{setApiState('Backend indisponível ou consulta interrompida. Use o modo manual.');}
    finally{setApiBusy(false)}
  }
@@ -104,7 +104,7 @@ export function EuropeRadar({organizationId,actorId,editable}:{organizationId:st
     <label>Moeda<select name="currency"><option value="">Não informada</option><option>EUR</option><option>GBP</option><option>USD</option><option>BRL</option></select></label><label>Observações e fontes (sem dados privados)<textarea name="note" maxLength={2000}/></label>
    </div><button className="button primary" type="submit">{saving?'Salvando…':'Registrar observação em '+country}</button></fieldset></form>
   </section>
-  <section className="eu-panel"><h2>3. Ofertas e classificação</h2>{offers.length===0?<p>Nenhuma oferta registrada. Inicie uma pesquisa real para preencher o Radar.</p>:<><div className="eu-offers">{offers.map(o=><button key={o.key} className="eu-offer" aria-pressed={selected===o.key} onClick={()=>setSelected(o.key)}><strong>{o.title}</strong><span>{o.advertiser} · {o.countries.join(', ')} · {o.adIds.length} anúncios</span></button>)}</div>{offer&&<><h3>{offer.title}</h3><p>{score.score.toFixed(1)}/100 · Cobertura ponderada {score.coverage}% · {score.eligible?'Triagem atingida; revisão obrigatória':'Requer investigação'}</p><p>Notas humanas da sessão; confirme fontes, procura PT e riscos. Não representam probabilidade de venda.</p>
+  <section className="eu-panel"><h2>3. Ofertas e classificação</h2>{offers.length===0?<p>Nenhuma oferta registrada. Inicie uma pesquisa real para preencher o Radar.</p>:<><div className="eu-offers">{offers.map(o=><button key={o.key} className="eu-offer" aria-pressed={selected===o.key} onClick={()=>setSelected(o.key)}><strong>{o.title}</strong><span>{o.advertiser} · {o.countries.join(', ')} · {o.adIds.length} anúncios</span></button>)}</div>{offer&&<><h3>{offer.title}</h3><p>{score.score.toFixed(1)}/100 · Cobertura ponderada {score.coverage}% · {score.eligible?'Triagem atingida; revisão obrigatória':'Requer investigação'}</p><p>Notas humanas da sessão. Critérios de Portugal exigem observações PT associadas; revisão de riscos e cenário conservador ainda não certificados. A seleção automática permanece bloqueada.</p>
     <ul>{offer.observations.map(r=><li key={r.id}><a href={r.sourceUrl} target="_blank" rel="noopener noreferrer">{r.country} · anúncio {r.adId}</a> · alcance UE {r.euReach??'indisponível'} · {r.observedAt.slice(0,10)} · {r.note}</li>)}</ul>
     {score.details.map(d=>{const a=assessments[selected]?.[d.criterion];return <div className="eu-grade" key={d.criterion}><label>{LABELS[d.criterion]} · {WEIGHTS[d.criterion]}%<select disabled={!editable} value={a?.grade??''} onChange={e=>setAssessment(d.criterion,e.target.value===''?null:Number(e.target.value),a?.justification??'')}><option value="">Não avaliado</option>{[0,1,2,3,4,5].map(n=><option key={n}>{n}</option>)}</select></label><label>Justificativa<textarea disabled={!editable||!a} value={a?.justification??''} onChange={e=>setAssessment(d.criterion,a?.grade??null,e.target.value)}/></label></div>})}
    </>}</>}</section>
