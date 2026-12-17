@@ -1,0 +1,39 @@
+name: Security lockfile candidate
+on:
+  push:
+    branches: [chore/resolve-security-lockfile-20261217]
+    paths: ['.github/workflows/security-lockfile-once.yml']
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Apply candidate dependency constraints
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const p=JSON.parse(fs.readFileSync('package.json','utf8'));
+          p.devDependencies.vite='^7.3.8';
+          Object.assign(p.pnpm.overrides,{'cross-spawn@7':'^7.1.1','websocket-driver':'^0.8.3','ws@8':'^8.23.0','minimatch':'^11.0.8','semver@7':'^7.8.6','semver@6':'^6.3.2'});
+          fs.writeFileSync('package.json',JSON.stringify(p,null,2)+'\n');
+          JS
+      - run: pnpm install --lockfile-only --no-frozen-lockfile --ignore-scripts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: security-lockfile-candidate
+          path: |
+            package.json
+            pnpm-lock.yaml
+          retention-days: 1
+      - name: Candidate lockfile patch
+        run: git diff --no-ext-diff -- package.json pnpm-lock.yaml
+      - run: pnpm audit --audit-level high
