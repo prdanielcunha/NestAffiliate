@@ -27,6 +27,13 @@ Run pnpm lint, typecheck, test, build and e2e using repository workflow. Unit fi
 ## Unfinished / explicit limitations
 - Manual evidence cloud persistence requires companion Hub rules deployment; session-only fallback is explicitly labeled, export JSON before exiting.
 - Human score edits and simulation currently session-only; JSON exports capture them. No automatic linkage of translated offers or PT competitor matching; exact conservative group keys only.
-- API normalized observations stored separately; frontend lists latest API response, not yet unified with manual grouping/ranking/history. No automatic field discovery or complete demography/targeting, no cache, no retry/backoff, no server-side job cancellation endpoint, no retention job. No automatic monitoring.
-- Missing: full validation dossiers, score revision storage, configurable weights UI, competitor graph, CSV/Markdown/PDF, selection/lab/campaign planning, complete i18n, audit and E2E, accessible browser validation, production deployment, and commercial research. No 50/10/3 results invented. No paid API used.
+- API normalized observations stored separately; frontend lists latest API response, not yet unified with manual grouping/ranking. No automatic field discovery or complete demography/targeting, no cache, no explicit server-side job cancellation endpoint, no retention job. No automatic monitoring.
+- Missing: full validation dossiers, score revision storage, configurable weights UI, competitor graph, PDF, persisted product selection/lab/campaign planning, complete i18n, audit and E2E, accessible browser validation, production deployment, and commercial research. No 50/10/3 results invented. No paid API used.
 - Budget alert and hard runtime limits still need infrastructure verification. No claim of zero cloud cost.
+
+## Continuation — 17 December 2026
+- First NestAffiliate CI: lint, TypeScript, 61 unit/integration files including nine Europe tests passed; audit failed on 18 known dependency advisories. Registry-generated package/lock repair candidate passed pnpm audit with no known vulnerabilities; exact candidate package/lock applied. Final build/E2E and CI of committed revision still required.
+- Hub: fixed TypeScript import extension and rebuilt Firestore rules as an exact additive insertion over the original baseline. Added emulator tests for manual evidence, source forgery, secrets, viewer and tenant boundary. No existing shared rules intentionally modified.
+- Added bounded response reader, quota-per-attempt retry and Retry-After, API history, CSV with spreadsheet formula protection, original product briefing Markdown and production checklist draft. These are source changes pending final CI. Lab/assessment state is still session-only, not certified selection.
+- Temporary dependency repair workflow was only used to generate the registry lock candidate; removed after application. No security gate bypassed.
+- PRs: NestAffiliate #118, Hub #542. Keep production unchanged until tests and staging pass.

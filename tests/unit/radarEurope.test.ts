@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {calculateEuropeScore,WEIGHTS,makeEvidence,groupOffers,manualSearchUrl,simulateEurope,type Assessments} from '../../packages/radar/src/europe';
+import {calculateEuropeScore,WEIGHTS,makeEvidence,groupOffers,manualSearchUrl,simulateEurope,europeEvidenceCsv,buildEuropeBrief,type Assessments} from '../../packages/radar/src/europe';
 const base={id:'test1',country:'ES' as const,adId:'12345',advertiser:'Example',title:'Guía práctica',offerUrl:'https://example.com/kit?access_token=secret',observedAt:'2026-12-17T09:00:00Z',euReach:null,price:null,currency:null,note:'Fixture only',actorId:'test'};
 describe('Radar Europe',()=>{
  it('keeps missing evidence ungraded',()=>expect(calculateEuropeScore({})).toMatchObject({score:0,coverage:0,eligible:false}));
@@ -34,5 +34,21 @@ describe('Radar Europe',()=>{
  it('does not count VAT twice and handles negative margin',()=>{
   const x=simulateEurope({priceEUR:10,fx:6,vatPercent:23,feePercent:0,feeFixedEUR:0,refundPercent:0,variableBRL:100,productionBRL:0,mediaBRL:42,sales:0,vatAlreadyDeducted:true});
   expect(x.contribution).toBe(-40);expect(x.cpaMax).toBeNull();expect(x.breakEvenSales).toBeNull();
+ });
+});
+
+describe('Europe exports',()=>{
+ it('neutralizes spreadsheet formulas and quotes CSV fields',()=>{
+  const row=makeEvidence({...base,title:'=1+1',note:'Example "quote"'});
+  const csv=europeEvidenceCsv([row]);
+  expect(csv).toContain('"\'=1+1"');
+  expect(csv).toContain('"Example ""quote"""');
+  expect(csv).not.toContain('access_token');
+ });
+ it('generates an original-product brief without authorizing spend',()=>{
+  const brief=buildEuropeBrief({title:'Own title',buyer:'Adult',problem:'Planning',differential:'Original format',format:'PDF',priceEUR:14.9});
+  expect(brief).toContain('Não publique automaticamente');
+  expect(brief).toContain('€ 14.90');
+  expect(()=>buildEuropeBrief({title:'',buyer:'Adult',problem:'Planning',differential:'Original format',format:'PDF',priceEUR:14.9})).toThrow();
  });
 });
