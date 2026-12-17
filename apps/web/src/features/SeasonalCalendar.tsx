@@ -11,6 +11,7 @@ export function SeasonalCalendar() {
  const today = todayLocal();
  const [start,setStart] = useState(today.slice(0,7));
  const [period,setPeriod] = useState(3);
+ const [compact,setCompact] = useState(false);
  const [view,setView] = useState<'calendar'|'list'>('calendar');
  const [market,setMarket] = useState('all');
  const [selected,setSelected] = useState<string|null>(null);
@@ -27,12 +28,13 @@ export function SeasonalCalendar() {
  <div className="seasonal-controls">
  <div role="group" aria-label="Visualização">{(['calendar','list'] as const).map(v=><button key={v} aria-pressed={view===v} onClick={()=>{setView(v);setSelected(null)}}>{v==='calendar'?'Calendário':'Por país / lista'}</button>)}</div>
  <div role="group" aria-label="Período">{[1,3,6,12].map(p=><button key={p} aria-pressed={period===p} onClick={()=>{setPeriod(p);setSelected(null)}}>{p===12?'Anual':p===1?'1 mês':p+' meses'}</button>)}</div>
+ <button aria-pressed={compact} onClick={()=>setCompact(v=>!v)}>{compact?"Visão confortável":"Visão compacta · 2 colunas"}</button>
  <label>Mercado <select value={market} onChange={e=>{setMarket(e.target.value);setSelected(null)}}><option value="all">Todos os mercados</option>{markets.map(m=><option key={m} value={m}>{flag(m)} {names.of(m)}</option>)}</select></label>
  <label>Início <input type="month" value={start} onChange={e=>{if(e.target.value){setStart(e.target.value);setSelected(null)}}}/></label>
  <button onClick={()=>{setStart(iso(monthAt(start,-period)).slice(0,7));setSelected(null)}} aria-label="Período anterior">‹</button><button onClick={()=>{setStart(iso(monthAt(start,period)).slice(0,7));setSelected(null)}} aria-label="Próximo período">›</button>
  </div>
  <p className="seasonal-legend">Contorno azul: data comercial · Contorno âmbar: janela de pesquisa (estimativa) · Contorno pontilhado: hoje. Dados iniciais, não ranking de vendas.</p>
- {view==='calendar'?<div className="seasonal-months" data-period={period}>{Array.from({length:period},(_,i)=>{
+ {view==='calendar'?<div className="seasonal-months" data-period={period} data-compact={compact}>{Array.from({length:period},(_,i)=>{
  const month=monthAt(start,i), prefix=iso(month).slice(0,7), offset=(month.getUTCDay()+6)%7, count=new Date(Date.UTC(month.getUTCFullYear(),month.getUTCMonth()+1,0)).getUTCDate();
  return <article className="seasonal-month" key={prefix}><h2>{new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric',timeZone:'UTC'}).format(month)}</h2><div className="seasonal-grid">{['S','T','Q','Q','S','S','D'].map((d,j)=><span key={'weekday'+j} className="seasonal-weekday">{d}</span>)}{Array.from({length:offset},(_,j)=><span key={'blank'+j}/>)}{Array.from({length:count},(_,j)=>{
  const date=prefix+'-'+String(j+1).padStart(2,'0'), matches=visible.filter(w=>w.event.date===date), codes=[...new Set(matches.flatMap(w=>market==='all'?w.event.markets:[market]))];
