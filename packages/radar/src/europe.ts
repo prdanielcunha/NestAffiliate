@@ -74,3 +74,27 @@ export function simulateEurope(i:FinancialInput){
   const fixed=i.mediaBRL+i.productionBRL;
   return {grossEUR:i.priceEUR*i.sales,grossBRL:grossUnit*i.sales,repasseBRL:netUnit*i.sales,contribution,margin: grossUnit>0?contribution/grossUnit:null,cpaMax:contribution>0?contribution:null,cpaTarget:contribution>0?contribution*.7:null,roasBreakEven:contribution>0?grossUnit/contribution:null,result:contribution*i.sales-fixed,zeroSales:-fixed,breakEvenSales:contribution>0?Math.ceil(fixed/contribution):null};
 }
+
+/** Exports only allowlisted evidence fields; spreadsheet formula injection is neutralized. */
+export function europeEvidenceCsv(rows:Evidence[]){
+ const header=['id','country','adId','advertiser','title','domain','sourceUrl','observedAt','euReach','price','currency','note','source'] as const;
+ const cell=(value:unknown)=>{
+   let text=value===null||value===undefined?'':String(value);
+   if(/^[\s\uFEFF]*[=+\-@]/u.test(text))text="'"+text;
+   return '"'+text.replace(/"/g,'""')+'"';
+ };
+ return '\uFEFF'+header.join(',')+'\r\n'+rows.map(row=>header.map(k=>cell(row[k])).join(',')).join('\r\n');
+}
+export const PRODUCTION_STEPS=['Público e problema','Proposta de valor e diferencial original','Pesquisa de marca','Estrutura e formato','Produção original','Localização PT-PT','Revisão factual e cultural','Licenças e direitos','Revisão visual e acessibilidade','Amostra e entrega','Checkout e fiscalidade','Rastreamento e consentimento'] as const;
+export function buildEuropeBrief(input:{title:string;buyer:string;problem:string;differential:string;format:string;priceEUR:number}){
+ if([input.title,input.buyer,input.problem,input.differential,input.format].some(v=>!v.trim())||!Number.isFinite(input.priceEUR)||input.priceEUR<=0)throw new Error('INCOMPLETE_BRIEF');
+ return [
+ '# Briefing de produto original · Portugal',
+ 'Hipótese para revisão humana; não comprova procura nem autoriza vendas.',
+ 'Título provisório: '+input.title,'Comprador adulto: '+input.buyer,'Problema: '+input.problem,
+ 'Diferencial: '+input.differential,'Formato: '+input.format,'Preço experimental: € '+input.priceEUR.toFixed(2),
+ '', 'Crie conteúdo próprio em português europeu, com contexto, euros e unidades locais. Não copie produtos ou anúncios de terceiros. Verifique fontes, direitos, factos, cálculos e utilidade. Não invente testemunhos, escassez ou promessas.',
+ '', '## Checklist de produção',...PRODUCTION_STEPS.map(x=>'- [ ] '+x),
+ '', '## Validação comercial', 'Planeie uma campanha de vendas para Portugal, público adulto, um conjunto e até dois criativos demonstrativos. Teto pretendido R$ 42 em 7 dias, condicionado ao mínimo da Meta e aprovação específica. Não publique automaticamente. Confirme compra, IVA, meios de pagamento, consentimento, valor EUR e deduplicação de Purchase antes de gastar.'
+ ].join('\n');
+}
