@@ -44,7 +44,7 @@ export function safeSourceUrl(value:string){
 export interface Evidence {
   id:string; country:Country; adId:string; advertiser:string; title:string; domain:string|null;
   sourceUrl:string; observedAt:string; euReach:number|null; price:number|null; currency:string|null;
-  note:string; source:'MANUAL'; actorId:string;
+  note:string; source:'MANUAL'|'META_AD_LIBRARY'; actorId:string;
 }
 export function makeEvidence(input:Omit<Evidence,'sourceUrl'|'source'|'domain'> & {offerUrl:string}):Evidence{
   const {offerUrl,...data}=input;
@@ -58,7 +58,7 @@ export function groupOffers(rows:Evidence[]){
   const groups=new Map<string,Evidence[]>();
   for(const row of rows){
     // Conservative exact grouping. No domain => do not merge different ad IDs automatically.
-    const key=JSON.stringify([normalizeTitle(row.advertiser),row.domain??row.adId,normalizeTitle(row.title)]);
+    const key=JSON.stringify(row.domain?[normalizeTitle(row.advertiser),row.domain,normalizeTitle(row.title)]:['ad',row.adId]);
     const current=groups.get(key)??[];current.push(row);groups.set(key,current);
   }
   return [...groups.entries()].map(([key,observations])=>({key,title:observations[0]!.title,advertiser:observations[0]!.advertiser,adIds:[...new Set(observations.map(x=>x.adId))],countries:[...new Set(observations.map(x=>x.country))],observations}));
@@ -97,4 +97,23 @@ export function buildEuropeBrief(input:{title:string;buyer:string;problem:string
  '', '## Checklist de produção',...PRODUCTION_STEPS.map(x=>'- [ ] '+x),
  '', '## Validação comercial', 'Planeie uma campanha de vendas para Portugal, público adulto, um conjunto e até dois criativos demonstrativos. Teto pretendido R$ 42 em 7 dias, condicionado ao mínimo da Meta e aprovação específica. Não publique automaticamente. Confirme compra, IVA, meios de pagamento, consentimento, valor EUR e deduplicação de Purchase antes de gastar.'
  ].join('\n');
+}
+
+export function metaObservationEvidence(value:unknown,id:string):Evidence|null{
+ if(!value||typeof value!=='object')return null;
+ const x=value as Record<string,unknown>;
+ if(x.source!=='META_AD_LIBRARY'||typeof x.adId!=='string'||!/^\d{1,32}$/.test(x.adId)||!COUNTRIES.includes(x.queriedCountry as Country)||typeof x.observedAt!=='string'||!Number.isFinite(Date.parse(x.observedAt)))return null;
+ const title=Array.isArray(x.creativeTitles)?x.creativeTitles.find(v=>typeof v==='string'&&v.trim()):null;
+ return {id,adId:x.adId,country:x.queriedCountry as Country,advertiser:typeof x.advertiser==='string'&&x.advertiser.trim()?x.advertiser.slice(0,200):'Anunciante não informado',title:typeof title==='string'?title.slice(0,200):'Oferta ainda não identificada',domain:null,sourceUrl:publicAdUrl(x.adId),observedAt:x.observedAt,euReach:typeof x.euReach==='number'&&Number.isSafeInteger(x.euReach)&&x.euReach>=0?x.euReach:null,price:null,currency:null,note:'Anúncio retornado pela API; produto, preço e procura exigem verificação humana.',source:'META_AD_LIBRARY',actorId:'provider'};
+}
+export const RISK_CHECKS=['Direitos e originalidade verificados','Produto legal e promessa responsável','Suporte e produção viáveis','Procura portuguesa documentada','Margem conservadora positiva'] as const;
+export function assessmentForEvidence(input:Assessments,rows:Evidence[]):Assessments{
+ const out:Assessments={};
+ for(const k of Object.keys(WEIGHTS) as Criterion[]){
+  const a=input[k];if(!a)continue;
+  if(!Number.isFinite(a.grade)||a.grade<0||a.grade>5||typeof a.justification!=='string'||!Array.isArray(a.evidenceIds))continue;
+  const allowed=new Set(rows.filter(r=>(k==='portugalDemand'||k==='portugalGap')?r.country==='PT':true).map(r=>r.id));
+  out[k]={grade:a.grade,justification:a.justification.slice(0,2000),evidenceIds:a.evidenceIds.filter(id=>allowed.has(id))};
+ }
+ return out;
 }

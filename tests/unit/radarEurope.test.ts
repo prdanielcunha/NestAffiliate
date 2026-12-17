@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {calculateEuropeScore,WEIGHTS,makeEvidence,groupOffers,manualSearchUrl,simulateEurope,europeEvidenceCsv,buildEuropeBrief,type Assessments} from '../../packages/radar/src/europe';
+import {calculateEuropeScore,WEIGHTS,makeEvidence,groupOffers,manualSearchUrl,simulateEurope,europeEvidenceCsv,buildEuropeBrief,metaObservationEvidence,assessmentForEvidence,type Assessments} from '../../packages/radar/src/europe';
 const base={id:'test1',country:'ES' as const,adId:'12345',advertiser:'Example',title:'Guía práctica',offerUrl:'https://example.com/kit?access_token=secret',observedAt:'2026-12-17T09:00:00Z',euReach:null,price:null,currency:null,note:'Fixture only',actorId:'test'};
 describe('Radar Europe',()=>{
  it('keeps missing evidence ungraded',()=>expect(calculateEuropeScore({})).toMatchObject({score:0,coverage:0,eligible:false}));
@@ -50,5 +50,18 @@ describe('Europe exports',()=>{
   expect(brief).toContain('Não publique automaticamente');
   expect(brief).toContain('€ 14.90');
   expect(()=>buildEuropeBrief({title:'',buyer:'Adult',problem:'Planning',differential:'Original format',format:'PDF',priceEUR:14.9})).toThrow();
+ });
+});
+
+describe('Unified evidence',()=>{
+ it('does not invent a product or price from Meta data',()=>{
+  const r=metaObservationEvidence({source:'META_AD_LIBRARY',adId:'12345',queriedCountry:'ES',observedAt:'2026-12-17T00:00:00Z',euReach:0},'q1_12345');
+  expect(r).toMatchObject({price:null,euReach:0,source:'META_AD_LIBRARY',title:'Oferta ainda não identificada'});
+  expect(metaObservationEvidence({source:'MANUAL'},'invalid')).toBeNull();
+ });
+ it('does not accept foreign evidence as local demand',()=>{
+  const r=makeEvidence({...base,country:'ES'});
+  const a=assessmentForEvidence({portugalDemand:{grade:5,justification:'test',evidenceIds:[r.id]}},[r]);
+  expect(calculateEuropeScore(a).coverage).toBe(0);
  });
 });
