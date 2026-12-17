@@ -36,7 +36,7 @@
     "prettier": "^3.6.2",
     "typescript": "^5.9.2",
     "typescript-eslint": "^8.44.1",
-    "vite": "^7.1.7",
+    "vite": "^7.3.8",
     "vitest": "^4.1.11",
     "@axe-core/playwright": "^4.10.2"
   },
@@ -44,7 +44,12 @@
   "pnpm": {
     "overrides": {
       "@grpc/grpc-js": "^1.13.6",
-      "minimatch": "^11.0.1"
+      "minimatch": "^11.0.8",
+      "cross-spawn@7": "^7.1.1",
+      "websocket-driver": "^0.8.3",
+      "ws@8": "^8.23.0",
+      "semver@7": "^7.8.6",
+      "semver@6": "^6.3.2"
     }
   }
 }
