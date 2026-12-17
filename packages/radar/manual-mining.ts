@@ -1,14 +1,15 @@
 export const SOURCE_FAMILIES = ['META','SEARCH','TRENDS','MARKETPLACE','REVIEWS','OFFICIAL','OWN_TEST'] as const;
 export type SourceFamily = typeof SOURCE_FAMILIES[number];
-export type ResearchObservation = { id:string; origin:string; destination:string; query:string; source:SourceFamily; url:string; observedAt:string; outcome:'OFFER'|'NO_RESULTS'|'ERROR'|'TRUNCATED'; offerKey?:string; seller?:string; title?:string; priceMinor?:number; currency?:string; note:string };
+export type ResearchObservation = { id:string; origin:string; destination:string; query:string; source:SourceFamily; url:string; observedAt:string; outcome:'OFFER'|'AD_SIGNAL'|'NO_RESULTS'|'ERROR'|'TRUNCATED'; offerKey?:string; seller?:string; title?:string; priceMinor?:number; currency?:string; note:string };
 export function normalizeResearchObservation(input:ResearchObservation):ResearchObservation {
  const origin=input.origin.trim().toUpperCase(),destination=input.destination.trim().toUpperCase();
  if(!/^[A-Z]{2}$/.test(origin)||! /^[A-Z]{2}$/.test(destination))throw new Error('Invalid market code');
  if(!input.id.trim()||!input.query.trim()||!input.note.trim()||!Number.isFinite(Date.parse(input.observedAt)))throw new Error('Missing research context');
- if(!SOURCE_FAMILIES.includes(input.source)||!['OFFER','NO_RESULTS','ERROR','TRUNCATED'].includes(input.outcome))throw new Error('Invalid source or outcome');
+ if(!SOURCE_FAMILIES.includes(input.source)||!['OFFER','AD_SIGNAL','NO_RESULTS','ERROR','TRUNCATED'].includes(input.outcome))throw new Error('Invalid source or outcome');
  const url=new URL(input.url);
  if(url.protocol!=='https:'||url.username||url.password)throw new Error('Public HTTPS source required');
  url.hash=''; for(const k of [...url.searchParams.keys()])if(/^utm_|^(fbclid|gclid|access_token|token|api_key|key|signature|sig)$/i.test(k))url.searchParams.delete(k);
+ if(input.outcome==='AD_SIGNAL'&&input.source!=='META')throw new Error('Meta source required for ad signals');
  if(input.outcome==='OFFER'&&(!input.offerKey?.trim()||!input.seller?.trim()||!input.title?.trim()))throw new Error('Offer identity required');
  if(input.priceMinor!==undefined&&(!Number.isSafeInteger(input.priceMinor)||input.priceMinor<0||! /^[A-Z]{3}$/.test(input.currency??'')))throw new Error('Invalid observed price');
  return {...input,origin,destination,url:url.toString(),query:input.query.trim(),note:input.note.trim(),offerKey:input.offerKey?.trim().toLowerCase(),seller:input.seller?.trim().toLowerCase(),title:input.title?.trim()};
@@ -17,7 +18,7 @@ export function summarizeResearch(rows:readonly ResearchObservation[],destinatio
  const items=rows.map(normalizeResearchObservation).filter(r=>r.destination===destination.toUpperCase());
  const offers=items.filter(r=>r.outcome==='OFFER');
  const distinct=new Set(offers.map(r=>JSON.stringify([r.seller,r.offerKey])));
- return {observations:items.length,distinctOffers:distinct.size,sourceFamilies:[...new Set(offers.map(r=>r.source))],negativeQueries:items.filter(r=>r.outcome==='NO_RESULTS').length,incompleteQueries:items.filter(r=>r.outcome==='ERROR'||r.outcome==='TRUNCATED').length,commercialDemand:'UNVERIFIED' as const,paidLaunchAllowed:false as const};
+ return {observations:items.length,distinctOffers:distinct.size,adSignals:items.filter(r=>r.outcome==='AD_SIGNAL').length,sourceFamilies:[...new Set(offers.map(r=>r.source))],negativeQueries:items.filter(r=>r.outcome==='NO_RESULTS').length,incompleteQueries:items.filter(r=>r.outcome==='ERROR'||r.outcome==='TRUNCATED').length,commercialDemand:'UNVERIFIED' as const,paidLaunchAllowed:false as const};
 }
 
 export function parseResearchExport(raw:string):ResearchObservation[]{

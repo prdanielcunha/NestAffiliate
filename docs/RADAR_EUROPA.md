@@ -39,3 +39,8 @@ Run pnpm lint, typecheck, test, build and e2e using repository workflow. Unit fi
 - PRs: NestAffiliate #118, Hub #542. Keep production unchanged until tests and staging pass.
 
 - 17 December continuation: previous heads passed both frontend CI jobs and all 18 Hub workflows. Preserve latest main Cash First / seasonal / manual global research functionality and main dependency lockfile in branch integration; rerun CI at merged branch revision. The real Explorer sample is access proof only, not proof of sales, profitability, country-specific EU reach or production readiness.
+
+## Continuation — verified official credential and Cash First bridge
+- Existing authorized deployment WIF validated secret metadata/version, queried v27.0 commercial ads with the exact backend fields in ES (recetas) and PT (receitas): ten valid IDs and numerical EU reach per market, pagination present; no raw provider data or token logged. Exact Hub runtime secret permission verified in workflow 50151850465. This is not a production API route smoke.
+- Global Radar PR #121 Offer DNA and conservative margin integrated. Global Mining can import tenant-scoped Meta ad signals on demand: separate AD_SIGNAL outcome, explicitly excluded from distinct-offer/independent-offer-source counts; target country remains a hypothesis. Global rows are session state; export to preserve them. No launch authorization, paid media or profitability claim.
+- Hub release candidate #544 is based on the live production baseline (not all pending main commits); wait for release gates and exact runtime configuration before public rollout.
