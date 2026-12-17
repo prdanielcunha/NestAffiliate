@@ -1,6 +1,7 @@
 import {useState,type FormEvent} from 'react';
 import {normalizeResearchObservation,summarizeResearch,parseResearchExport,SOURCE_FAMILIES,type ResearchObservation,type SourceFamily} from '../../../../packages/radar/manual-mining';
 import './seasonal-calendar.css';
+import {OfferDossierPanel} from './OfferDossierPanel';
 const markets=['PT','ES','IT','GR','FR','IE','HR','PL','RO','CZ','MX','BR','US','GB','CA','AU','DE','NL'];
 const names=new Intl.DisplayNames(['pt-BR'],{type:'region'});
 export function ManualGlobalResearch(){
@@ -46,5 +47,6 @@ export function ManualGlobalResearch(){
  </form>
  <div className="seasonal-controls"><button onClick={download} disabled={!rows.length}>Exportar pesquisa JSON</button><label>Importar pesquisa JSON<input type="file" accept=".json,application/json" onChange={e=>{const file=e.target.files?.[0];if(file)void importFile(file);e.target.value=''}}/></label><span>{rows.length} registros nesta sessão</span></div>
  <div className="seasonal-list">{rows.filter(r=>r.destination===destination).map(r=><article className="seasonal-detail" key={r.id}><h3>{r.title||r.query}</h3><p>{r.origin} → {r.destination} · {r.source} · {r.outcome}</p><p>{r.note}</p><a href={r.url} target="_blank" rel="noreferrer">Fonte observada</a><button onClick={()=>setRows(old=>old.filter(x=>x.id!==r.id))}>Remover registro</button></article>)}</div>
+ <OfferDossierPanel key={destination} destination={destination} rows={rows}/>
  </section>;
 }
