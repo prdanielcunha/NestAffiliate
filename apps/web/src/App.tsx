@@ -3159,7 +3159,7 @@ export function App() {
         <Route path="/affiliate/radar" element={<Radar addCampaign={store.add} organizationId={org} editable={editable} />} />
         <Route path="/global/evidence" element={<EuropeRadar key={org+":"+(auth.user?.uid??"")} organizationId={org} actorId={auth.user?.uid??""} editable={editable} />} />
         <Route path="/global/calendar" element={<><NavLink className="button secondary" to="/global/research">{locale==='pt-BR'?'Mineração global':locale==='es'?'Investigación global':'Global research'}</NavLink><SeasonalCalendar /></>} />
-        <Route path="/global/research" element={<ManualGlobalResearch key={org+":"+(auth.user?.uid??"")} organizationId={org} />} />
+        <Route path="/global/research" element={<ManualGlobalResearch key={org+":"+(auth.user?.uid??"")} organizationId={org} actorId={auth.user?.uid??""} editable={editable} admin={auth.role==="owner"||auth.role==="admin"} />} />
         <Route path="/affiliate/campaigns" element={<Campaigns campaigns={store.campaigns} />} />
         <Route path="/affiliate/review/:id" element={<Review campaigns={store.campaigns} update={store.update} editable={editable} />} />
         <Route path="/affiliate/publish/:id" element={<Publish campaigns={store.campaigns} update={store.update} preferences={preferenceStore.preferences} onSchedule={scheduleStore.add} completeSchedule={scheduleStore.complete} />} />

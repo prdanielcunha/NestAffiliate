@@ -4,7 +4,8 @@ export type ResearchObservation = { id:string; origin:string; destination:string
 export function normalizeResearchObservation(input:ResearchObservation):ResearchObservation {
  const origin=input.origin.trim().toUpperCase(),destination=input.destination.trim().toUpperCase();
  if(!/^[A-Z]{2}$/.test(origin)||! /^[A-Z]{2}$/.test(destination))throw new Error('Invalid market code');
- if(!input.id.trim()||!input.query.trim()||!input.note.trim()||!Number.isFinite(Date.parse(input.observedAt)))throw new Error('Missing research context');
+ if(!/^[A-Za-z0-9._:-]{1,200}$/.test(input.id)||!input.query.trim()||!input.note.trim()||!Number.isFinite(Date.parse(input.observedAt)))throw new Error('Missing research context');
+ if(input.query.length>250||input.note.length>4000||input.url.length>2048||(input.offerKey?.length??0)>250||(input.seller?.length??0)>250||(input.title?.length??0)>300)throw new Error('Research fields exceed limits');
  if(!SOURCE_FAMILIES.includes(input.source)||!['OFFER','AD_SIGNAL','NO_RESULTS','ERROR','TRUNCATED'].includes(input.outcome))throw new Error('Invalid source or outcome');
  const url=new URL(input.url);
  if(url.protocol!=='https:'||url.username||url.password)throw new Error('Public HTTPS source required');
@@ -12,7 +13,7 @@ export function normalizeResearchObservation(input:ResearchObservation):Research
  if(input.outcome==='AD_SIGNAL'&&input.source!=='META')throw new Error('Meta source required for ad signals');
  if(input.outcome==='OFFER'&&(!input.offerKey?.trim()||!input.seller?.trim()||!input.title?.trim()))throw new Error('Offer identity required');
  if(input.priceMinor!==undefined&&(!Number.isSafeInteger(input.priceMinor)||input.priceMinor<0||! /^[A-Z]{3}$/.test(input.currency??'')))throw new Error('Invalid observed price');
- return {...input,origin,destination,url:url.toString(),query:input.query.trim(),note:input.note.trim(),offerKey:input.offerKey?.trim().toLowerCase(),seller:input.seller?.trim().toLowerCase(),title:input.title?.trim()};
+ return {id:input.id,origin,destination,query:input.query.trim(),source:input.source,url:url.toString(),observedAt:new Date(input.observedAt).toISOString(),outcome:input.outcome,note:input.note.trim(),offerKey:input.offerKey?.trim().toLowerCase(),seller:input.seller?.trim().toLowerCase(),title:input.title?.trim(),priceMinor:input.priceMinor,currency:input.currency};
 }
 export function summarizeResearch(rows:readonly ResearchObservation[],destination:string){
  const items=rows.map(normalizeResearchObservation).filter(r=>r.destination===destination.toUpperCase());

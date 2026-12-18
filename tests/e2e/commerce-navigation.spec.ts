@@ -9,7 +9,7 @@ test('NestCommerce isolates operation navigation and preserves legacy URLs',asyn
  await expect(page.locator('.commerce-shell')).toHaveAttribute('data-module','global');
  await expect(page.locator('nav a[href="/affiliate/radar"]')).toHaveCount(0);
  await page.locator('.commerce-global-tools a[href="/global/research"]').click();
- await expect(page.getByRole('heading',{name:'Mineração manual'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Mineração global'})).toBeVisible();
  await page.locator('.commerce-context').click();
  await page.locator('.commerce-affiliate').click();
  await expect(page).toHaveURL(/\/affiliate$/);
