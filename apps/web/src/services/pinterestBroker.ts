@@ -1,3 +1,4 @@
+import {LEGACY_CONNECTIONS_URL,requiresLegacyOAuth} from '../lib/legacyOAuth';
 import type {User} from 'firebase/auth';
 
 export const PINTEREST_CALLBACK='https://nestaffiliate.millionsnest.com/integrations/pinterest/callback';
@@ -22,6 +23,7 @@ export async function pinterestRequest<T>(identity:PinterestIdentity,path:string
   return data;
 }
 export async function startPinterestConnection(identity:PinterestIdentity) {
+  if(requiresLegacyOAuth(window.location.origin)){window.location.assign(LEGACY_CONNECTIONS_URL);return;}
   const result=await pinterestRequest<{authorizationUrl:string;state:string}>(identity,'/oauth/start',{});
   const url=new URL(result.authorizationUrl);
   if(url.origin!=='https://www.pinterest.com'||url.pathname!=='/oauth/'||

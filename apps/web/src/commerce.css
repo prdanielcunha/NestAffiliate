@@ -49,3 +49,8 @@ body,:root[data-theme=light] body{background:var(--bg)}
 .commerce-shell .home-hero,:root[data-theme=light] .commerce-shell .home-hero{background:linear-gradient(135deg,var(--surface),var(--surface2));border-color:var(--border)}
 .commerce-shell .home-hero-side .next-action-panel,:root[data-theme=light] .commerce-shell .home-hero-side .next-action-panel{background:var(--surface)}
 .commerce-shell .sidebar .brand-approved{max-width:100%}
+
+.public-commerce-hub{padding:clamp(30px,6vw,78px) clamp(18px,4vw,44px) 60px;max-width:1188px;min-height:70vh}
+.public-commerce-hub .commerce-intro p{color:var(--public-muted)}
+.public-commerce-hub .commerce-intro h1{color:var(--public-fg)}
+.public-commerce-hub .public-home-note a{text-decoration:underline;text-underline-offset:3px}

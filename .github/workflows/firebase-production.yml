@@ -209,4 +209,6 @@ jobs:
           fi
 
       - name: Verify public legal pages live
-        run: node scripts/verify-live-legal.mjs
+        run: |
+          node scripts/verify-live-legal.mjs
+          LIVE_DOMAIN=nestcommerce.millionsnest.com node scripts/verify-live-legal.mjs
