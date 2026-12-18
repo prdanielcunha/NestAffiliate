@@ -45,3 +45,9 @@ test('Radar highlights seasonal windows and traceable hypotheses',async({page})=
  await page.getByRole('button',{name:/Usar termo na mineração/}).first().click();
  await expect(page.locator('.discovery-controls input').first()).not.toHaveValue('');
 });
+test('Radar passes a product and source country to mining',async({page})=>{
+ await page.goto('/global');
+ await page.getByRole('link',{name:/Ver anúncios e minerar/}).first().click();
+ await expect(page.locator('.discovery-controls input').first()).not.toHaveValue('');
+ await expect(page.locator('.discovery-controls select').last()).not.toHaveValue('ALL');
+});
