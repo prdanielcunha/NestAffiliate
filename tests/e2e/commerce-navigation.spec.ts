@@ -31,3 +31,17 @@ test('central fits mobile and desktop, with persistent light and dark modes',asy
  await page.reload();
  await expect(page.locator('html')).toHaveAttribute('data-theme',theme!);
 });
+test('Radar highlights seasonal windows and traceable hypotheses',async({page})=>{
+ await page.goto('/global');
+ await expect(page.locator('.timeline')).toBeVisible();
+ await expect(page.locator('.rank').first()).toBeVisible();
+ for(const width of [360,390,1440]){
+  await page.setViewportSize({width,height:844});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+ }
+ await page.locator('.timeline').click();
+ await expect(page).toHaveURL(/\/global\/calendar$/);
+ await page.goto('/global/research');
+ await page.getByRole('button',{name:/Usar termo na mineração/}).first().click();
+ await expect(page.locator('.discovery-controls input').first()).not.toHaveValue('');
+});

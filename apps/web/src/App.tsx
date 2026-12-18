@@ -580,8 +580,11 @@ function Login() {
 
 function NavGlyph({route}:{route:string}){
   const base={width:18,height:18,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:1.7,strokeLinecap:'round' as const,strokeLinejoin:'round' as const,'aria-hidden':true as const};
+  if(route==='/global/calendar')return <svg {...base}><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>;
+  if(route==='/global/research')return <svg {...base}><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>;
+  if(route==='/global/evidence')return <svg {...base}><path d="M4 20V10m8 10V4m8 16v-7"/></svg>;
   if(route==='/'||route==='/affiliate')return <svg {...base}><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10Z"/><path d="M9 21v-8h6v8"/></svg>;
-  if(route==='/affiliate/radar'||route==='/global/evidence'||route==='/global/research'||route==='/global')return <svg {...base}><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m12 12 6-6"/></svg>;
+  if(route==='/affiliate/radar'||route==='/global')return <svg {...base}><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m12 12 6-6"/></svg>;
   if(route==='/affiliate/campaigns')return <svg {...base}><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M8 5V3h8v2M7 11h10M7 15h7"/></svg>;
   if(route==='/affiliate/results')return <svg {...base}><path d="M4 20V12m5 8V7m5 13v-5m5 5V4"/><path d="M2 21h20"/></svg>;
   if(route==='/connections')return <svg {...base}><path d="M9 15l6-6M8 8l-2 2a4 4 0 0 0 6 6l2-2m2-6 2-2a4 4 0 0 0-6-6l-2 2" /></svg>;
@@ -593,7 +596,7 @@ function Shell({ children, locale, setLocale }: { children: React.ReactNode; loc
   const { t } = useI18n();
   const { logout, role } = useAuth();
   const [commandOpen, setCommandOpen] = useState(false);
-  const [theme, setTheme] = useState<'dark' | 'light'>(() => (localStorage.getItem('na_theme') as 'dark' | 'light') || 'light');
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => (localStorage.getItem('na_theme') as 'dark' | 'light') || 'dark');
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -628,7 +631,7 @@ function Shell({ children, locale, setLocale }: { children: React.ReactNode; loc
     ['/affiliate/library',t('library')],['/affiliate/boards',t('boards')],['/affiliate/video-studio',tr('Estúdio de vídeos','Video studio','Estudio de vídeos')],['/affiliate/prompt-studio',t('promptStudio')],['/connections',t('connections')]
   ] : [];
   const shared: Array<[string,string]> = [['/settings',t('settings')],['/workspace',t('workspace')],['/ai-cost',t('cost')],['/help',t('help')]];
-  const mobile: Array<[string,string]> = [['/',central], ...primary.filter(([to])=>to!=='/' && (mode!=='affiliate'||to!=='/affiliate')).slice(0,3)];
+  const mobile: Array<[string,string]> = mode==='global' ? [['/',central],['/global','Radar'],['/global/research',tr('Minerar','Search','Buscar')],['/global/evidence',tr('Análise','Review','Análisis')],['/global/calendar',tr('Agenda','Calendar','Agenda')]] : [['/',central], ...primary.filter(([to])=>to!=='/' && (mode!=='affiliate'||to!=='/affiliate')).slice(0,3)];
   const [menuOpen,setMenuOpen]=useState(false);
 
   return (
@@ -3154,7 +3157,7 @@ export function App() {
       <SyncErrorBanner kind={store.syncError} onDismiss={store.clearSyncError} onRetry={store.retryPending} />
       <Routes>
         <Route path="/" element={<CommerceHome/>} />
-        <Route path="/global" element={<GlobalHome/>} />
+        <Route path="/global" element={<GlobalHome key={org} organizationId={org}/>} />
         <Route path="/affiliate" element={<Today campaigns={store.campaigns} schedules={scheduleStore.schedules} agentReport={dailyAgentReport} organizationId={org} />} />
         <Route path="/affiliate/radar" element={<Radar addCampaign={store.add} organizationId={org} editable={editable} />} />
         <Route path="/global/evidence" element={<EuropeRadar key={org+":"+(auth.user?.uid??"")} organizationId={org} actorId={auth.user?.uid??""} editable={editable} />} />

@@ -4,6 +4,7 @@ import {useAuth} from '../lib/auth';
 import {db} from '../lib/firebase';
 import {PUBLIC_LISTINGS} from '../../../../packages/radar/discovery-samples';
 import './discovery-feed.css';
+import {priorities} from '../../../../packages/radar/priority';
 type DiscoveryAd={adId:string;country:string;advertiser:string;title:string;body:string;start:string|null;observedAt:string;reach:number|null};
 const seeds=[
  {country:'ES',term:'plantillas descargables'},{country:'PT',term:'ficheiros digitais'},
@@ -33,7 +34,7 @@ function groups(ads:readonly DiscoveryAd[]){
  const map=new Map<string,DiscoveryAd[]>();for(const a of ads){const key=[a.country,a.advertiser.toLowerCase(),a.title.toLowerCase().replace(/\s+/g,' ')].join('|');const list=map.get(key)||[];list.push(a);map.set(key,list)}
  return [...map.values()].map(list=>({lead:list.slice().sort((a,b)=>b.observedAt.localeCompare(a.observedAt))[0]!,ads:list.length,oldest:list.map(a=>a.start).filter((x):x is string=>!!x).sort()[0]??null})).sort((a,b)=>b.ads-a.ads||(a.oldest??'9999').localeCompare(b.oldest??'9999')||b.lead.observedAt.localeCompare(a.lead.observedAt));
 }
-export function DiscoveryFeed({organizationId}:{organizationId:string}){
+export function DiscoveryFeed({organizationId,compact=false}:{organizationId:string;compact?:boolean}){
  const {user,role}=useAuth();
  const [ads,setAds]=useState<DiscoveryAd[]>([]),[mode,setMode]=useState('digital'),[market,setMarket]=useState('ALL'),[busy,setBusy]=useState(false),[status,setStatus]=useState('Referências públicas disponíveis. Carregando o histórico Meta…'),[shown,setShown]=useState(12);
  const controller=useRef<AbortController|null>(null);
@@ -46,9 +47,10 @@ export function DiscoveryFeed({organizationId}:{organizationId:string}){
   }).catch(()=>{if(active)setStatus('Histórico Meta indisponível. As referências públicas anteriores continuam disponíveis.');});
   return()=>{active=false;controller.current?.abort()};
  },[organizationId]);
- async function scan(theme=mode){
+ const [keyword,setKeyword]=useState('');
+ async function scan(theme=mode,term=''){
   if(!user||busy)return;const presets=scans[theme]??seeds;
-  const planned=presets.filter(q=>market==='ALL'||q.country===market);
+  const planned=(term?seeds.map(s=>({...s,term})):presets).filter(q=>market==='ALL'||q.country===market);
   if(!planned.length)return;
   const c=new AbortController();controller.current=c;setBusy(true);setShown(12);
   let success=0,total=0;
@@ -66,12 +68,34 @@ export function DiscoveryFeed({organizationId}:{organizationId:string}){
   }catch{setStatus(c.signal.aborted?'Pesquisa cancelada; resultados já recebidos preservados.':'Falha de conexão. Resultados anteriores preservados.')}
   finally{controller.current=null;setBusy(false)}
  }
+ const [filter,setFilter]=useState('');
  const selected=groups(ads.filter(a=>market==='ALL'||a.country===market));
  const listings=PUBLIC_LISTINGS.filter(l=>market==='ALL'||l.country===market);
+ const ranked=priorities(ads.filter(a=>market==='ALL'||a.country===market),listings,Date.now());
+ const results=ranked.filter(r=>!filter||r.category===filter);
+ const board=<section className="priority">
+ <h2>Prioridade de pesquisa</h2>
+ <div className="rank-tabs">{['',...new Set(ranked.map(r=>r.category))].map(c=><button type="button" key={c} aria-pressed={filter===c} onClick={()=>setFilter(c)}>{c||'Todas'}</button>)}</div>
+ {!results.length&&<p>Sem categoria correspondente. Selecione Todas ou consulte os anúncios brutos.</p>}
+ {results.slice(0,compact?3:results.length).map((r,i)=><details className="rank" key={r.country+r.category} open={i===0}>
+ <summary><span>{r.country}</span><strong>{r.title}</strong><b>{r.points}/6</b></summary>
+ <div><meter min="0" max="6" value={r.points}/>
+ <p>{r.local?'Oferta local recente':'Sem oferta local recente'} · {r.fresh} anúncios recentes · {r.count} anunciantes identificados</p>
+ <strong>{!r.points?'Atualizar fontes':results.filter(x=>x.points===r.points).length>1?'Empate técnico':i===0?'Minha primeira investigação':'Alternativa'}</strong>
+ <p>{!r.local||!r.fresh?'Confirme a oferta e a procura no país antes de testar. ':''}{r.test}</p>
+ <a target="_blank" rel="noreferrer" href={'https://trends.google.com/trends/explore?geo='+r.country+'&q='+encodeURIComponent(r.term)}>Pesquisar “{r.term}” ↗</a>
+ {!compact&&<button type="button" className="button secondary" disabled={busy} onClick={()=>{setMarket(r.country);setKeyword(r.term);document.querySelector<HTMLInputElement>('.discovery-controls input')?.focus()}}>Usar termo na mineração · {r.country}</button>}
+ <details><summary>Fontes da categoria ({r.offers.length+r.matches.length})</summary>
+ {r.offers.map(o=><a key={o.url} target="_blank" rel="noreferrer" href={o.url}>{o.observedOn} · {o.title} ↗</a>)}
+ {r.matches.map(a=><a key={a.adId} target="_blank" rel="noreferrer" href={'https://www.facebook.com/ads/library/?id='+a.adId}>{a.observedAt.slice(0,10)} · {a.advertiser} · {a.title} ↗</a>)}</details></div></details>)}
+ <details><summary>Como calculamos a nota?</summary><p>Últimos 30 dias por país e categoria. Oferta pública vale 2 pontos, presença na Meta vale 2 e cada anunciante identificado vale 1, até 2. Repetir anúncios não soma pontos. Empates em ordem alfabética. A correspondência por palavras pode errar. Confira as fontes e compare buscas e listagens no Etsy Marketplace Insights.</p></details>
+ <p>Hipóteses de produto. Vendas e margem ainda não verificadas.</p></section>;
+ if(compact)return <><small role="status">{status||'Consultando histórico Meta…'}</small>{board}</>;
  return <section className="discovery-feed" aria-label="Radar de oportunidades">
  <header><h2>Descobrir oportunidades</h2><p>Resultados primeiro. Selecione um tema e deixe o Radar consultar a Meta; os formulários manuais são opcionais.</p></header>
- <div className="discovery-controls"><label>Tema<select value={mode} disabled={busy} onChange={e=>setMode(e.target.value)}><option value="digital">Produtos digitais</option><option value="education">Atividades educativas</option><option value="meals">Planejamento de refeições</option><option value="budget">Orçamento familiar</option><option value="planning">Organização e planejamento</option><option value="craft">Moldes e artesanato</option><option value="business">Ferramentas para negócios</option></select></label><label>Mercado de pesquisa<select value={market} disabled={busy} onChange={e=>{setMarket(e.target.value);setShown(12)}}><option value="ALL">Europa · 4 mercados</option><option value="ES">Espanha</option><option value="PT">Portugal</option><option value="FR">França</option><option value="IT">Itália</option></select></label><button className="button primary" disabled={busy||!user||!['owner','admin'].includes(role??'')} onClick={()=>void scan()}>{busy?'Pesquisando…':'Pesquisar oportunidades automaticamente'}</button>{busy&&<button className="button secondary" onClick={()=>controller.current?.abort()}>Cancelar pesquisa</button>}</div>
+ <div className="discovery-controls"><label>Termo local opcional<input maxLength={60} disabled={busy} placeholder="Ex. borsa uncinetto" value={keyword} onChange={e=>setKeyword(e.target.value)}/></label><label>Tema<select value={mode} disabled={busy||!!keyword.trim()} onChange={e=>setMode(e.target.value)}><option value="digital">Produtos digitais</option><option value="education">Atividades educativas</option><option value="meals">Planejamento de refeições</option><option value="budget">Orçamento familiar</option><option value="planning">Organização e planejamento</option><option value="craft">Moldes e artesanato</option><option value="business">Ferramentas para negócios</option></select></label><label>Mercado de pesquisa<select value={market} disabled={busy} onChange={e=>{setFilter('');setMarket(e.target.value);setShown(12)}}><option value="ALL">Europa · 4 mercados</option><option value="ES">Espanha</option><option value="PT">Portugal</option><option value="FR">França</option><option value="IT">Itália</option></select></label><button className="button primary" disabled={busy||!user||!['owner','admin'].includes(role??'')} onClick={()=>void scan(mode,keyword.trim())}>{busy?'Pesquisando…':'Pesquisar oportunidades automaticamente'}</button>{busy&&<button className="button secondary" onClick={()=>controller.current?.abort()}>Cancelar pesquisa</button>}</div>
  <p role="status" className="discovery-status">{status}</p>
+ {board}
  <div className="discovery-kpis"><div><strong>{selected.length}</strong><span>Grupos de anúncios observados</span></div><div><strong>{listings.length}</strong><span>Referências públicas pesquisadas</span></div><div><strong>Não confirmado</strong><span>Vendas próprias</span></div></div>
  {selected.length>0&&<><h3>Sinais Meta · priorizados por anúncios distintos e data inicial</h3><p>São pistas de pesquisa, não um ranking de vendas. Alcance europeu não é receita, nem quantidade de compradores.</p><div className="discovery-grid">{selected.slice(0,shown).map(({lead:a,ads:count,oldest})=><article key={a.country+':'+a.adId}><small>API OFICIAL · {a.country}</small><h4>{a.title}</h4><p>{a.advertiser}</p>{a.body&&a.body!==a.title&&<p className="discovery-excerpt">{a.body}</p>}<dl><dt>Anúncios distintos</dt><dd>{count}</dd><dt>Data inicial observada</dt><dd>{oldest?.slice(0,10)||'Não informada'}</dd><dt>Alcance UE deste anúncio</dt><dd>{a.reach?.toLocaleString('pt-BR')??'Não informado'}</dd></dl><a href={'https://www.facebook.com/ads/library/?id='+a.adId} target="_blank" rel="noopener noreferrer">Ver anúncio oficial</a><small>Consultado em {a.observedAt.slice(0,10)}</small></article>)}</div>{selected.length>shown&&<button className="button secondary" onClick={()=>setShown(n=>n+12)}>Mostrar mais anúncios</button>}</>}
  <h3>Três linhas para aprofundar agora</h3><p>Hipóteses de produto próprio baseadas na pesquisa anterior. Ainda não são vencedoras: há concorrência e demanda por comprovar.</p>
