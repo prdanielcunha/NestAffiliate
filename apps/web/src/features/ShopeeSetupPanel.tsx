@@ -85,7 +85,7 @@ export function ShopeeSetupPanel(){
         <strong>{t('shopeeWorksNowTitle')}</strong>
         <span>{t('shopeeWorksNowBody')}</span>
       </div>
-      <NavLink className="button primary" to="/radar">{t('shopeeUseNow')}</NavLink>
+      <NavLink className="button primary" to="/affiliate/radar">{t('shopeeUseNow')}</NavLink>
     </div>}
 
     {!status?.configured && <div className="meli-setup-grid">

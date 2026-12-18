@@ -18,12 +18,12 @@ export function getCampaignJourney(campaign:Campaign,locale:string):Stage[]{
    && ['AUTHORIZED','USER_PROVIDED','GENERATED','PLATFORM_PROVIDED'].includes(v.creativeAsset.rightsStatus));
  const approved=['PUBLICATION_READY','PUBLISHED'].includes(campaign.status);
  return [
-  {id:'product',name:l('Escolher produto','Choose product','Elegir producto'),details:l('Produto vindo do Radar','Chosen in Radar','Elegido del Radar'),done:true,target:'/radar'},
+  {id:'product',name:l('Escolher produto','Choose product','Elegir producto'),details:l('Produto vindo do Radar','Chosen in Radar','Elegido del Radar'),done:true,target:'/affiliate/radar'},
   {id:'affiliate',name:pinterestAffiliateMethod(product)==='SHOPEE_TAG'?l('Marcação Shopee','Shopee tag','Etiqueta Shopee'):l('Conferir link','Verify affiliate link','Verificar enlace'),details:pinterestAffiliateMethod(product)==='SHOPEE_TAG'?l('Confirmada na etapa de publicação','Confirmed at posting step','Confirmada al publicar'):l('Gerar na sua conta, não no Radar','Generate in your account, not the Radar','Generar en tu cuenta, no en Radar'),done:linkKnown,target:'#review-product'},
   {id:'creative',name:l('Títulos e descrição','Titles and description','Título y descripción'),details:l('Preparar o Creative Pack','Prepare Creative Pack','Preparar Creative Pack'),done:pack,target:'#review-creative'},
   {id:'image',name:l('Imagem com ChatGPT','Image with ChatGPT','Imagen con ChatGPT'),details:l('Copiar prompt, gerar, importar e comparar','Copy prompt, generate, import and compare','Copiar prompt, generar, importar y comparar'),done:image,target:'#review-creative'},
   {id:'approval',name:l('Aprovar o Pin','Approve the Pin','Aprobar el Pin'),details:l('Conferir imagem e dados finais','Check final image and information','Revisar imagen y datos'),done:approved,target:'#review-final'},
-  {id:'publication',name:l('Publicar no Pinterest','Publish on Pinterest','Publicar en Pinterest'),details:l('Copiar campos e confirmar URL do Pin','Copy fields and confirm public Pin URL','Copiar campos y confirmar URL'),done:campaign.status==='PUBLISHED',target:approved?'/publish/'+campaign.id:'#review-final'},
+  {id:'publication',name:l('Publicar no Pinterest','Publish on Pinterest','Publicar en Pinterest'),details:l('Copiar campos e confirmar URL do Pin','Copy fields and confirm public Pin URL','Copiar campos y confirmar URL'),done:campaign.status==='PUBLISHED',target:approved?'/affiliate/publish/'+campaign.id:'#review-final'},
  ];
 }
 export function CampaignJourney({campaign,mode='review'}:{campaign:Campaign;mode?:'review'|'publish'}){
@@ -36,7 +36,7 @@ export function CampaignJourney({campaign,mode='review'}:{campaign:Campaign;mode
     <h2>{mode==='publish'?l('Publicar no Pinterest','Publish on Pinterest','Publicar en Pinterest'):l('Falta pouco para o seu Pin','Your Pin is taking shape','Tu Pin está tomando forma')}</h2>
     <p>{mode==='publish'?l('Baixe a arte, copie os campos para o Pinterest e registre o link da publicação. Nada é publicado automaticamente.','Download, copy the Pinterest fields and save the public URL. No automatic posting.','Descarga, copia los datos y registra el enlace. Sin publicación automática.'):
      l('A campanha está salva. Veja apenas o próximo passo ou abra todas as etapas.','Your campaign is saved. See the next action or expand all steps.','Tu campaña está guardada. Mira el siguiente paso o abre todas las etapas.')}</p></div>
-   {mode==='publish'&&<NavLink to={'/review/'+campaign.id} className="button secondary">{l('Voltar à revisão','Back to review','Volver a la revisión')}</NavLink>}
+   {mode==='publish'&&<NavLink to={'/affiliate/review/'+campaign.id} className="button secondary">{l('Voltar à revisão','Back to review','Volver a la revisión')}</NavLink>}
   </div>}
   <details className="campaign-journey-details">
    <summary>{l('Ver todas as etapas e retomar uma anterior','See all steps','Ver todos los pasos')}</summary>

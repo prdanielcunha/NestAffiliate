@@ -1,6 +1,7 @@
 import {useEffect,useState} from 'react';
 import type {Locale} from '../lib/i18n';
 import {BrandLogo} from './BrandLogo';
+import {CommerceBrand} from './CommerceHome';
 import './public-home.css';
 
 type HomeCopy={
@@ -84,13 +85,13 @@ export function PublicHomePage({locale,onLocaleChange}:{
 }){
   const c=copy[locale]??copy['pt-BR'];
   useEffect(()=>{
-    document.title='NestAffiliate — Affiliate Intelligence by MillionsNest';
+    document.title='NestCommerce · NestAffiliate by MillionsNest';
     document.documentElement.lang=locale;
   },[locale]);
   return <div className="public-home">
     <header className="public-home-header">
       <a href="/" className="public-home-brand">
-        <BrandLogo/>
+        <CommerceBrand/>
       </a>
       <nav aria-label={locale==='pt-BR'?'Navegação do site':locale==='es'?'Navegación del sitio':'Site navigation'}>
         <a href="#recursos">{c.navFeatures}</a>
@@ -105,6 +106,10 @@ export function PublicHomePage({locale,onLocaleChange}:{
       </div>
     </header>
     <main id="principal">
+      {window.location.pathname==='/' && <section className="public-commerce-choice">
+        <h2>{locale==='pt-BR'?'Escolha sua operação':locale==='es'?'Elige tu operación':'Choose your operation'}</h2>
+        <div><a href="/global"><strong>Radar Global</strong><span>{locale==='pt-BR'?'Pesquisa de mercados e produtos digitais próprios':locale==='es'?'Investigación de mercados y productos propios':'Market research and original digital products'} ↗</span></a><a href="/affiliate"><strong>NestAffiliate</strong><span>{locale==='pt-BR'?'Produtos de afiliados, campanhas e comissões':locale==='es'?'Productos de afiliación, campañas y comisiones':'Affiliate products, campaigns and commissions'} ↗</span></a></div>
+      </section>}
       <section className="public-home-hero">
         <div className="public-home-hero-copy">
           <p className="public-home-eyebrow">{c.eyebrow}</p>

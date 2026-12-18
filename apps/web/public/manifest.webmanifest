@@ -1,11 +1,11 @@
 {
-  "name": "NestAffiliate — MillionsNest",
-  "short_name": "NestAffiliate",
-  "description": "Affiliate Intelligence by MillionsNest",
+  "name": "NestCommerce — MillionsNest",
+  "short_name": "NestCommerce",
+  "description": "Inteligência comercial por MillionsNest",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#111413",
-  "theme_color": "#111413",
+  "background_color": "#66374c",
+  "theme_color": "#66374c",
   "icons": [
     {
       "src": "/brand/icon-192.png?v=3",

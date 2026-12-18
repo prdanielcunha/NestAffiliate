@@ -4,7 +4,7 @@ test.describe('Revenue 3 Premium Home — evidence-first UX',()=>{
   test.skip(process.env.VITE_REVENUE_RADAR_3_ENABLED!=='true','Premium Home requires Revenue 3 flag');
 
   test('keeps the next action and real campaign counts visible',async({page})=>{
-    await page.goto('/');
+    await page.goto('/affiliate');
     const hero=page.locator('.home-hero');
     await expect(hero).toBeVisible();
     await expect(hero.getByRole('heading',{level:1})).toContainText('Encontre a oportunidade.');
@@ -16,7 +16,7 @@ test.describe('Revenue 3 Premium Home — evidence-first UX',()=>{
   });
 
   test('shows evidence and agent activity on demand',async({page})=>{
-    await page.goto('/');
+    await page.goto('/affiliate');
     const research=page.locator('.home-research-disclosure');
     await expect(research).toBeVisible();
     await expect(research).not.toHaveAttribute('open','');
@@ -29,7 +29,7 @@ test.describe('Revenue 3 Premium Home — evidence-first UX',()=>{
 
   test('premium page and bottom navigation fit narrow screens',async({page})=>{
     await page.setViewportSize({width:360,height:780});
-    await page.goto('/');
+    await page.goto('/affiliate');
     await expect(page.locator('.home-hero')).toBeVisible();
     const size=await page.evaluate(()=>({
       scroll:document.documentElement.scrollWidth,

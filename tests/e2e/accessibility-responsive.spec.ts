@@ -11,10 +11,10 @@ async function seriousAccessibilityViolations(page: import('@playwright/test').P
 }
 
 test('primary surfaces have no serious automated accessibility violations', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/affiliate');
   expect(await seriousAccessibilityViolations(page)).toEqual([]);
 
-  await page.getByRole('link', { name: 'Radar' }).first().click();
+  await page.getByRole('link', { name: 'Produtos' }).first().click();
   expect(await seriousAccessibilityViolations(page)).toEqual([]);
 
   await page.getByRole('link', { name: 'Campanhas' }).first().click();
@@ -25,7 +25,7 @@ test('responsive matrix has no horizontal overflow', async ({ page }) => {
   const widths = [360, 390, 768, 1024, 1440, 1920];
   for (const width of widths) {
     await page.setViewportSize({ width, height: width < 600 ? 844 : 1000 });
-    await page.goto('/');
+    await page.goto('/affiliate');
     const home = await page.evaluate(() => ({
       scrollWidth: document.documentElement.scrollWidth,
       clientWidth: document.documentElement.clientWidth,
@@ -42,7 +42,7 @@ test('responsive matrix has no horizontal overflow', async ({ page }) => {
 });
 
 test('keyboard focus can reach primary actions', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/affiliate');
   await page.keyboard.press('Tab');
   let reachedInteractive = false;
   for (let index = 0; index < 20; index += 1) {
@@ -58,7 +58,7 @@ test('keyboard focus can reach primary actions', async ({ page }) => {
 
 test('reduced motion preference keeps the application usable', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  await page.goto('/affiliate');
   await expect(page.getByRole('heading', { name: 'NestAffiliate trabalhou por você.' })).toBeVisible();
   await page.getByRole('link', { name: /Revisar 3 campanhas/i }).click();
   await page.getByRole('button',{name:'3 · Conferir e publicar'}).click();
