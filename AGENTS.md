@@ -1,5 +1,7 @@
 # Regras permanentes para agentes
 
+Para retomar o projeto, consulte o [guia de continuidade](docs/HANDOFF.md). As regras deste arquivo continuam canônicas.
+
 Leia `README.md` e a documentação pertinente antes de editar; preserve o escopo, segurança e fluxo de release do projeto.
 
 ## Autoridade comercial MillionsNest — leitura obrigatória
