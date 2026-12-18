@@ -12,13 +12,14 @@ export function MarketCompare({ad,history,suggested,enabled,search}:Props){
  const destination=manual?custom.trim():countries[market]!;
  const [batch,setBatch]=useState<DiscoveryAd[]|null>(null);
  const [message,setMessage]=useState('');
+ const [copyOnly,setCopyOnly]=useState(false);
  const [copy,setCopy]=useState('');
  const [loading,setLoading]=useState(false);
  const controller=useRef<AbortController|null>(null);
  const area=useRef<HTMLTextAreaElement>(null);
  useEffect(()=>()=>controller.current?.abort(),[]);
  const matches=compareAds(ad,batch??history,market,term,Date.now());
- const prompt=promptFor(ad,manual?destination:market,term,matches,batch!==null,manual);
+ const prompt=promptFor(ad,manual?destination:market,term,matches,batch!==null,manual,copyOnly);
  function reset(value:string){setTerm(value);setBatch(null);setMessage('');setCopy('')}
  async function run(){
   const c=new AbortController();controller.current=c;setLoading(true);setMessage('');setCopy('');setBatch(null);
@@ -45,6 +46,9 @@ export function MarketCompare({ad,history,suggested,enabled,search}:Props){
  <p>{a.advertiser}{same?' · mesmo anunciante':''} · {hits.join(', ')}</p>
  <small>{screen.days??'—'} dias até a consulta · alcance UE {a.reach?.toLocaleString('pt-BR')??'—'} · {screen.pass?'passou em prazo e alcance':screen.blockers.join(', ')}</small></div>)}
  </>}
+ <label>O que gerar no ChatGPT<select value={copyOnly?'copy':'all'} onChange={e=>{setCopyOnly(e.target.value==='copy');setCopy('')}}>
+ <option value="all">Produto + campanha</option><option value="copy">Só anúncio e página de venda</option></select></label>
+ <small>Três versões de anúncio, uma recomendação e a página completa com chamadas para ação.</small>
  <label>Prompt para {destination||"o destino"}<textarea ref={area} readOnly rows={5} value={prompt}/></label>
  <button type="button" className="button primary" disabled={loading||!destination} onClick={()=>void copyPrompt()}>Copiar prompt para ChatGPT</button>
  <small role="status">{copy}</small>
