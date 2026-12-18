@@ -1,0 +1,9 @@
+.cmine .cm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:14px;margin:16px 0}
+.cmine article,.cmine label{display:grid;gap:8px;min-width:0;overflow-wrap:anywhere}
+.cmine article{padding:16px;border:1px solid #8798a64d;border-radius:14px;margin:8px 0}
+.cmine label{padding:5px 0;font-weight:500}
+.cmine input:not([type=checkbox]),.cmine select,.cmine textarea{width:100%;min-width:0;box-sizing:border-box;padding:11px;border-radius:9px;border:1px solid #8997a8;background:transparent;color:inherit;font:inherit}
+.cmine input[type=checkbox]{width:18px;height:18px;vertical-align:middle}
+.cmine a:not(.button){color:inherit;text-decoration:underline;text-underline-offset:3px}
+.cmine select option{color:CanvasText;background:Canvas}
+.cmine .button{white-space:normal}

@@ -1,3 +1,4 @@
+import {Complaints} from './features/Complaints';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { NavLink, Navigate, Route, Routes, useNavigate, useParams, useLocation } from 'react-router-dom';
 import type { ApprovalEvent, Campaign, ProductTruth, PublicationPackage, PublicationSchedule } from '@nestaffiliate/core';
@@ -625,7 +626,7 @@ function Shell({ children, locale, setLocale }: { children: React.ReactNode; loc
   const primary: Array<[string,string]> = mode==='affiliate' ? [
     ['/affiliate',t('today')],['/affiliate/radar',products],['/affiliate/campaigns',t('campaigns')],['/affiliate/results',t('results')]
   ] : mode==='global' ? [
-    ['/global',tr('Visão geral','Overview','Resumen')],['/global/research',tr('Mineração','Research','Investigación')],['/global/evidence',tr('Evidências e validação','Evidence & validation','Evidencias y validación')],['/global/calendar',tr('Calendário','Calendar','Calendario')]
+    ['/global',tr('Visão geral','Overview','Resumen')],['/global/research',tr('Mineração','Research','Investigación')],['/global/complaints',tr('Reclamações','Complaints','Reclamaciones')],['/global/evidence',tr('Evidências e validação','Evidence & validation','Evidencias y validación')],['/global/calendar',tr('Calendário','Calendar','Calendario')]
   ] : [['/',central],['/global',global],['/affiliate',affiliate]];
   const secondary: Array<[string,string]> = mode==='affiliate' ? [
     ['/affiliate/library',t('library')],['/affiliate/boards',t('boards')],['/affiliate/video-studio',tr('Estúdio de vídeos','Video studio','Estudio de vídeos')],['/affiliate/prompt-studio',t('promptStudio')],['/connections',t('connections')]
@@ -3162,6 +3163,7 @@ export function App() {
         <Route path="/affiliate/radar" element={<Radar addCampaign={store.add} organizationId={org} editable={editable} />} />
         <Route path="/global/evidence" element={<EuropeRadar key={org+":"+(auth.user?.uid??"")} organizationId={org} actorId={auth.user?.uid??""} editable={editable} />} />
         <Route path="/global/calendar" element={<><NavLink className="button secondary" to="/global/research">{locale==='pt-BR'?'Mineração global':locale==='es'?'Investigación global':'Global research'}</NavLink><SeasonalCalendar /></>} />
+        <Route path="/global/complaints" element={<Complaints key={org+":"+(auth.user?.uid??"")} organizationId={org} actorId={auth.user?.uid??""} editable={editable} />} />
         <Route path="/global/research" element={<ManualGlobalResearch key={org+":"+(auth.user?.uid??"")} organizationId={org} actorId={auth.user?.uid??""} editable={editable} admin={auth.role==="owner"||auth.role==="admin"} />} />
         <Route path="/affiliate/campaigns" element={<Campaigns campaigns={store.campaigns} />} />
         <Route path="/affiliate/review/:id" element={<Review campaigns={store.campaigns} update={store.update} editable={editable} />} />
