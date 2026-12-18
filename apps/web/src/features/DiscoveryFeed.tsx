@@ -1,3 +1,4 @@
+import {MarketCompare} from './MarketCompare';
 import {useEffect,useRef,useState} from 'react';
 import {collection,getDocs,limit,orderBy,query} from 'firebase/firestore';
 import {useAuth} from '../lib/auth';
@@ -57,10 +58,20 @@ export function DiscoveryFeed({organizationId,compact=false}:{organizationId:str
   return()=>{active=false;controller.current?.abort()};
  },[organizationId]);
  const [keyword,setKeyword]=useState(seed?.term??'');
+ const [excludedLimit,setExcludedLimit]=useState(6);
+ async function compare(country:string,term:string,signal:AbortSignal){
+  if(!user||!['owner','admin'].includes(role??''))throw new Error('Consulta restrita ao administrador.');
+  const token=await user.getIdToken();
+  const response=await fetch('/api/v1/nestaffiliate/radar/search',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({organizationId,country,term,status:'ACTIVE'}),signal:AbortSignal.any([signal,AbortSignal.timeout(60000)])});
+  const payload=await response.json();
+  if(!response.ok||payload.status!=='QUERY_SUCCEEDED'||!Array.isArray(payload.rows))throw new Error(errLabels[String(payload.error)]??'Falha ao consultar a Meta.');
+  const incoming:DiscoveryAd[]=payload.rows.flatMap((v:unknown)=>{const a=parseAd(v);return a&&a.country===country?[a]:[]});
+  return incoming;
+ }
  async function scan(theme=mode,term=''){
   if(!user||busy)return;const presets=scans[theme]??seeds;
   const planned=(term?seeds.map(s=>({...s,term})):presets).filter(q=>market==='ALL'||q.country===market);
-  if(!planned.length)return;setBatch([]);setScope('');setQueryLabel(planned.map(q=>q.country+' · '+q.term).join(' / '));
+  if(!planned.length)return;setExcludedLimit(6);setBatch([]);setScope('');setQueryLabel(planned.map(q=>q.country+' · '+q.term).join(' / '));
   const c=new AbortController();controller.current=c;setBusy(true);setShown(12);
   let success=0,total=0;
   try{
@@ -83,9 +94,31 @@ export function DiscoveryFeed({organizationId,compact=false}:{organizationId:str
  const ranked=priorities(ads.filter(a=>market==='ALL'||a.country===market),listings,Date.now());
  const source=batch??(scope?ranked.find(r=>r.category===scope)?.matches??[]:ads.filter(a=>market==='ALL'||a.country===market));
  const selected=modelAds(source,ads,PUBLIC_LISTINGS,Date.now());
+ const best=selected.filter(r=>r.eligible);
+ const excluded=selected.filter(r=>!r.eligible);
+ const cards=(rows:typeof selected)=><div className="discovery-grid">{rows.map(({a,count,eligible,screen,blockers,score,reasons,target,targets,adapt,category},index)=><article key={a.country+':'+a.adId}>
+ <small>#{index+1} · {countries[a.country]} · {eligible?score+'/6 sinais de contexto':'Fora do filtro'}</small>
+ <strong>{eligible?(index===0?'Estudar primeiro':'Outra referência'):'Não priorizar'}</strong>
+ <h4>{a.title}</h4><p>{a.advertiser}</p>
+ <a href={'https://www.facebook.com/ads/library/?id='+a.adId} target="_blank" rel="noopener noreferrer">Ver anúncio oficial ↗</a>
+ <p>{screen.days===null?'Início desconhecido':screen.days+' dias entre início e consulta'}</p>
+ {!eligible&&<p><b>Motivo</b> · {blockers.join(' · ')}</p>}
+ {eligible&&<p><b>Por quê?</b> {reasons.join(' · ')||'Sem sinais suficientes'}.</p>}
+ {eligible&&target?<><strong>{eligible?'Testar interesse':'Investigar'} em {countries[target.country]}</strong>
+ <p>{category} · {target.local?'Oferta pública recente':'Sem oferta pública recente'} · {target.independent} outro(s) anunciante(s) na amostra local. {target.strength===2?'Duas fontes de oferta.':'Uma única fonte de oferta.'} Demanda e margem em aberto.</p>
+ {targets.length>1&&<p>Também comparar {targets.slice(1).map(t=>countries[t.country]).join(', ')}.</p>}
+ <p><b>O que modelar</b> {adapt}</p>
+ <p>Sem gastar, apresente uma amostra original a compradores que você já alcança. Pergunte quem pagaria o preço proposto. Desconte taxas, reembolsos e tempo de produção antes de decidir.</p>
+ <button className="button secondary" type="button" disabled={busy} onClick={()=>prepare(target.country,target.term,target.category)}>Preparar busca · {target.term}</button></>:null}
+ <dl><dt>Pessoas alcançadas na União Europeia</dt><dd>{a.reach?.toLocaleString('pt-BR')??'Sem dado'}</dd><dt>Vendas deste anúncio</dt><dd>Desconhecidas</dd></dl>
+ <small>Alcance do anúncio aberto no link, não a soma do grupo nem apenas o país pesquisado.</small>
+ <MarketCompare ad={a} history={ads} suggested={target?.country} enabled={!busy&&!!user&&['owner','admin'].includes(role??'')} search={compare}/>
+ <details><summary>Detalhes · {count} anúncio(s) no grupo</summary><p>{a.body}</p><p>Início informado · {a.start?.slice(0,10)??'Sem dado'}<br/>Consulta · {a.observedAt.slice(0,10)}</p>
+ {target?.offers.map(o=><a key={o.url} href={o.url} target="_blank" rel="noreferrer">{o.title} ↗ </a>)}</details>
+ </article>)}</div>;
  const results=ranked.filter(r=>!filter||r.category===filter);
  const board=<section className="priority">
- <h2>Prioridade de pesquisa</h2>
+ <h2>{compact?'Prioridade de pesquisa':'Prioridades por categoria · histórico'}</h2>
  <p>Caixa zero · Sem anúncios pagos. {ranked.some(r=>r.fresh)?'Confira a triagem individual antes de modelar.':'Nenhuma categoria com anúncio no filtro. As ideias abaixo são hipóteses.'}</p>
  <div className="rank-tabs">{['',...new Set(ranked.map(r=>r.category))].map(c=><button type="button" key={c} aria-pressed={filter===c} onClick={()=>setFilter(c)}>{c||'Todas'}</button>)}</div>
  {!results.length&&<p>Sem categoria correspondente. Selecione Todas ou consulte os anúncios brutos.</p>}
@@ -108,33 +141,19 @@ export function DiscoveryFeed({organizationId,compact=false}:{organizationId:str
  <header><h2>Descobrir oportunidades</h2><p>Resultados primeiro. Selecione um tema e deixe o Radar consultar a Meta; os formulários manuais são opcionais.</p></header>
  <div className="discovery-controls"><label>Termo local opcional<input maxLength={60} disabled={busy} placeholder="Ex. borsa uncinetto" value={keyword} onChange={e=>setKeyword(e.target.value)}/></label><label>Tema<select value={mode} disabled={busy||!!keyword.trim()} onChange={e=>setMode(e.target.value)}><option value="digital">Produtos digitais</option><option value="education">Atividades educativas</option><option value="meals">Planejamento de refeições</option><option value="budget">Orçamento familiar</option><option value="planning">Organização e planejamento</option><option value="craft">Moldes e artesanato</option><option value="business">Ferramentas para negócios</option></select></label><label>Mercado de pesquisa<select value={market} disabled={busy} onChange={e=>{setFilter('');setBatch(null);setScope('');setMarket(e.target.value);setShown(12)}}><option value="ALL">Europa · 4 mercados</option><option value="ES">Espanha</option><option value="PT">Portugal</option><option value="FR">França</option><option value="IT">Itália</option></select></label><button className="button primary" disabled={busy||!user||!['owner','admin'].includes(role??'')} onClick={()=>void scan(mode,keyword.trim())}>{busy?'Pesquisando…':'Pesquisar oportunidades automaticamente'}</button>{busy&&<button className="button secondary" onClick={()=>controller.current?.abort()}>Cancelar pesquisa</button>}</div>
  <p role="status" className="discovery-status">{status}</p>
- <h3>{batch?'Anúncios desta pesquisa':'Anúncios do histórico'} · {selected.length} grupos</h3>
+ <h3>{batch?'Anúncios desta pesquisa':'Anúncios do histórico'} · {selected.length} {selected.length===1?'grupo':'grupos'}</h3>
  {batch&&<p>{queryLabel} <button type="button" className="button secondary" disabled={busy} onClick={()=>{setBatch(null);setStatus('Histórico salvo.')}}>Ver histórico</button></p>}
  <details><summary>Como escolhemos os exemplos?</summary><p>Um ponto por sinal listado, até seis. Para entrar primeiro, o anúncio precisa ter anunciante identificado, consulta recente, formato, uso concreto e indício local em outro país. O filtro exige consulta nos últimos 7 dias, pelo menos 15 dias desde o início e alcance de 1.000 pessoas na União Europeia. Entre os aprovados vêm primeiro os de 20 dias ou mais, depois a nota de contexto e o maior alcance. São cortes de pesquisa escolhidos para poupar tempo. Agrupamos títulos iguais do mesmo anunciante por país e mostramos o melhor exemplo. O intervalo entre início e consulta não comprova veiculação contínua. Alcance não mede lucro. A busca por palavras pode errar.</p>
  <p>Comparamos Portugal, Espanha, Itália e França nos registros disponíveis dos últimos 30 dias. Priorizamos destinos com oferta pública e outro anunciante na categoria. Empates em ordem alfabética. Poucos resultados não comprovam baixa concorrência. A nota mede utilidade para estudo, não retorno financeiro.</p></details>
  {!selected.length&&<p>{busy?'Buscando anúncios…':'Nenhum anúncio neste recorte. Confira o estado da consulta acima ou tente outro termo.'}</p>}
  {!!selected.length&&<strong>{selected.some(x=>x.eligible)?'Referências para pesquisa gratuita · vendas não comprovadas':'Nenhum anúncio recomendado. Apenas registros para consulta.'}</strong>}
- <div className="discovery-grid">{selected.slice(0,shown).map(({a,count,eligible,screen,blockers,score,reasons,target,targets,adapt,category},index)=><article key={a.country+':'+a.adId}>
- <small>#{index+1} · {countries[a.country]} · {eligible?score+'/6 sinais de contexto':'Fora do filtro'}</small>
- <strong>{eligible?(index===0?'Estudar primeiro':'Outra referência'):'Não priorizar'}</strong>
- <h4>{a.title}</h4><p>{a.advertiser}</p>
- <a href={'https://www.facebook.com/ads/library/?id='+a.adId} target="_blank" rel="noopener noreferrer">Ver anúncio oficial ↗</a>
- <p>{screen.days===null?'Início desconhecido':screen.days+' dias entre início e consulta'}</p>
- {!eligible&&<p><b>Motivo</b> · {blockers.join(' · ')}</p>}
- {eligible&&<p><b>Por quê?</b> {reasons.join(' · ')||'Sem sinais suficientes'}.</p>}
- {eligible&&target?<><strong>{eligible?'Testar interesse':'Investigar'} em {countries[target.country]}</strong>
- <p>{category} · {target.local?'Oferta pública recente':'Sem oferta pública recente'} · {target.independent} outro(s) anunciante(s) na amostra local. {target.strength===2?'Duas fontes de oferta.':'Uma única fonte de oferta.'} Demanda e margem em aberto.</p>
- {targets.length>1&&<p>Também comparar {targets.slice(1).map(t=>countries[t.country]).join(', ')}.</p>}
- <p><b>O que modelar</b> {adapt}</p>
- <p>Sem gastar, apresente uma amostra original a compradores que você já alcança. Pergunte quem pagaria o preço proposto. Desconte taxas, reembolsos e tempo de produção antes de decidir.</p>
- <button className="button secondary" type="button" disabled={busy} onClick={()=>prepare(target.country,target.term,target.category)}>Preparar busca · {target.term}</button></>:null}
- <dl><dt>Pessoas alcançadas na União Europeia</dt><dd>{a.reach?.toLocaleString('pt-BR')??'Sem dado'}</dd><dt>Vendas deste anúncio</dt><dd>Desconhecidas</dd></dl>
- <small>Alcance do anúncio aberto no link, não a soma do grupo nem apenas o país pesquisado.</small>
- <details><summary>Detalhes · {count} anúncio(s) no grupo</summary><p>{a.body}</p><p>Início informado · {a.start?.slice(0,10)??'Sem dado'}<br/>Consulta · {a.observedAt.slice(0,10)}</p>
- {target?.offers.map(o=><a key={o.url} href={o.url} target="_blank" rel="noreferrer">{o.title} ↗ </a>)}</details>
- </article>)}</div>
- {selected.length>shown&&<button className="button secondary" onClick={()=>setShown(n=>n+12)}>Mostrar mais anúncios</button>}
+ {cards(best.slice(0,shown))}
+ {best.length>shown&&<button className="button secondary" onClick={()=>setShown(n=>n+12)}>Mostrar mais prioridades</button>}
  {board}
+ {excluded.length>0&&<details className="archive-ads" key={queryLabel+market+String(batch!==null)}><summary>Fora dos critérios · {excluded.length} grupos</summary>
+ {cards(excluded.slice(0,excludedLimit))}
+ {excluded.length>excludedLimit&&<button type="button" className="button secondary" onClick={()=>setExcludedLimit(n=>n+6)}>Mais descartados</button>}</details>}
+
  <h3>Ideias anteriores · sem validação</h3><p>Hipóteses de produto próprio baseadas na pesquisa anterior. Ainda não são vencedoras: há concorrência e demanda por comprovar.</p>
  <div className="discovery-grid">{[
   {key:'education',title:'Kit original de atividades sem ecrãs',description:'Há referências de cadernos digitais na Espanha e um pack local em Portugal anunciado por €6,99 na pesquisa anterior. Diferencial e revisão pedagógica necessários.',source:'https://aventuradosaber.pt/packs/pre-escolar'},
