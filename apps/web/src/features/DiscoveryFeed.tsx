@@ -69,12 +69,12 @@ export function DiscoveryFeed({organizationId,compact=false}:{organizationId:str
     setStatus('Pesquisando '+q.country+' · '+q.term+' ('+(success+1)+'/'+planned.length+')…');
     const response=await fetch('/api/v1/nestaffiliate/radar/search',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({organizationId,country:q.country,term:q.term,status:'ACTIVE'}),signal:AbortSignal.any([c.signal,AbortSignal.timeout(60000)])});
     const payload=await response.json();
-    if(!response.ok||payload.status!=='QUERY_SUCCEEDED'||!Array.isArray(payload.rows)){setStatus((errLabels[String(payload.error)]??'Pesquisa interrompida pela fonte.')+' '+success+'/'+planned.length+' consultas concluídas.');return}
+    if(!response.ok||payload.status!=='QUERY_SUCCEEDED'||!Array.isArray(payload.rows)){if(!success)setBatch(null);setStatus((errLabels[String(payload.error)]??'Pesquisa interrompida pela fonte.')+' '+success+'/'+planned.length+' consultas concluídas.');return}
     const incoming=payload.rows.flatMap((v:unknown)=>{const a=parseAd(v);return a?[a]:[]});
     setBatch(old=>mergeAds(old??[],incoming));setAds(old=>mergeAds(old,incoming));success++;total+=incoming.length;
    }
    setStatus(success+' consultas concluídas · '+total+' anúncios retornados antes da deduplicação. Resultados podem ser parciais pela quota da fonte. Não são vendas confirmadas.');
-  }catch{setStatus(c.signal.aborted?'Pesquisa cancelada; resultados já recebidos preservados.':'Falha de conexão. Resultados anteriores preservados.')}
+  }catch{if(!success)setBatch(null);setStatus(c.signal.aborted?'Pesquisa cancelada; resultados já recebidos preservados.':'Falha de conexão. Resultados anteriores preservados.')}
   finally{controller.current=null;setBusy(false)}
  }
  const [filter,setFilter]=useState('');
