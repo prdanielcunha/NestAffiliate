@@ -48,7 +48,23 @@ export function Complaints({organizationId,actorId,editable}:{organizationId:str
  <a href={links.native} target="_blank" rel="noopener noreferrer">{i===0?'Pesquisar no site':i===3||i===5?'Consultar diretório':'Abrir site'} ↗</a></article>;
  })}</div><p>No Reclame AQUI, experimente os filtros Produto não recebido e Livros. Amplie a categoria se procurar planilhas ou cursos.</p></section>
  <section className="eu-panel"><h2>2. Analisar em lote</h2><p>Cole até 100 relatos públicos sem dados pessoais. Separe com uma linha vazia. A análise é local e o texto não é salvo. Os links não são lidos automaticamente.</p>
- <label>URL e trecho de cada relato<textarea rows={5} maxLength={100000} value={raw} placeholder={'https://www.reclameaqui.com.br/empresa/relato/\nComprei uma apostila por R$ 27,00 e não recebi.'} onChange={e=>{R(e.target.value);M('');A([]);}}/></label>
+ <label>URL e trecho de cada relato<textarea rows={5} maxLength={100000} onPaste={e=>{
+ const html=e.clipboardData.getData('text/html');
+ if(!html||html.length>2000000||raw.trim())return;
+ const template=document.createElement('template');
+ template.innerHTML=html;
+ const snippets=new Map<string,string>();
+ for(const a of template.content.querySelectorAll('a[href]')){
+  const href=a.getAttribute('href')??'';
+  if(!analyze(href)[0]?.url||snippets.has(href))continue;
+  const card=a.closest('article,li,[role="listitem"]')??a.parentElement;
+  const body=(card?.textContent??'').replace(/\s+/g,' ').trim();
+  if(body.length>10&&body.length<=4000)snippets.set(href,href+'\n'+body);
+  if(snippets.size===100)break;
+ }
+ const batch=[...snippets.values()].join('\n\n');
+ if(snippets.size>1&&batch.length<=100000){e.preventDefault();R(batch);A([]);M('Links extraídos da seleção. Verifique cada trecho antes de salvar.');}
+}} value={raw} placeholder={'https://www.reclameaqui.com.br/empresa/relato/\nComprei uma apostila por R$ 27,00 e não recebi.'} onChange={e=>{R(e.target.value);M('');A([]);}}/></label>
  <div className="cm-grid"><label><span><input type="checkbox" checked={low} onChange={e=>L(e.target.checked)}/> Low ticket</span></label>{low&&<label>Teto na moeda original<input type="number" min="0.01" step="0.01" value={cap} onChange={e=>B(e.target.value)}/></label>}</div>
  <p>{results.filter(allowed).length} de {results.length} relatos para conferir · sem conversão cambial</p>
  <button className="button secondary" onClick={()=>{R('');M('');A([]);N('');V('');}}>Limpar análise</button>
@@ -57,11 +73,11 @@ export function Complaints({organizationId,actorId,editable}:{organizationId:str
  <label>Mercado<select value={market} onChange={e=>{G(e.target.value);A([]);}}>{['BR','PT','ES','US','FR','GB','CA','AU','MX','DE','IT'].map(x=><option key={x}>{x}</option>)}</select></label></div>
  <p role="status">{msg}</p>
  {results.map((r,i)=><article key={i}><strong>#{i+1} · {r.issue} · {r.price?new Intl.NumberFormat('pt-BR',{style:'currency',currency:r.price.currency}).format(r.price.minor/100):'Conferir preço'}</strong>
- {r.url&&<a href={r.url} target="_blank" rel="noopener noreferrer">Conferir em {sources[r.source][0]} ↗</a>}
+ {r.url&&<a href={r.url} target="_blank" rel="noopener noreferrer">Conferir em {sources[r.source]?.[0]} ↗</a>}
  {allowed(r)?<button className="button secondary" disabled={!ws.canEdit||busy||!product.trim()||!seller.trim()} onClick={()=>void save(r)}>Confirmar e salvar referência</button>:<span>{r.reason||'Acima do teto ou limite inválido'}</span>}</article>)}</section>
  <section key={q+market} className="eu-panel"><h2>3. Validar a oportunidade</h2>
  <p><a href={'https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country='+market+'&q='+q} target="_blank" rel="noopener noreferrer">Anúncios Meta ↗</a> · <a href={'https://trends.google.com/trends/explore?geo='+market+'&q='+q} target="_blank" rel="noopener noreferrer">Google Trends ↗</a> · <a href={'https://www.google.com/search?q='+q+'+comprar'} target="_blank" rel="noopener noreferrer">Ofertas ↗</a></p>
  <p>Marque somente o que verificou para {product||term||'o produto'}. Pontuação manual desta sessão, sem previsão de vendas.</p>
  {checks.map(([label,w],i)=><label key={label}><span><input type="checkbox" checked={criteria.includes(i)} onChange={e=>A(e.target.checked?[...criteria,i]:criteria.filter(j=>j!==i))}/> {label} (+{w})</span></label>)}
- <h3>Prioridade de pesquisa · {criteria.reduce((a,i)=>a+checks[i][1],0)}/100</h3></section></section>;
+ <h3>Prioridade de pesquisa · {criteria.reduce((a,i)=>a+(checks[i]?.[1]??0),0)}/100</h3></section></section>;
 }

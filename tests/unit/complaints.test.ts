@@ -9,10 +9,10 @@ describe('complaint triage',()=>{
   expect(rows[1].reason).toBe('Duplicado');
  });
  it('rejects lookalikes, ambiguity and unwanted products',()=>{
-  for(const s of [row.replace('.br/','.br.evil.com/'),row+' R$ 19,90',row+' paguei frete',url+' PDF R$ 10']) expect(analyze(s)[0].reason).toBeTruthy();
+  for(const s of [row.replace('.br/','.br.evil.com/'),row+' R$ 19,90',row+' paguei frete',url+' PDF R$ 10']) expect(analyze(s)[0]?.reason).toBeTruthy();
  });
  it('handles suffix currency and encoded queries',()=>{
-  expect(analyze('https://portaldaqueixa.com/brands/a/b paguei 9,90 €')[0].price?.minor).toBe(990);
+  expect(analyze('https://portaldaqueixa.com/brands/a/b paguei 9,90 €')[0]?.price?.minor).toBe(990);
   expect(new URL(searchLinks(0,'a & b',['PDF'],30).indexed).searchParams.get('q')).toBe('site:reclameaqui.com.br a & b "PDF"');
  });
 });
