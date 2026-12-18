@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import {LEGACY_CONNECTIONS_URL,requiresLegacyOAuth} from '../lib/legacyOAuth';
 
 const REDIRECT_URI='https://nestaffiliate.millionsnest.com/integrations/meli/callback';
 const DEV_CENTER='https://developers.mercadolivre.com.br/';
@@ -24,7 +25,9 @@ export function MercadoLivreSetupPanel(){
   const [copiedRedirect,setCopiedRedirect]=useState(false);
   const [error,setError]=useState('');
 
+  const legacyOAuth=requiresLegacyOAuth(window.location.origin);
   async function begin(){
+    if(legacyOAuth){window.location.assign(LEGACY_CONNECTIONS_URL);return;}
     const appId=clientId.trim();
     if(!/^\d+$/.test(appId)){
       setError('Cole o App ID numérico criado no DevCenter do Mercado Livre.');
@@ -63,6 +66,7 @@ export function MercadoLivreSetupPanel(){
       </p>
     </div>
 
+    {legacyOAuth&&<p className="notice">Para reconectar com segurança, a autorização inicia no endereço registrado do NestAffiliate. Nenhum código ou verificador é transferido entre os domínios.</p>}
     <div className="meli-setup-grid">
       <label>
         <span>Redirect URI exata</span>
@@ -87,7 +91,7 @@ export function MercadoLivreSetupPanel(){
 
     <div className="opportunity-actions">
       <a className="button secondary" href={DEV_CENTER} target="_blank" rel="noreferrer">Abrir DevCenter</a>
-      <button className="button primary" onClick={()=>void begin()}>Autorizar Mercado Livre</button>
+      <button className="button primary" onClick={()=>void begin()}>{legacyOAuth?'Abrir autorização no NestAffiliate':'Autorizar Mercado Livre'}</button>
     </div>
 
     <div className="list-surface">

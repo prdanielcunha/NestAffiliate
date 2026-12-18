@@ -613,7 +613,7 @@ function Shell({ children, locale, setLocale }: { children: React.ReactNode; loc
   }, []);
 
   const { pathname } = useLocation();
-  const mode = pathname.startsWith('/global') ? 'global' : pathname.startsWith('/affiliate') ? 'affiliate' : 'central';
+  const mode = pathname.startsWith('/global') ? 'global' : (pathname.startsWith('/affiliate')||pathname==='/connections') ? 'affiliate' : 'central';
   const tr = (pt:string,en:string,es:string) => locale==='pt-BR'?pt:locale==='es'?es:en;
   const central = tr('Central','Home','Central');
   const global = tr('Radar Global','Global Radar','Radar Global');

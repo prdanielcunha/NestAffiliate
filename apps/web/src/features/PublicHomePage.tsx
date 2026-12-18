@@ -84,7 +84,7 @@ export function PublicHomePage({locale,onLocaleChange}:{
   onLocaleChange:(next:Locale)=>void;
 }){
   const c=copy[locale]??copy['pt-BR'];
-  const landing=window.location.pathname==='/';
+  const landing=window.location.pathname==='/'&&window.location.hostname!=='nestaffiliate.millionsnest.com';
   const tr=(pt:string,en:string,es:string)=>locale==='pt-BR'?pt:locale==='es'?es:en;
   useEffect(()=>{
     document.title=landing?'NestCommerce · MillionsNest':'NestAffiliate · NestCommerce by MillionsNest';
@@ -96,7 +96,7 @@ export function PublicHomePage({locale,onLocaleChange}:{
         <CommerceBrand/>
       </a>
       <nav aria-label={locale==='pt-BR'?'Navegação do site':locale==='es'?'Navegación del sitio':'Site navigation'}>
-        {landing?<a href="/about">NestAffiliate</a>:<><a href="#recursos">{c.navFeatures}</a><a href="#como-funciona">{c.navHow}</a></>}
+        {landing?<a href="/about">NestAffiliate</a>:<><a href="#recursos">{c.navFeatures}</a><a href="#como-funciona">{c.navHow}</a><a href="https://nestcommerce.millionsnest.com/">NestCommerce</a></>}
         <a href="/privacy">{c.navPrivacy}</a>
       </nav>
       <div className="public-home-actions">

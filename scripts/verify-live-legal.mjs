@@ -46,14 +46,16 @@ try {
   const rootHtml=await rootResponse.text();
   if(!rootHtml.includes('NestAffiliate — inteligência de afiliados e criação de Pins'))
     throw new Error('LIVE_PUBLIC_HOME_HTML_NOT_CRAWLABLE '+rootUrl);
-  await page.locator('.public-home-hero h1').waitFor({state:'visible',timeout:30000});
+  const commerceHost=new URL(base).hostname==='nestcommerce.millionsnest.com';
+  await page.locator(commerceHost?'.public-commerce-hub h1':'.public-home-hero h1').waitFor({state:'visible',timeout:30000});
   const rootText=await page.locator('main').innerText();
-  if(!rootText.includes('NestAffiliate') || !rootText.includes('MillionsNest') ||
+  if(!rootText.includes('NestAffiliate') || !rootText.includes(commerceHost?'Radar Global':'MillionsNest') ||
      await page.locator('.login-card').count()!==0)
     throw new Error('LIVE_PUBLIC_HOME_AUTH_WALL '+rootUrl);
   if(await page.locator('a[href="/privacy"]').count()===0 ||
      await page.locator('a[href="/login"]').count()===0)
     throw new Error('LIVE_PUBLIC_HOME_MISSING_LINKS '+rootUrl);
+  if(commerceHost && (await page.locator('main a[href="/global"]').count()!==1 || await page.locator('main a[href="/affiliate"]').count()!==1)) throw new Error('NESTCOMMERCE_OPERATIONS_MISSING '+rootUrl);
   console.log('NESTAFFILIATE_LIVE_PUBLIC_HOME_OK='+rootUrl);
 
   const aboutUrl=base+'/about';

@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import {afterEach,expect,test} from 'vitest';
 import {cleanup,render,screen} from '@testing-library/react';
+import {LEGACY_CONNECTIONS_URL,requiresLegacyOAuth} from '../../apps/web/src/lib/legacyOAuth';
 import {PublicHomePage} from '../../apps/web/src/features/PublicHomePage';
 
 afterEach(()=>{cleanup();window.history.replaceState(null,'','/');});
@@ -19,4 +20,10 @@ test('affiliate overview remains independently accessible for partner review',()
   render(<PublicHomePage locale="pt-BR" onLocaleChange={()=>{}}/>);
   expect(screen.getByRole('heading',{name:'O que o NestAffiliate oferece'})).toBeTruthy();
   expect(screen.queryByRole('heading',{name:'Radar Global'})).toBeNull();
+});
+
+test('new host uses the registered legacy OAuth entry instead of storing state on another origin',()=>{
+  expect(requiresLegacyOAuth('https://nestcommerce.millionsnest.com')).toBe(true);
+  expect(requiresLegacyOAuth('https://nestaffiliate.millionsnest.com')).toBe(false);
+  expect(LEGACY_CONNECTIONS_URL).toBe('https://nestaffiliate.millionsnest.com/connections');
 });

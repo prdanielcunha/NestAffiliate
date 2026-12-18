@@ -3,6 +3,7 @@ import {useAuth} from '../lib/auth';
 import {useI18n} from '../lib/i18n-context';
 import {PINTEREST_CALLBACK,pinterestRequest,pinterestError,startPinterestConnection,type PinterestStatus,type PinterestBoard} from '../services/pinterestBroker';
 import './pinterest-setup.css';
+import {LEGACY_CONNECTIONS_URL,requiresLegacyOAuth} from '../lib/legacyOAuth';
 
 export function PinterestSetupPanel() {
   const auth=useAuth(),{locale}=useI18n();
@@ -13,6 +14,7 @@ export function PinterestSetupPanel() {
   const [title,setTitle]=useState(''),[description,setDescription]=useState(''),[link,setLink]=useState('https://nestaffiliate.millionsnest.com/');
   const [alt,setAlt]=useState(''),[image,setImage]=useState(''),[rights,setRights]=useState(false),[consent,setConsent]=useState(false);
   const boardRequest=useRef<string|null>(null),pinRequest=useRef<string|null>(null);
+  const legacyOAuth=requiresLegacyOAuth(window.location.origin);
   const identity=auth.user&&auth.organizationId?{user:auth.user,organizationId:auth.organizationId}:null;
   useEffect(()=>{
     let active=true;
@@ -60,8 +62,9 @@ export function PinterestSetupPanel() {
       })}>{status.configured?pick('Substituir chave e reconectar','Replace secret and reconnect','Sustituir clave y reconectar'):pick('Salvar chave no servidor','Save secret on server','Guardar clave en el servidor')}</button>
     </div>}
     <p className="muted">{pick('A chave não é validada apenas por ser salva. A conexão OAuth confirma se ela funciona. Nunca envie chaves, tokens ou códigos por chat.','Saving does not validate the secret; the OAuth connection verifies it. Never send secrets, tokens or codes in chat.','Guardar no valida la clave; la conexión OAuth confirma si funciona. No envíes claves, tokens ni códigos por chat.')}</p>
-    <div className="actions"><button className="button primary" disabled={busy||!status?.configured} onClick={()=>void run(async()=>{if(identity)await startPinterestConnection(identity);})}>
-      {pick('Conectar Pinterest','Connect Pinterest','Conectar Pinterest')}</button>
+    {legacyOAuth&&<p className="notice">{pick('Para conectar ou reconectar, abra o endereço registrado do NestAffiliate. A sessão OAuth permanece no mesmo domínio.','To connect or reconnect, open the registered NestAffiliate address. The OAuth session remains on the same domain.','Para conectar o reconectar, abre la dirección registrada de NestAffiliate. La sesión OAuth permanece en el mismo dominio.')}</p>}
+    <div className="actions">{legacyOAuth?<a className="button primary" href={LEGACY_CONNECTIONS_URL}>{pick('Abrir autorização no NestAffiliate','Open authorization on NestAffiliate','Abrir autorización en NestAffiliate')}</a>:<button className="button primary" disabled={busy||!status?.configured} onClick={()=>void run(async()=>{if(identity)await startPinterestConnection(identity);})}>
+      {pick('Conectar Pinterest','Connect Pinterest','Conectar Pinterest')}</button>}
       {status?.connected&&<button className="button secondary" disabled={busy} onClick={()=>void run(async()=>{
         if(!identity)return;await pinterestRequest(identity,'/disconnect',{});setBoards([]);setBoard('');
         setStatus(await pinterestRequest<PinterestStatus>(identity,'/status'));
