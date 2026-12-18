@@ -46,6 +46,11 @@ test('keeps source visible during comparison and prepares local prompt',async({p
  await panel.getByLabel('O que gerar no ChatGPT').selectOption('copy');
  await expect(panel.locator('textarea')).toHaveValue(/Crie uma campanha original para Portugal/);
  await expect(panel.locator('textarea')).toHaveValue(/id=12/);
+ await panel.getByLabel('Quantidade real').fill('300');
+ await expect(panel.getByRole('button',{name:'Copiar prompt para ChatGPT'})).toBeDisabled();
+ await panel.getByLabel('Unidade da oferta').fill('receitas');
+ await panel.getByLabel('Vantagem comprovada').fill('em uma panela');
+ await expect(panel.locator('textarea')).toHaveValue(/300 receitas.*em uma panela/);
  await panel.getByRole('button',{name:'Copiar prompt para ChatGPT'}).click();
  await expect(panel.getByText(/Prompt copiado|Copie o texto selecionado/)).toBeVisible();
 });

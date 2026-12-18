@@ -27,16 +27,22 @@ export function compareAds(origin:DiscoveryAd,rows:DiscoveryAd[],market:string,t
  }).filter(x=>x.hits.length>=Math.min(2,Math.max(1,words.length)));
  return matches.sort((a,b)=>b.screen.stage-a.screen.stage||b.hits.length-a.hits.length||(b.a.reach??0)-(a.a.reach??0));
 }
-export function promptFor(a:DiscoveryAd,market:string,term:string,examples:ReturnType<typeof compareAds>,searched:boolean,manual=false,copyOnly=false){
+export function promptFor(a:DiscoveryAd,market:string,term:string,examples:ReturnType<typeof compareAds>,searched:boolean,manual=false,copyOnly=false,offer?:{count:string;unit:string;benefit:string}){
+ const confirmed=offer&&/^[1-9][0-9]{0,6}$/.test(offer.count)&&offer.unit.trim();
+ const hook=confirmed
+  ? `Quantidade declarada pronta pelo responsável: ${offer.count} ${offer.unit.trim()}. Mantenha a quantidade e traduza a unidade com precisão. Benefício informado: ${offer.benefit.trim()||'não fornecido, confirmar antes de publicar'}. Abra as três imagens com o numeral em algarismos e a unidade, em destaque máximo. Repita o número no título principal da página e em pelo menos um título de anúncio. Não converta atividades em aulas, páginas em receitas ou variações em novos itens. Se houver divergência com a entrega, suspenda a promessa.`
+  : 'Quantidade própria ainda não confirmada. Nunca use números do concorrente, do alcance, de um plano futuro ou de exemplos. Mostre uma opção de layout com [N] e a unidade, marcada como rascunho. Para a versão publicável use uma demonstração específica sem inventar volume.';
  const data={origem:countries[a.country],titulo:a.title,trecho:a.body,link:'https://www.facebook.com/ads/library/?id='+a.adId,consulta:a.observedAt,inicio:a.start,alcanceUE:a.reach,termo:term,base:manual?'pesquisa manual pendente':searched?'consulta Meta':'histórico parcial',comparaveis:examples.slice(0,3).map(x=>({titulo:x.a.title,link:'https://www.facebook.com/ads/library/?id='+x.a.adId,consulta:x.a.observedAt,alcanceUE:x.a.reach,intervaloDias:x.screen.days,restricoes:x.screen.blockers}))};
- const campaign=`Escreva as peças prontas para uso no idioma e variante locais do destino. Explique a escolha em português do Brasil. Se faltar confirmação de produto, entrega ou preço, apresente rascunhos e marque as lacunas separadamente. Nunca atribua ao nosso produto números, resultados, avaliações, imagens ou garantias do concorrente. Não invente descontos, urgência, depoimentos ou promessas de resultado.
+ const campaign=`${!confirmed&&offer?.benefit.trim()?'Vantagem declarada pelo responsável: '+offer.benefit.trim():''}
+Escreva as peças prontas para uso no idioma e variante locais do destino. Explique a escolha em português do Brasil. Se faltar confirmação de produto, entrega ou preço, apresente rascunhos e marque as lacunas separadamente. Nunca atribua ao nosso produto números, resultados, avaliações, imagens ou garantias do concorrente. Não invente descontos, urgência, depoimentos ou promessas de resultado.
 
 A. Escolha uma pessoa, uma situação concreta em que sente a necessidade e um resultado desejado. Distinga quem compra de quem usa. Extraia a principal objeção. Use palavras naturais que esse público usaria.
-B. Crie três anúncios alternativos para o mesmo produto. Explore uma dificuldade cotidiana, o resultado desejado e uma demonstração ou quantidade comprovada. Para cada versão entregue:
+B. Crie três anúncios alternativos para o mesmo produto. ${hook}
+Faça a vantagem saltar aos olhos em um segundo. Varie o argumento depois do número: 1) facilidade de uso imediato, 2) trabalho repetitivo que se evita, 3) variedade útil para uma situação específica. Prefira verbos concretos e contraste visual forte. Elimine chamadas genéricas que serviriam para qualquer produto. Não invente tempo poupado, resultados ou funcionalidades. Para cada versão entregue:
 - Imagem: uma única frase de 3 a 7 palavras, legível em miniatura no celular. Sem lista de benefícios. Descreva à parte uma cena que mostre o produto em uso, com espaço para a frase.
-- Título: até 8 palavras. Acrescente um motivo concreto para clicar sem repetir a imagem.
+- Título: até 8 palavras. Acrescente um motivo concreto para clicar sem duplicar a frase inteira da imagem.
 - Descrição: até 2 frases curtas. Mostre o benefício e o que a pessoa verá ao clicar. Finalize com um CTA específico de até 5 palavras.
-- Escolha uma versão para publicar primeiro. Justifique pela clareza, relevância, diferenciação e credibilidade. Não invente taxa de cliques. Revise as contagens antes de entregar.
+- Escolha uma versão para publicar primeiro. Escolha a vantagem mais perceptível no primeiro olhar e justifique pela clareza, relevância, diferenciação e credibilidade. Não invente taxa de cliques. Revise as contagens antes de entregar.
 C. Página de venda: escreva o texto completo para celular, seção por seção, em continuidade com o anúncio escolhido. Use parágrafos curtos e subtítulos que façam sentido numa leitura rápida. Entregue:
 1) Primeira tela com título, subtítulo, prévia real sugerida e botão. Cumprir imediatamente a promessa do clique. Se convidou para ver uma amostra, mostre-a antes de pedir a compra.
 2) Situação vivida pelo comprador, transformação plausível e demonstração passo a passo com um exemplo real do material. Explique o diferencial diante de alternativas gratuitas.
