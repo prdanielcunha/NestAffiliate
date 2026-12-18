@@ -24,13 +24,16 @@ export function CommerceHome(){
   </section>;
 }
 
-export function GlobalHome(){
-  const {locale}=useI18n();
-  const tr=(pt:string,en:string,es:string)=>locale==='pt-BR'?pt:locale==='es'?es:en;
-  const tools: Array<[string,string,string]> = [
-    ['/global/research',tr('Mineração global','Global research','Investigación global'),tr('Pesquise ofertas por país e reúna fontes, demanda e concorrência.','Research offers by country and gather sources, demand and competition.','Investiga ofertas por país, demanda y competencia.')],
-    ['/global/evidence',tr('Evidências e validação','Evidence & validation','Evidencias y validación'),tr('Consulte sinais Meta e registre avaliações, cenários financeiros e rascunhos. O piloto histórico usa Portugal.','Review Meta signals, assessments, financial scenarios and drafts. The historical pilot uses Portugal.','Consulta señales Meta y registra evaluaciones, escenarios y borradores. El piloto histórico usa Portugal.')],
-    ['/global/calendar',tr('Calendário comercial','Commercial calendar','Calendario comercial'),tr('Planeje pesquisas sazonais e encontre janelas de oportunidade.','Plan seasonal research and find opportunity windows.','Planifica investigaciones estacionales y ventanas de oportunidad.')],
-  ];
-  return <section className="commerce-home global-home"><header className="commerce-intro"><div className="commerce-mode">Cash-first</div><h1>Radar Global</h1><p>{tr('Primeiro caixa. Depois escala. Investigue mercados com evidências antes de investir.','Cash first. Scale later. Investigate markets with evidence before investing.','Primero caja. Después escala. Investiga mercados con evidencia antes de invertir.')}</p></header><div className="commerce-gate"><strong>{tr('Não investir sem validação','Do not invest without validation','No invertir sin validación')}</strong><p>{tr('Anúncios não comprovam vendas. Priorize pesquisa gratuita, produto original, margem conservadora e aprovação humana.','Ads do not prove sales. Prioritize free research, original products, conservative margins and human approval.','Los anuncios no prueban ventas. Prioriza la investigación gratuita, el producto original, el margen conservador y la aprobación humana.')}</p></div><div className="commerce-global-tools">{tools.map(([to,title,body])=><NavLink to={to} key={to}><h2>{title}</h2><p>{body}</p><span aria-hidden="true">↗</span></NavLink>)}</div></section>;
+import {DiscoveryFeed} from './DiscoveryFeed';
+import {seasonalEvents} from '../../../../packages/radar/seasonal-intelligence';
+export function GlobalHome({organizationId}:{organizationId:string}){
+ const {locale}=useI18n();
+ const today=new Intl.DateTimeFormat('sv-SE').format(new Date());
+ const events=seasonalEvents.filter(e=>e.date>=today).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,3);
+ return <section className="noir"><header><h1>Radar Global</h1><small>META + WEB</small></header>
+ <div className="commerce-global-tools quick"><NavLink to="/global/research">Mineração global ↗</NavLink><NavLink to="/global/evidence">Análise ↗</NavLink></div>
+ <NavLink className="timeline" to="/global/calendar"><strong>{locale==='en'?'Seasonal calendar':locale==='es'?'Calendario estacional':'Calendário sazonal'} ↗</strong>
+ <div>{events.map(e=><span key={e.id}><b>{e.date.slice(8)}/{e.date.slice(5,7)}</b>{e.name}</span>)}</div></NavLink>
+ <DiscoveryFeed organizationId={organizationId} compact/>
+ </section>;
 }
