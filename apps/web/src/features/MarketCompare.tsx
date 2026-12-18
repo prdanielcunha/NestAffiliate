@@ -12,6 +12,10 @@ export function MarketCompare({ad,history,suggested,enabled,search}:Props){
  const destination=manual?custom.trim():countries[market]!;
  const [batch,setBatch]=useState<DiscoveryAd[]|null>(null);
  const [message,setMessage]=useState('');
+ const [count,setCount]=useState('');
+ const [unit,setUnit]=useState('');
+ const [benefit,setBenefit]=useState('');
+ const incomplete=!!(count||unit.trim())&&(!/^[1-9][0-9]{0,6}$/.test(count)||!unit.trim());
  const [copyOnly,setCopyOnly]=useState(false);
  const [copy,setCopy]=useState('');
  const [loading,setLoading]=useState(false);
@@ -19,7 +23,7 @@ export function MarketCompare({ad,history,suggested,enabled,search}:Props){
  const area=useRef<HTMLTextAreaElement>(null);
  useEffect(()=>()=>controller.current?.abort(),[]);
  const matches=compareAds(ad,batch??history,market,term,Date.now());
- const prompt=promptFor(ad,manual?destination:market,term,matches,batch!==null,manual,copyOnly);
+ const prompt=promptFor(ad,manual?destination:market,term,matches,batch!==null,manual,copyOnly,{count,unit,benefit});
  function reset(value:string){setTerm(value);setBatch(null);setMessage('');setCopy('')}
  async function run(){
   const c=new AbortController();controller.current=c;setLoading(true);setMessage('');setCopy('');setBatch(null);
@@ -48,9 +52,15 @@ export function MarketCompare({ad,history,suggested,enabled,search}:Props){
  </>}
  <label>O que gerar no ChatGPT<select value={copyOnly?'copy':'all'} onChange={e=>{setCopyOnly(e.target.value==='copy');setCopy('')}}>
  <option value="all">Produto + campanha</option><option value="copy">Só anúncio e página de venda</option></select></label>
- <small>Três versões de anúncio, uma recomendação e a página completa com chamadas para ação.</small>
+ <fieldset style={{minWidth:0,margin:0,padding:12,border:'1px solid var(--border)',borderRadius:12}}>
+ <legend>O que já temos pronto?</legend>
+ <label>Quantidade real<input inputMode="numeric" maxLength={7} value={count} placeholder="Ex. 300" onChange={e=>{setCount(e.target.value);setCopy('')}}/></label>
+ <label>Unidade da oferta<input maxLength={45} value={unit} placeholder="Ex. atividades" onChange={e=>{setUnit(e.target.value);setCopy('')}}/></label>
+ <label>Vantagem comprovada<input maxLength={100} value={benefit} placeholder="Ex. prontas para imprimir" onChange={e=>{setBenefit(e.target.value);setCopy('')}}/></label>
+ {incomplete?<p role="alert">Preencha o número inteiro positivo e a unidade ou deixe ambos vazios.</p>:count?<p><strong style={{fontSize:24,color:'var(--accent)'}}>{count} {unit}</strong><br/>{benefit}</p>:<small>Opcional. Use apenas itens próprios prontos para entregar. Sem quantidade, a versão pública não promete volume.</small>}
+ </fieldset>
  <label>Prompt para {destination||"o destino"}<textarea ref={area} readOnly rows={5} value={prompt}/></label>
- <button type="button" className="button primary" disabled={loading||!destination} onClick={()=>void copyPrompt()}>Copiar prompt para ChatGPT</button>
+ <button type="button" className="button primary" disabled={loading||!destination||incomplete} onClick={()=>void copyPrompt()}>Copiar prompt para ChatGPT</button>
  <small role="status">{copy}</small>
  </details>;
 }
