@@ -38,10 +38,13 @@ test('keeps source visible during comparison and prepares local prompt',async({p
  if(await feed.locator('.archive-ads').count())await feed.locator('.archive-ads > summary').click();
  const panel=feed.locator('.compare-market').first();
  await panel.locator('summary').click();
- await panel.locator('select').selectOption('PT');
+ await panel.getByLabel(/Destino para/).selectOption('PT');
  await panel.getByRole('button',{name:'Buscar similares em Portugal'}).click();
  await expect(panel.getByRole('link',{name:/Receitas low carb para imprimir/})).toBeVisible();
  await expect(feed.getByRole('heading',{name:'Recetas low carb para imprimir'})).toBeVisible();
+ await expect(panel.locator('textarea')).toHaveValue(/id=12/);
+ await panel.getByLabel('O que gerar no ChatGPT').selectOption('copy');
+ await expect(panel.locator('textarea')).toHaveValue(/Crie uma campanha original para Portugal/);
  await expect(panel.locator('textarea')).toHaveValue(/id=12/);
  await panel.getByRole('button',{name:'Copiar prompt para ChatGPT'}).click();
  await expect(panel.getByText(/Prompt copiado|Copie o texto selecionado/)).toBeVisible();
