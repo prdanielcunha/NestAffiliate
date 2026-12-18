@@ -9,6 +9,7 @@ import { MercadoLivreOAuthCallback } from './features/MercadoLivreOAuthCallback'
 import { PinterestOAuthCallback } from './features/PinterestOAuthCallback';
 import './styles.css';
 import './premium-experience.css';
+import './commerce.css';
 
 const publicLegalRoutes = {
   '/privacy': 'privacy',

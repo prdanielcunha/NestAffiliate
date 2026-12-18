@@ -37,11 +37,11 @@ export function WorkspaceLibrary({campaigns,boards,mode}:{campaigns:Campaign[];b
    <div><span className="eyebrow">{c.marketplace} · {c.status}</span><h3>{c.currentVersion.product.title.value}</h3>
     <p>{c.currentVersion.boardName} · {c.currentVersion.keyword} · v{c.currentVersion.version}</p>
    </div>
-   <NavLink className="button secondary" to={c.status==='PUBLICATION_READY'?'/publish/'+c.id:'/review/'+c.id}>{pt?'Abrir campanha':es?'Abrir campaña':'Open campaign'} →</NavLink>
+   <NavLink className="button secondary" to={c.status==='PUBLICATION_READY'?'/affiliate/publish/'+c.id:'/affiliate/review/'+c.id}>{pt?'Abrir campanha':es?'Abrir campaña':'Open campaign'} →</NavLink>
   </article>)}</div>
   {!visible.length&&<div className="empty"><h3>{pt?'Nenhuma campanha neste filtro':es?'No hay campañas con este filtro':'No campaigns match'}</h3>
    <p>{pt?'Ajuste os filtros ou investigue novas oportunidades no Radar.':es?'Cambia los filtros o explora Radar.':'Change the filters or discover products in Radar.'}</p>
-   <NavLink className="button secondary" to="/radar">{pt?'Explorar Radar':'Open Radar'}</NavLink>
+   <NavLink className="button secondary" to="/affiliate/radar">{pt?'Explorar Radar':'Open Radar'}</NavLink>
   </div>}
   <p className="muted">{pt?'As pastas são recomendações editoriais internas; elas não são sincronizadas com o Pinterest sem autorização de API.':es?'Las carpetas no se sincronizan sin acceso autorizado a Pinterest.':'These are local editorial boards, not automatically synchronized with Pinterest.'}</p>
  </div>;

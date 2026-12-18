@@ -90,7 +90,7 @@ export function PerformancePanel({
       <p className="muted">{locale==='pt-BR'?'Recomendações baseadas no estado das campanhas e nos relatórios existentes. Não são promessas de vendas nem conclusões de IA sem dados.':locale==='es'?'Sugerencias basadas en campañas y datos registrados, no promesas de ventas.':'Suggestions use recorded campaign states and measured observations, not revenue predictions.'}</p>
       <div className="radar8-action-grid">{actionPlan.length?actionPlan.map(action=>{
         const index=locale==='en'?1:locale==='es'?2:0;
-        const href=action.to==='/results'?'#pinterest-metrics-import':action.to;
+        const href=action.to==='/affiliate/results'?'#pinterest-metrics-import':action.to;
         const title=actionLabels[action.type][index];
         return <article key={action.type} className="radar8-action">
           <strong>{title}</strong>

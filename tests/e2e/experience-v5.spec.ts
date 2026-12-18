@@ -10,7 +10,7 @@ test('Radar 6 starts with discovery, not a product import form',async({page})=>{
 });
 
 test('Creative concepts have three different visual layouts and preserve 2:3 preview',async({page})=>{
- await page.goto('/');
+ await page.goto('/affiliate');
  await page.getByRole('link',{name:/Revisar 3 campanhas/i}).click();
  await page.getByRole('button',{name:'2 · Imagem'}).click();
  await page.getByRole('button',{name:'Preparar Pin',exact:true}).click();

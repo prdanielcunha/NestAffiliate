@@ -28,8 +28,8 @@ export function PremiumHomeHero({counts,children}:{counts:Counts;children:ReactN
         'De la investigación a la publicación: transforma productos en campañas, prepara creativos y revisa cada detalle. Tú decides.'
       )}</p>
       <div className="home-hero-actions">
-        <NavLink to="/radar" className="button primary">{l('Explorar oportunidades','Explore opportunities','Explorar oportunidades')} <span aria-hidden="true">↗</span></NavLink>
-        <NavLink to="/campaigns" className="button secondary">{l('Minhas campanhas','My campaigns','Mis campañas')}</NavLink>
+        <NavLink to="/affiliate/radar" className="button primary">{l('Explorar oportunidades','Explore opportunities','Explorar oportunidades')} <span aria-hidden="true">↗</span></NavLink>
+        <NavLink to="/affiliate/campaigns" className="button secondary">{l('Minhas campanhas','My campaigns','Mis campañas')}</NavLink>
       </div>
       <p className="home-hero-trust"><span aria-hidden="true">✓</span> {l('Sem publicação automática · Aprovação humana em cada Pin','No automatic publishing · Human approval for every Pin','Sin publicación automática · Aprobación humana en cada Pin')}</p>
       <div className="home-hero-metrics" aria-label={l('Números das suas campanhas','Your campaign counts','Cifras de tus campañas')}>
@@ -46,10 +46,10 @@ export function PremiumHomeJourney(){
   const {locale}=useI18n();
   const l=(pt:string,en:string,es:string)=>localized(locale,pt,en,es);
   const steps=[
-    {n:'01',name:l('Descubra','Discover','Descubre'),description:l('Pesquise sinais, não promessas','Research evidence, not promises','Investiga señales reales'),to:'/radar'},
-    {n:'02',name:l('Escolha','Choose','Elige'),description:l('Confirme anúncio e link','Verify listing and affiliate link','Verifica anuncio y enlace'),to:'/campaigns'},
-    {n:'03',name:l('Crie','Create','Crea'),description:l('Prepare textos e imagem','Prepare copy and image','Prepara texto e imagen'),to:'/campaigns'},
-    {n:'04',name:l('Publique','Publish','Publica'),description:l('Revise e registre o Pin','Review and register the Pin','Revisa y registra el Pin'),to:'/results'},
+    {n:'01',name:l('Descubra','Discover','Descubre'),description:l('Pesquise sinais, não promessas','Research evidence, not promises','Investiga señales reales'),to:'/affiliate/radar'},
+    {n:'02',name:l('Escolha','Choose','Elige'),description:l('Confirme anúncio e link','Verify listing and affiliate link','Verifica anuncio y enlace'),to:'/affiliate/campaigns'},
+    {n:'03',name:l('Crie','Create','Crea'),description:l('Prepare textos e imagem','Prepare copy and image','Prepara texto e imagen'),to:'/affiliate/campaigns'},
+    {n:'04',name:l('Publique','Publish','Publica'),description:l('Revise e registre o Pin','Review and register the Pin','Revisa y registra el Pin'),to:'/affiliate/results'},
   ];
   return <section className="home-flow" aria-label={l('Como funciona','How it works','Cómo funciona')}>
     <header><div><p className="eyebrow">{l('DO PRODUTO AO PIN','FROM PRODUCT TO PIN','DEL PRODUCTO AL PIN')}</p>

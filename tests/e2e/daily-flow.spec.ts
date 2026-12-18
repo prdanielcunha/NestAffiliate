@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('Today → Review → edit → approve → guided publish', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/affiliate');
   await expect(page.getByRole('heading', { name: 'NestAffiliate trabalhou por você.' })).toBeVisible();
 
   await page.getByRole('link', { name: /Revisar 3 campanhas/i }).click();
@@ -25,19 +25,19 @@ test('Today → Review → edit → approve → guided publish', async ({ page }
 
 test('mobile exposes the four primary destinations', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'mobile');
-  await page.goto('/');
+  await page.goto('/affiliate');
   const nav = page.locator('.bottom-nav');
   await expect(nav).toBeVisible();
   await expect(nav.getByRole('link')).toHaveCount(4);
-  await expect(nav.getByRole('link', { name: 'Hoje' })).toBeVisible();
-  await expect(nav.getByRole('link', { name: 'Radar' })).toBeVisible();
+  await expect(nav.getByRole('link', { name: 'Central' })).toBeVisible();
+  await expect(nav.getByRole('link', { name: 'Produtos' })).toBeVisible();
   await expect(nav.getByRole('link', { name: 'Campanhas' })).toBeVisible();
   await expect(nav.getByRole('link', { name: 'Resultados' })).toBeVisible();
 });
 
 
 test('creative preview preserves Pinterest 2:3 output contract', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/affiliate');
   await page.getByRole('link', { name: /Revisar 3 campanhas/i }).click();
  await page.getByRole('button',{name:'3 · Conferir e publicar'}).click();
   const canvas=page.locator('canvas.pin-canvas');
@@ -55,24 +55,24 @@ test('creative preview preserves Pinterest 2:3 output contract', async ({ page }
 });
 
 test('light mode and language switching keep primary navigation usable', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/affiliate');
   const theme=page.getByRole('button',{name:'Theme'});
-  await theme.click();
+  if(await page.locator('html').getAttribute('data-theme')!=='light') await theme.click();
   await expect(page.locator('html')).toHaveAttribute('data-theme','light');
 
   const language=page.getByRole('combobox',{name:'Language'});
   await language.selectOption('en');
-  await expect(page.getByRole('link',{name:'Today'}).first()).toBeVisible();
+  await expect(page.getByRole('link',{name:'Products'}).first()).toBeVisible();
   await expect(page.getByRole('link',{name:'Campaigns'}).first()).toBeVisible();
 
   await language.selectOption('es');
-  await expect(page.getByRole('link',{name:'Hoy'}).first()).toBeVisible();
+  await expect(page.getByRole('link',{name:'Productos'}).first()).toBeVisible();
   await expect(page.getByRole('link',{name:'Campañas'}).first()).toBeVisible();
 });
 
 test('review is usable without horizontal overflow on mobile', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'mobile');
-  await page.goto('/');
+  await page.goto('/affiliate');
   await page.getByRole('link',{name:/Revisar 3 campanhas/i}).click();
  await page.getByRole('button',{name:'3 · Conferir e publicar'}).click();
   const sizes=await page.evaluate(()=>({
@@ -85,7 +85,7 @@ test('review is usable without horizontal overflow on mobile', async ({ page }, 
 
 
 test('scheduled publication returns to Today as an upcoming action', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/affiliate');
   await page.getByRole('link', { name: /Revisar 3 campanhas/i }).click();
  await page.getByRole('button',{name:'3 · Conferir e publicar'}).click();
   await page.getByRole('button', { name: 'Aprovar e ir para publicação →' }).click();
@@ -95,14 +95,14 @@ test('scheduled publication returns to Today as an upcoming action', async ({ pa
   await page.getByRole('button', { name: 'Agendar', exact: true }).click();
   await expect(page.getByText('Agendado', { exact: true })).toBeVisible();
 
-  await page.goto('/');
+  await page.goto('/affiliate');
   await expect(page.getByRole('heading', { name: 'Próximas publicações' })).toBeVisible();
   await expect(page.getByText(/2030/)).toBeVisible();
 });
 
 
 test('Review can prepare a full Pinterest Creative Pack and blocks approval until the generated image is validated', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/affiliate');
   await page.getByRole('link', { name: /Revisar 3 campanhas/i }).click();
  await page.getByRole('button',{name:'2 · Imagem'}).click();
 
@@ -127,7 +127,7 @@ test('Review can prepare a full Pinterest Creative Pack and blocks approval unti
 
 
 test('unsupported creative command is explicit and cannot alter the campaign', async ({page})=>{
-  await page.goto('/');
+  await page.goto('/affiliate');
   await page.getByRole('link',{name:/Revisar 3 campanhas/i}).click();
  await page.getByRole('button',{name:'3 · Conferir e publicar'}).click();
   const edit=page.getByPlaceholder(/Peça qualquer alteração/i);
@@ -139,7 +139,7 @@ test('unsupported creative command is explicit and cannot alter the campaign', a
 });
 
 test('final Pinterest screen explains every field and offers independent copy buttons',async({page})=>{
- await page.goto('/');
+ await page.goto('/affiliate');
  await page.getByRole('link',{name:/Revisar 3 campanhas/i}).click();
  await page.getByRole('button',{name:'3 · Conferir e publicar'}).click();
  await page.getByRole('button',{name:'Aprovar e ir para publicação →'}).click();
@@ -156,7 +156,7 @@ test('final Pinterest screen explains every field and offers independent copy bu
  await expect(guide.getByText(/não confirmam postagem/)).toBeVisible();
 });
 test('custom ChatGPT image prompt preserves mandatory source rules in visible final prompt',async({page})=>{
- await page.goto('/');
+ await page.goto('/affiliate');
  await page.getByRole('link',{name:/Revisar 3 campanhas/i}).click();
  await page.getByRole('button',{name:'2 · Imagem'}).click();
  await page.getByRole('button',{name:'Preparar Pin',exact:true}).click();
@@ -170,7 +170,7 @@ test('custom ChatGPT image prompt preserves mandatory source rules in visible fi
 });
 
 test('Approval with incomplete creative shows actionable blockers and preserves campaign',async({page})=>{
- await page.goto('/');
+ await page.goto('/affiliate');
  await page.getByRole('link',{name:/Revisar 3 campanhas/i}).click();
  await page.getByRole('button',{name:'3 · Conferir e publicar'}).click();
  await page.locator('.pin-expert-journey>summary').click();
@@ -192,7 +192,7 @@ test('Approval with incomplete creative shows actionable blockers and preserves 
  await expect(page.locator('.campaign-grid .campaign-card').first()).toBeVisible();
 });
 test('Review explains affiliate link source and image workflow without claiming automatic commission',async({page})=>{
- await page.goto('/');
+ await page.goto('/affiliate');
  await page.getByRole('link',{name:/Revisar 3 campanhas/i}).click();
  await page.getByRole('button',{name:'3 · Conferir e publicar'}).click();
  await page.locator('.pin-expert-journey>summary').click();
@@ -206,7 +206,7 @@ test('Review explains affiliate link source and image workflow without claiming 
  await expect(page.locator('.pin-preview-provisional')).toContainText(/não é o Pin final/i);
 });
 test('Approved campaign list leads to publishing rather than a confusing review loop',async({page})=>{
- await page.goto('/');
+ await page.goto('/affiliate');
  await page.getByRole('link',{name:/Revisar 3 campanhas/i}).click();
  await page.getByRole('button',{name:'3 · Conferir e publicar'}).click();
  await page.getByRole('button',{name:'Aprovar e ir para publicação →'}).click();
@@ -218,7 +218,7 @@ test('Approved campaign list leads to publishing rather than a confusing review 
 });
 
 test('Review shows NestAI copy as optional, safely previewed, never auto-approved',async({page})=>{
- await page.goto('/');
+ await page.goto('/affiliate');
  await page.getByRole('link',{name:/Revisar 3 campanhas/i}).click();
  await page.getByRole('button',{name:/Ou criar com NestAI/}).click();
  const assist=page.getByRole('region',{name:'Criar textos com NestAI'});
@@ -229,7 +229,7 @@ test('Review shows NestAI copy as optional, safely previewed, never auto-approve
  await expect(assist).toContainText(/nunca são sobrescritos sem aprovação/i);
 });
 test('an incomplete Pin uses a visible requirement count instead of a misleading Approve button',async({page})=>{
- await page.goto('/');
+ await page.goto('/affiliate');
  await page.getByRole('link',{name:/Revisar 3 campanhas/i}).click();
  await page.getByRole('button',{name:'3 · Conferir e publicar'}).click();
  await page.getByRole('button',{name:'2 · Imagem'}).click();

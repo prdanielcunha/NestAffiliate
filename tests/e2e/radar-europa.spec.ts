@@ -1,7 +1,7 @@
 import {expect,test} from '@playwright/test';
 test('Radar Europa supports honest empty state and manual evidence workflow',async({page})=>{
  await page.goto('/radar-europa');
- await expect(page.getByRole('heading',{name:'Radar Europa',exact:true})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Evidências e validação',exact:true})).toBeVisible();
  await expect(page.getByText('Nenhuma oferta registrada.',{exact:false})).toBeVisible();
  await expect(page.getByRole('link',{name:'Pesquisar na Meta'})).toHaveAttribute('href',/country=ES/);
  await page.getByLabel('Mercado',{exact:true}).selectOption('FR');
