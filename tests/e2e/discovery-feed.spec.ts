@@ -40,7 +40,7 @@ test('keeps source visible during comparison and prepares local prompt',async({p
  await panel.locator('summary').click();
  await panel.locator('select').selectOption('PT');
  await panel.getByRole('button',{name:'Buscar similares em Portugal'}).click();
- await expect(panel.getByText('Receitas low carb para imprimir',{exact:true})).toBeVisible();
+ await expect(panel.getByRole('link',{name:/Receitas low carb para imprimir/})).toBeVisible();
  await expect(feed.getByRole('heading',{name:'Recetas low carb para imprimir'})).toBeVisible();
  await expect(panel.locator('textarea')).toHaveValue(/id=12/);
  await panel.getByRole('button',{name:'Copiar prompt para ChatGPT'}).click();
