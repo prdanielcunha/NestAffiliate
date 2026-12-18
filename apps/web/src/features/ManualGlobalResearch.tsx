@@ -98,7 +98,7 @@ export function ManualGlobalResearch({organizationId,actorId,editable,admin}:{or
  {notice&&<p role="status">{notice}</p>}{error&&<p role="alert">{error}</p>}
  <form className="manual-research-form" onSubmit={e=>void add(e)}>
  <label>Origem<select name="origin" required defaultValue="ES" disabled={!canEdit}>{markets.map(m=><option key={m} value={m}>{names.of(m)}</option>)}</select></label>
- <label>Fonte<select name="source" required disabled={!canEdit}>{SOURCE_FAMILIES.map(s=><option key={s}>{s}</option>)}</select></label>
+ <label>Fonte<select aria-label="Fonte" name="source" required disabled={!canEdit}>{SOURCE_FAMILIES.map(s=><option key={s}>{s}</option>)}</select></label>
  <label>Resultado<select value={outcome} disabled={!canEdit} onChange={e=>setOutcome(e.target.value as ResearchObservation['outcome'])}><option value="OFFER">Oferta observada</option><option value="NO_RESULTS">Sem resultados</option><option value="ERROR">Erro</option><option value="TRUNCATED">Pesquisa truncada</option></select></label>
  <label>URL pública<input name="url" type="url" maxLength={2048} required disabled={!canEdit} placeholder="https://"/></label>
  {outcome==='OFFER'&&<><label>Título<input name="title" maxLength={300} required disabled={!canEdit}/></label><label>Vendedor / domínio<input name="seller" maxLength={250} required disabled={!canEdit}/></label><label>Identificador estável da oferta<input name="key" maxLength={250} required disabled={!canEdit}/></label><label>Preço observado em unidades menores (990 = €9,90)<input name="price" type="number" min="0" step="1" disabled={!canEdit}/></label><label>Moeda ISO<input name="currency" maxLength={3} placeholder="EUR" disabled={!canEdit}/></label></>}
