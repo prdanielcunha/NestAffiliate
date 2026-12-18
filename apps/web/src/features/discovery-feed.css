@@ -6,3 +6,9 @@
 .discovery-grid article:has(dl) details a{display:block;margin-top:8px}
 .discovery-feed summary{cursor:pointer}
 .discovery-controls input{min-width:0;width:100%}
+.compare-market,.archive-ads{border-top:1px solid var(--border);padding-top:12px;min-width:0}
+.compare-market summary,.archive-ads>summary{color:var(--accent);font-weight:650}
+.compare-market>*:not(summary),.archive-ads>div{margin-top:12px}
+.compare-market :is(select,input,textarea,button){display:block;width:100%;min-width:0;max-width:100%;font-size:16px;margin-top:6px}
+.compare-market textarea{resize:vertical}
+.archive-ads>summary{padding:10px 0}
