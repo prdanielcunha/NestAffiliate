@@ -19,3 +19,6 @@ Repository rename deferred until WIF principal restrictions and Hub workflows ar
 
 ## Source references
 Six master specs (2026-09-30), Radar Europa v1, Global Revenue Radar v2, Cash-First v2.1 (2026-12-17). Cash-first requires free research first, evidence, independent gates, product quality, conservative margin, no automatic spend. This release reorganizes existing surfaces; does not implement or certify full own-product checkout, fulfillment or reconciliation.
+
+## Follow-up 2026-12-18
+The existing production deployment (90ed3de) passed Hosting, API proxy, App Check header and public legal smoke checks. Firebase Hosting recognized the new custom domain CNAME and reported certificate provisioning; HTTPS on the new host was not yet available. The old host remained connected. Real Google login on the old host succeeded after device verification; the owner workspace displayed the separate central and both operation menus, 17 saved affiliate campaigns, and persisted Meta evidence. No sales or external publications were initiated. The public root is now dedicated to the operation chooser, with the independent affiliate partner overview retained at /about. Login copy identifies both operations. WIF restrictions and new-host reCAPTCHA/App Check, login and integration callbacks must still be verified before a canonical domain or repository rename.

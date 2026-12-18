@@ -527,10 +527,10 @@ function Login() {
     <main className="login-shell">
       <section className="login-brand">
         <div className="brand-lockup brand-lockup-large"><CommerceBrand/></div>
-        <p className="eyebrow"><img src="/brand/millionsnest/v1/mark-192.png" alt="" aria-hidden="true" width={20} height={20} style={{display:"inline-block",width:20,height:20,objectFit:"contain",verticalAlign:"middle",marginRight:8,flexShrink:0}} />AFFILIATE INTELLIGENCE BY MILLIONSNEST</p>
+        <p className="eyebrow"><img src="/brand/millionsnest/v1/mark-192.png" alt="" aria-hidden="true" width={20} height={20} style={{display:"inline-block",width:20,height:20,objectFit:"contain",verticalAlign:"middle",marginRight:8,flexShrink:0}} />COMMERCE INTELLIGENCE BY MILLIONSNEST</p>
         <h1>{t('loginTitle')}</h1>
         <p>{t('loginDescription')}</p>
-        <div className="login-three-steps" aria-label={locale==='pt-BR'?'Como funciona':'How it works'}><span>1. {t('radar')}</span><span>2. {t('review')}</span><span>3. Pinterest</span></div>
+        <div className="login-three-steps" aria-label={locale==='pt-BR'?'Como funciona':'How it works'}><span>Radar Global</span><span>NestAffiliate</span></div>
         <div className="login-value-list">
           <div><span className="login-value-mark" aria-hidden="true">01</span><div><strong>{locale==='pt-BR'?'Inteligência com fontes claras':locale==='es'?'Inteligencia con fuentes claras':'Intelligence with clear sources'}</strong><small>{locale==='pt-BR'?'Veja sinais, evidências e limitações de cada oportunidade.':locale==='es'?'Consulta las fuentes reales de cada oportunidad.':'See evidence and limitations for every opportunity.'}</small></div></div>
           <div><span className="login-value-mark" aria-hidden="true">02</span><div><strong>{locale==='pt-BR'?'Criativos sem promessas inventadas':locale==='es'?'Creativos sin promesas inventadas':'Creative without invented claims'}</strong><small>{locale==='pt-BR'?'Sua campanha mantém a identidade e a verdade do produto.':locale==='es'?'Conserva la identidad real del producto.':'Your campaign preserves product identity.'}</small></div></div>
@@ -541,7 +541,7 @@ function Login() {
         <div className="login-card-mobile-brand"><CommerceBrand/></div>
         <div className="status-orb" />
         <h2>{state === 'loading' ? t('loadingAccount') : t('enterContinue')}</h2>
-        <p className="login-reassurance">{locale==='pt-BR'?'Entre para encontrar produtos, criar conteúdo e acompanhar seus Pins.':locale==='es'?'Entra para descubrir productos y preparar tus Pins.':'Sign in to discover products and prepare your Pins.'}</p>
+        <p className="login-reassurance">{locale==='pt-BR'?'Entre para escolher sua operação e continuar de onde parou.':locale==='es'?'Entra para elegir tu operación y continuar donde lo dejaste.':'Sign in to choose your operation and pick up where you left off.'}</p>
         <p className="muted">{t('loginPrivacy')}</p>
         {authErrorMessage && <div className="notice danger" role="alert">{authErrorMessage}</div>}
         {state === 'denied' ? (

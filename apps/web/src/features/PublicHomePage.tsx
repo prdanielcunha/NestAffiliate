@@ -84,18 +84,19 @@ export function PublicHomePage({locale,onLocaleChange}:{
   onLocaleChange:(next:Locale)=>void;
 }){
   const c=copy[locale]??copy['pt-BR'];
+  const landing=window.location.pathname==='/';
+  const tr=(pt:string,en:string,es:string)=>locale==='pt-BR'?pt:locale==='es'?es:en;
   useEffect(()=>{
-    document.title='NestCommerce · NestAffiliate by MillionsNest';
+    document.title=landing?'NestCommerce · MillionsNest':'NestAffiliate · NestCommerce by MillionsNest';
     document.documentElement.lang=locale;
-  },[locale]);
+  },[locale,landing]);
   return <div className="public-home">
     <header className="public-home-header">
       <a href="/" className="public-home-brand">
         <CommerceBrand/>
       </a>
       <nav aria-label={locale==='pt-BR'?'Navegação do site':locale==='es'?'Navegación del sitio':'Site navigation'}>
-        <a href="#recursos">{c.navFeatures}</a>
-        <a href="#como-funciona">{c.navHow}</a>
+        {landing?<a href="/about">NestAffiliate</a>:<><a href="#recursos">{c.navFeatures}</a><a href="#como-funciona">{c.navHow}</a></>}
         <a href="/privacy">{c.navPrivacy}</a>
       </nav>
       <div className="public-home-actions">
@@ -106,10 +107,15 @@ export function PublicHomePage({locale,onLocaleChange}:{
       </div>
     </header>
     <main id="principal">
-      {window.location.pathname==='/' && <section className="public-commerce-choice">
-        <h2>{locale==='pt-BR'?'Escolha sua operação':locale==='es'?'Elige tu operación':'Choose your operation'}</h2>
-        <div><a href="/global"><strong>Radar Global</strong><span>{locale==='pt-BR'?'Pesquisa de mercados e produtos digitais próprios':locale==='es'?'Investigación de mercados y productos propios':'Market research and original digital products'} ↗</span></a><a href="/affiliate"><strong>NestAffiliate</strong><span>{locale==='pt-BR'?'Produtos de afiliados, campanhas e comissões':locale==='es'?'Productos de afiliación, campañas y comisiones':'Affiliate products, campaigns and commissions'} ↗</span></a></div>
-      </section>}
+      {landing?<section className="commerce-home public-commerce-hub">
+        <header className="commerce-intro"><h1>{tr('Inteligência para o seu próximo negócio.','Intelligence for your next business.','Inteligencia para tu próximo negocio.')}</h1>
+          <p>{tr('Escolha sua operação. Pesquise mercados para criar produtos próprios ou encontre oportunidades em programas de afiliados.','Choose your operation. Research markets for original products or find opportunities in affiliate programs.','Elige tu operación. Investiga mercados para crear productos propios o encuentra oportunidades de afiliación.')}</p></header>
+        <div className="commerce-operations">
+          <a className="commerce-operation commerce-global" href="/global"><div className="commerce-art commerce-orbit" aria-hidden="true"><div className="commerce-planet"/><i/><i/><i/></div><div className="commerce-operation-copy"><h2>Radar Global</h2><p>{tr('Pesquise mercados internacionais, reúna evidências e valide produtos digitais próprios antes de investir.','Research international markets, gather evidence and validate original digital products before investing.','Investiga mercados internacionales, reúne pruebas y valida productos digitales propios antes de invertir.')}</p><span className="commerce-cta">{tr('Explorar mercados','Explore markets','Explorar mercados')} ↗</span></div></a>
+          <a className="commerce-operation commerce-affiliate" href="/affiliate"><div className="commerce-art commerce-stack" aria-hidden="true"><i/><i/><i/></div><div className="commerce-operation-copy"><h2>NestAffiliate</h2><p>{tr('Encontre ofertas de afiliados, prepare criativos e acompanhe campanhas e comissões.','Find affiliate offers, prepare creative assets and track campaigns and commissions.','Encuentra ofertas de afiliación, prepara creatividades y sigue campañas y comisiones.')}</p><span className="commerce-cta">{tr('Acessar afiliados','Open affiliates','Acceder a afiliación')} ↗</span></div></a>
+        </div>
+        <p className="public-home-note">{tr('O acesso às operações exige login.','Sign-in is required to access the operations.','Las operaciones requieren iniciar sesión.')} · <a href="/about">{tr('Conheça o NestAffiliate','About NestAffiliate','Conoce NestAffiliate')}</a></p>
+      </section>:<>
       <section className="public-home-hero">
         <div className="public-home-hero-copy">
           <p className="public-home-eyebrow">{c.eyebrow}</p>
@@ -153,10 +159,10 @@ export function PublicHomePage({locale,onLocaleChange}:{
         <div><p className="public-home-eyebrow">SECURITY FIRST</p><h2 id="public-security-heading">{c.securityTitle}</h2>
         <p>{c.securityBody}</p></div>
         <a className="public-home-btn secondary" href="/privacy">{c.legal} <span aria-hidden="true">↗</span></a>
-      </section>
+      </section></>}
     </main>
     <footer className="public-home-footer">
-      <div><BrandLogo/><p>{c.footer}</p><small>© {new Date().getFullYear()} MillionsNest</small></div>
+      <div>{landing?<CommerceBrand/>:<BrandLogo/>}<p>{c.footer}</p><small>© {new Date().getFullYear()} MillionsNest</small></div>
       <nav aria-label="Legal and contact">
         <a href="/privacy">{c.legal}</a><a href="/terms">{c.terms}</a>
         <a href="/data-deletion">{c.deletion}</a>
