@@ -6,7 +6,7 @@ const ad:Evidence={id:'q_123',country:'ES',adId:'123',advertiser:'Example',title
 describe('Meta signal bridge',()=>{
  it('deduplicates ad observations without counting ads as offers or implying destination demand',()=>{
   const result=metaSignalsForResearch([ad,{...ad,id:'second',observedAt:'2026-12-18T00:00:00Z'},{...ad,source:'MANUAL'}],'PT');
-  expect(result).toHaveLength(1);expect(result[0]).toMatchObject({origin:'ES',destination:'PT',outcome:'AD_SIGNAL',url:'https://www.facebook.com/ads/library/?id=123',observedAt:'2026-12-18T00:00:00Z'});
+  expect(result).toHaveLength(1);expect(result[0]).toMatchObject({origin:'ES',destination:'PT',outcome:'AD_SIGNAL',url:'https://www.facebook.com/ads/library/?id=123',observedAt:'2026-12-18T00:00:00.000Z'});
   expect(JSON.stringify(result)).not.toContain('access_token');expect(summarizeResearch(result,'PT')).toMatchObject({adSignals:1,distinctOffers:0,sourceFamilies:[],commercialDemand:'UNVERIFIED',paidLaunchAllowed:false});
   expect(parseResearchExport(JSON.stringify({schema:'nestaffiliate.manual-research.v1',observations:result}))).toEqual(result);
  });
