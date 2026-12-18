@@ -18,14 +18,14 @@ export function NextBestAction({campaigns,schedules,agentReport}:{
   const health=deriveDailyAgentHealth(agentReport);
   // Finish approved work before surfacing older blocked drafts.
   const next=due
-    ? {key:'todayPublishNext' as const,detail:'todayDueReason' as const,to:`/publish/${due.campaignId}`,campaign:campaigns.find(item=>item.id===due.campaignId)}
+    ? {key:'todayPublishNext' as const,detail:'todayDueReason' as const,to:`/affiliate/publish/${due.campaignId}`,campaign:campaigns.find(item=>item.id===due.campaignId)}
     : publishable
-      ? {key:'todayPublishNext' as const,detail:'todayApprovedReason' as const,to:`/publish/${publishable.id}`,campaign:publishable}
+      ? {key:'todayPublishNext' as const,detail:'todayApprovedReason' as const,to:`/affiliate/publish/${publishable.id}`,campaign:publishable}
       : ready
-        ? {key:'todayReviewBest' as const,detail:'todayReadyReason' as const,to:`/review/${ready.id}`,campaign:ready}
+        ? {key:'todayReviewBest' as const,detail:'todayReadyReason' as const,to:`/affiliate/review/${ready.id}`,campaign:ready}
         : blocked
-          ? {key:'todayResolveBlock' as const,detail:'todayBlockReason' as const,to:`/review/${blocked.id}`,campaign:blocked}
-          : {key:'todayDiscover' as const,detail:'todayEmptyReason' as const,to:'/radar',campaign:undefined};
+          ? {key:'todayResolveBlock' as const,detail:'todayBlockReason' as const,to:`/affiliate/review/${blocked.id}`,campaign:blocked}
+          : {key:'todayDiscover' as const,detail:'todayEmptyReason' as const,to:'/affiliate/radar',campaign:undefined};
   const lastRun=agentReport?.completedAt && Number.isFinite(Date.parse(agentReport.completedAt))
     ? new Date(agentReport.completedAt).toLocaleString(locale)
     : t('todayUnknown');
@@ -46,7 +46,7 @@ export function NextBestAction({campaigns,schedules,agentReport}:{
     </details> : null}
     <div className="next-action-footer">
       <NavLink className="button primary" to={next.to}>{t(next.key)} →</NavLink>
-      {next.to!=='/radar' && <NavLink className="button secondary" to="/radar">{t('findOpportunities')}</NavLink>}
+      {next.to!=='/affiliate/radar' && <NavLink className="button secondary" to="/affiliate/radar">{t('findOpportunities')}</NavLink>}
     </div>
     <details className="next-action-more"><summary>{locale==='pt-BR'?'Ver status e detalhes da automação':locale==='es'?'Ver estado y detalles':'View automation status and details'}</summary>
     <div className="next-action-telemetry">

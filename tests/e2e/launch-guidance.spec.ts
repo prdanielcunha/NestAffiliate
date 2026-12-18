@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 
 test('video preparation stays outside the Pinterest editor and handles blocked clipboard',async({page})=>{
- await page.goto('/');
+ await page.goto('/affiliate');
  await page.getByRole('link',{name:/Revisar 3 campanhas/i}).click();
  await page.getByRole('button',{name:'2 · Imagem'}).click();
  await expect(page.locator('.pin-advanced-reel')).toHaveCount(0);
@@ -18,7 +18,7 @@ test('video preparation stays outside the Pinterest editor and handles blocked c
 });
 
 test('Pinterest image handoff offers the original photo and requires the actual attachment',async({page})=>{
- await page.goto('/');
+ await page.goto('/affiliate');
  await page.getByRole('link',{name:/Revisar 3 campanhas/i}).waitFor();
  await page.evaluate(()=>{
    const key='nestaffiliate_campaigns_v1:demo-org';
@@ -38,7 +38,7 @@ test('Pinterest image handoff offers the original photo and requires the actual 
 });
 
 test('image preparation resumes after returning to a reloaded tab',async({page})=>{
- await page.goto('/');await page.getByRole('link',{name:/Revisar 3 campanhas/i}).click();
+ await page.goto('/affiliate');await page.getByRole('link',{name:/Revisar 3 campanhas/i}).click();
  await page.getByRole('button',{name:'2 · Imagem'}).click();
  await page.reload();
  await expect(page.locator('.pin-studio-tabs button.active')).toContainText('Imagem');

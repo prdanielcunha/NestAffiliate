@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { NavLink, Navigate, Route, Routes, useNavigate, useParams } from 'react-router-dom';
+import { NavLink, Navigate, Route, Routes, useNavigate, useParams, useLocation } from 'react-router-dom';
 import type { ApprovalEvent, Campaign, ProductTruth, PublicationPackage, PublicationSchedule } from '@nestaffiliate/core';
 import { campaignVersions, canWrite, nextCampaignVersion, publicationScheduleStatus, restoreCampaignVersion, validateScheduledFor, type Role } from '@nestaffiliate/core';
 import { maxDuplicateSimilarity, runPublishingGuard, detectUnsupportedPinClaims, inspectAffiliateAttestation, pinterestAffiliateMethod, isPublicPinterestPinUrl, type FreshValidationResult, type PublicationFingerprint } from '@nestaffiliate/compliance';
@@ -31,7 +31,7 @@ import { NestAiDraftReview, type PinCopyDraft } from './features/NestAiDraftRevi
 import { resolveCreativeAssetUrl } from './services/creativePackRepository';
 import { ConnectionCenter } from './features/ConnectionCenter';
 import { PublicHomePage } from './features/PublicHomePage';
-import { BrandLogo } from './features/BrandLogo';
+import { CommerceBrand, CommerceHome, GlobalHome } from './features/CommerceHome';
 import { ensureNestAffiliateWorkspace } from './services/workspaceBootstrap';
 import { defaultPreferences, loadUserPreferences, saveUserPreferences, type UserPreferences } from './services/preferencesRepository';
 import { recordRadarSignal } from './services/radarRepository';
@@ -526,7 +526,7 @@ function Login() {
   return (
     <main className="login-shell">
       <section className="login-brand">
-        <div className="brand-lockup brand-lockup-large"><BrandLogo/></div>
+        <div className="brand-lockup brand-lockup-large"><CommerceBrand/></div>
         <p className="eyebrow"><img src="/brand/millionsnest/v1/mark-192.png" alt="" aria-hidden="true" width={20} height={20} style={{display:"inline-block",width:20,height:20,objectFit:"contain",verticalAlign:"middle",marginRight:8,flexShrink:0}} />AFFILIATE INTELLIGENCE BY MILLIONSNEST</p>
         <h1>{t('loginTitle')}</h1>
         <p>{t('loginDescription')}</p>
@@ -538,7 +538,7 @@ function Login() {
         </div>
       </section>
       <section className="login-card">
-        <div className="login-card-mobile-brand"><BrandLogo/></div>
+        <div className="login-card-mobile-brand"><CommerceBrand/></div>
         <div className="status-orb" />
         <h2>{state === 'loading' ? t('loadingAccount') : t('enterContinue')}</h2>
         <p className="login-reassurance">{locale==='pt-BR'?'Entre para encontrar produtos, criar conteúdo e acompanhar seus Pins.':locale==='es'?'Entra para descubrir productos y preparar tus Pins.':'Sign in to discover products and prepare your Pins.'}</p>
@@ -580,10 +580,10 @@ function Login() {
 
 function NavGlyph({route}:{route:string}){
   const base={width:18,height:18,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:1.7,strokeLinecap:'round' as const,strokeLinejoin:'round' as const,'aria-hidden':true as const};
-  if(route==='/')return <svg {...base}><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10Z"/><path d="M9 21v-8h6v8"/></svg>;
-  if(route==='/radar'||route==='/radar-europa')return <svg {...base}><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m12 12 6-6"/></svg>;
-  if(route==='/campaigns')return <svg {...base}><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M8 5V3h8v2M7 11h10M7 15h7"/></svg>;
-  if(route==='/results')return <svg {...base}><path d="M4 20V12m5 8V7m5 13v-5m5 5V4"/><path d="M2 21h20"/></svg>;
+  if(route==='/'||route==='/affiliate')return <svg {...base}><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10Z"/><path d="M9 21v-8h6v8"/></svg>;
+  if(route==='/affiliate/radar'||route==='/global/evidence'||route==='/global/research'||route==='/global')return <svg {...base}><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m12 12 6-6"/></svg>;
+  if(route==='/affiliate/campaigns')return <svg {...base}><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M8 5V3h8v2M7 11h10M7 15h7"/></svg>;
+  if(route==='/affiliate/results')return <svg {...base}><path d="M4 20V12m5 8V7m5 13v-5m5 5V4"/><path d="M2 21h20"/></svg>;
   if(route==='/connections')return <svg {...base}><path d="M9 15l6-6M8 8l-2 2a4 4 0 0 0 6 6l2-2m2-6 2-2a4 4 0 0 0-6-6l-2 2" /></svg>;
   if(route==='/settings')return <svg {...base}><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9l2.1 2.1m10 10 2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>;
   return <svg {...base}><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8"/></svg>;
@@ -593,7 +593,7 @@ function Shell({ children, locale, setLocale }: { children: React.ReactNode; loc
   const { t } = useI18n();
   const { logout, role } = useAuth();
   const [commandOpen, setCommandOpen] = useState(false);
-  const [theme, setTheme] = useState<'dark' | 'light'>(() => (localStorage.getItem('na_theme') as 'dark' | 'light') || 'dark');
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => (localStorage.getItem('na_theme') as 'dark' | 'light') || 'light');
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -612,23 +612,37 @@ function Shell({ children, locale, setLocale }: { children: React.ReactNode; loc
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const primary: Array<[string, string]> = [
-    ['/', t('today')], ['/radar', t('radar')], ['/campaigns', t('campaigns')], ['/results', t('results')],
-  ];
-  const secondary: Array<[string, string]> = [
-    ['/radar-europa', 'Radar Europa'], ['/seasonal', locale==='pt-BR'?'Calendário comercial':locale==='es'?'Calendario comercial':'Seasonal calendar'], ['/global-research',locale==='pt-BR'?'Mineração global':locale==='es'?'Investigación global':'Global research'], ['/library', t('library')], ['/boards', t('boards')], ['/connections', t('connections')],
-    ['/video-studio', locale==='pt-BR'?'Vídeos · preparação':locale==='es'?'Vídeos · preparación':'Videos · preparation'], ['/prompt-studio', t('promptStudio')], ['/ai-cost', t('cost')], ['/settings', t('settings')], ['/workspace', t('workspace')], ['/help', t('help')],
-  ];
+  const { pathname } = useLocation();
+  const mode = pathname.startsWith('/global') ? 'global' : pathname.startsWith('/affiliate') ? 'affiliate' : 'central';
+  const tr = (pt:string,en:string,es:string) => locale==='pt-BR'?pt:locale==='es'?es:en;
+  const central = tr('Central','Home','Central');
+  const global = tr('Radar Global','Global Radar','Radar Global');
+  const affiliate = tr('Afiliados','Affiliates','Afiliados');
+  const products = tr('Produtos','Products','Productos');
+  const primary: Array<[string,string]> = mode==='affiliate' ? [
+    ['/affiliate',t('today')],['/affiliate/radar',products],['/affiliate/campaigns',t('campaigns')],['/affiliate/results',t('results')]
+  ] : mode==='global' ? [
+    ['/global',tr('Visão geral','Overview','Resumen')],['/global/research',tr('Mineração','Research','Investigación')],['/global/evidence',tr('Evidências e validação','Evidence & validation','Evidencias y validación')],['/global/calendar',tr('Calendário','Calendar','Calendario')]
+  ] : [['/',central],['/global',global],['/affiliate',affiliate]];
+  const secondary: Array<[string,string]> = mode==='affiliate' ? [
+    ['/affiliate/library',t('library')],['/affiliate/boards',t('boards')],['/affiliate/video-studio',tr('Estúdio de vídeos','Video studio','Estudio de vídeos')],['/affiliate/prompt-studio',t('promptStudio')],['/connections',t('connections')]
+  ] : [];
+  const shared: Array<[string,string]> = [['/settings',t('settings')],['/workspace',t('workspace')],['/ai-cost',t('cost')],['/help',t('help')]];
+  const mobile: Array<[string,string]> = [['/',central], ...primary.filter(([to])=>to!=='/' && (mode!=='affiliate'||to!=='/affiliate')).slice(0,3)];
+  const [menuOpen,setMenuOpen]=useState(false);
 
   return (
-    <div className="app-shell">
+    <div className="app-shell commerce-shell" data-module={mode}>
       <aside className="sidebar">
         <NavLink to="/" className="brand">
-          <BrandLogo/>
+          <CommerceBrand/>
         </NavLink>
-        <nav aria-label={locale==='pt-BR'?'Navegação principal':'Main navigation'}>{primary.map(([to,label]) => <NavLink key={to} to={to} end={to === '/'}><NavGlyph route={to}/><span>{label}</span></NavLink>)}</nav>
+        {mode!=='central' && <NavLink className="commerce-back" to="/">← {central}</NavLink>}
+        <p className="commerce-nav-title">{mode==='global'?global:mode==='affiliate'?affiliate:central}</p>
+        <nav aria-label={locale==='pt-BR'?'Navegação principal':'Main navigation'}>{primary.map(([to,label]) => <NavLink key={to} to={to} end={to === '/' || to==='/affiliate' || to==='/global'}><NavGlyph route={to}/><span>{label}</span></NavLink>)}</nav>
         <div className="nav-separator" />
         <nav className="secondary-nav" aria-label={locale==='pt-BR'?'Ferramentas':'Tools'}>{secondary.map(([to,label]) => <NavLink key={to} to={to}><NavGlyph route={to}/><span>{label}</span></NavLink>)}</nav>
+        <nav className="secondary-nav commerce-shared" aria-label={tr('Administração','Administration','Administración')}>{shared.map(([to,label])=><NavLink key={to} to={to}><NavGlyph route={to}/><span>{label}</span></NavLink>)}</nav>
         <a href="https://www.millionsnest.com" style={{display:"inline-flex",alignItems:"center",margin:"16px 0",fontSize:12,color:"inherit",textDecoration:"none"}}><img src="/brand/millionsnest/v1/mark-192.png" alt="" aria-hidden="true" width={20} height={20} style={{display:"inline-block",width:20,height:20,objectFit:"contain",verticalAlign:"middle",marginRight:8,flexShrink:0}} />MillionsNest</a>
         <div className="sidebar-bottom">
           <span className="role-chip">{role ?? 'viewer'}</span>
@@ -637,9 +651,9 @@ function Shell({ children, locale, setLocale }: { children: React.ReactNode; loc
       </aside>
       <div className="shell-main">
         <header className="topbar">
-          <div className="automation-pill"><span className="status-orb" /> {locale==='pt-BR'?'Seu espaço de criação':locale==='es'?'Tu espacio creativo':'Your creative workspace'}</div>
+          <NavLink className="commerce-context" to="/">NestCommerce <span>/ {mode==='global'?global:mode==='affiliate'?affiliate:central}</span></NavLink>
           <div className="top-actions">
-            <NavLink className="topbar-quick" to="/radar">{locale==='pt-BR'?'Explorar produtos':locale==='es'?'Explorar productos':'Explore products'} <span aria-hidden="true">↗</span></NavLink>
+            <button className="icon-button commerce-mobile-menu" aria-label={tr('Menu','Menu','Menú')} aria-expanded={menuOpen} onClick={()=>setMenuOpen(!menuOpen)}>☰</button>
             <button className="icon-button" onClick={() => setCommandOpen(true)} aria-label="Command bar ⌘K">⌘K</button>
             <button className="icon-button" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label="Theme">{theme === 'dark' ? '☼' : '◐'}</button>
             <select value={locale} onChange={(e) => setLocale(e.target.value as Locale)} aria-label="Language">
@@ -647,10 +661,14 @@ function Shell({ children, locale, setLocale }: { children: React.ReactNode; loc
             </select>
           </div>
         </header>
+        {menuOpen && <nav className="commerce-mobile-drawer" aria-label={tr('Menu completo','Full menu','Menú completo')}>
+          {([['/',central],...primary.filter(([to])=>to!=='/'),...secondary,...shared] as Array<[string,string]>).map(([to,label])=><NavLink key={to} to={to} onClick={()=>setMenuOpen(false)}>{label}</NavLink>)}
+          <button className="text-button" onClick={logout}>{t('signOut')}</button>
+        </nav>}
         <main className="content">{children}</main>
       </div>
       <nav className="bottom-nav" aria-label={locale==='pt-BR'?'Navegação inferior':'Bottom navigation'}>
-        {primary.map(([to,label]) => <NavLink key={to} to={to} end={to === '/'}><NavGlyph route={to}/><span>{label}</span></NavLink>)}
+        {mobile.map(([to,label]) => <NavLink key={to} to={to} end={to === '/' || to==='/affiliate' || to==='/global'}><NavGlyph route={to}/><span>{label}</span></NavLink>)}
       </nav>
       {commandOpen && <CommandPalette close={() => setCommandOpen(false)} />}
     </div>
@@ -659,11 +677,15 @@ function Shell({ children, locale, setLocale }: { children: React.ReactNode; loc
 
 function CommandPalette({ close }: { close: () => void }) {
   const navigate = useNavigate();
-  const { t } = useI18n();
-  const commands: Array<[string, string]> = [
-    [t('today'), '/'], [t('showOpportunities'), '/radar'], [t('reviewCampaigns'), '/campaigns'],
-    [t('viewResults'), '/results'], [t('connectPinterest'), '/connections'], [t('promptStudio'), '/prompt-studio'], [t('aiCosts'), '/ai-cost'], [t('settings'), '/settings'],
-  ];
+  const { t, locale } = useI18n();
+  const {pathname}=useLocation();
+  const commands: Array<[string, string]> = [['NestCommerce','/']];
+  if(pathname.startsWith('/global')){
+    commands.push(['Radar Global','/global'],[locale==='en'?'Global research':locale==='es'?'Investigación global':'Mineração global','/global/research'],[locale==='en'?'Evidence':locale==='es'?'Evidencias':'Evidências','/global/evidence'],[locale==='en'?'Calendar':'Calendário','/global/calendar']);
+  }else if(pathname.startsWith('/affiliate')){
+    commands.push([t('today'),'/affiliate'], [t('showOpportunities'),'/affiliate/radar'], [t('reviewCampaigns'),'/affiliate/campaigns'], [t('viewResults'),'/affiliate/results'], [t('connectPinterest'),'/connections'], [t('promptStudio'),'/affiliate/prompt-studio']);
+  }else commands.push(['Radar Global','/global'],['NestAffiliate','/affiliate']);
+  commands.push([t('aiCosts'),'/ai-cost'],[t('settings'),'/settings']);
   return (
     <div className="modal-backdrop" onMouseDown={close}>
       <div className="command" onMouseDown={(e) => e.stopPropagation()}>
@@ -728,7 +750,7 @@ function Today({ campaigns, schedules, agentReport, organizationId }: { campaign
             <Stat value={String(campaigns.length)} label={t('opportunitiesSaved')}/>
             <Stat value={String(ready.length)} label={t('ready')}/>
           </div>
-          <NavLink to={ready[0]?'/review/'+ready[0].id:'/radar'} className="button primary hero-cta">
+          <NavLink to={ready[0]?'/affiliate/review/'+ready[0].id:'/affiliate/radar'} className="button primary hero-cta">
             {ready.length?t('reviewCount',{n:ready.length}):t('findOpportunities')}
           </NavLink>
         </section>
@@ -744,7 +766,7 @@ function Today({ campaigns, schedules, agentReport, organizationId }: { campaign
       <PremiumHomeJourney />
       <details className="surface" style={{padding:20}}><summary>{locale==='pt-BR'?'Outros canais: preparar vídeos':locale==='es'?'Otros canales: preparar vídeos':'Other channels: video preparation'}</summary>
         <p>{locale==='pt-BR'?'O Pinterest é o caminho principal. Para vídeos, há uma área separada com roteiros e prompts para Instagram, TikTok e Shopee Vídeo.':'Pinterest is the main workflow. Prepare video scripts and prompts in a separate area.'}</p>
-        <NavLink to="/video-studio" className="button secondary">{locale==='pt-BR'?'Abrir preparação de vídeos':locale==='es'?'Preparar vídeos':'Prepare videos'}</NavLink>
+        <NavLink to="/affiliate/video-studio" className="button secondary">{locale==='pt-BR'?'Abrir preparação de vídeos':locale==='es'?'Preparar vídeos':'Prepare videos'}</NavLink>
       </details>
       {(due.length > 0 || upcoming.length > 0) && (
         <section className="section">
@@ -754,7 +776,7 @@ function Today({ campaigns, schedules, agentReport, organizationId }: { campaign
               {due.map((schedule)=> {
                 const campaign=campaigns.find((item)=>item.id===schedule.campaignId);
                 if(!campaign) return null;
-                return <NavLink className="schedule-card due" key={schedule.id} to={`/publish/${schedule.campaignId}`}>
+                return <NavLink className="schedule-card due" key={schedule.id} to={`/affiliate/publish/${schedule.campaignId}`}>
                   <div><strong>{campaign.currentVersion.keyword}</strong><span>{new Date(schedule.scheduledFor).toLocaleString(locale)}</span></div>
                   <b>{t('openPublisher')} →</b>
                 </NavLink>;
@@ -767,7 +789,7 @@ function Today({ campaigns, schedules, agentReport, organizationId }: { campaign
               {upcoming.map((schedule)=>{
                 const campaign=campaigns.find((item)=>item.id===schedule.campaignId);
                 if(!campaign) return null;
-                return <NavLink className="schedule-card" key={schedule.id} to={`/publish/${schedule.campaignId}`}>
+                return <NavLink className="schedule-card" key={schedule.id} to={`/affiliate/publish/${schedule.campaignId}`}>
                   <div><strong>{campaign.currentVersion.keyword}</strong><span>{new Date(schedule.scheduledFor).toLocaleString(locale)}</span></div>
                   <b>{t('scheduled')}</b>
                 </NavLink>;
@@ -785,13 +807,13 @@ function Today({ campaigns, schedules, agentReport, organizationId }: { campaign
             <h2>{locale==='pt-BR'?'O que a última pesquisa realmente encontrou':locale==='es'?'Lo que encontró la última investigación':'What the last research actually found'}</h2>
             <p>{locale==='pt-BR'?'Pesquisa manual autenticada · os números não representam vendas ou lucro.':locale==='es'?'Investigación manual autenticada · no son ventas ni ganancias.':'Authenticated manual research · not sales or profit.'}</p>
           </div>
-          <NavLink className="button secondary" to="/radar?history=1">{locale==='pt-BR'?'Abrir Radar':locale==='es'?'Abrir Radar':'Open Radar'} →</NavLink>
+          <NavLink className="button secondary" to="/affiliate/radar?history=1">{locale==='pt-BR'?'Abrir Radar':locale==='es'?'Abrir Radar':'Open Radar'} →</NavLink>
         </div>
         {researchState==='loading' ? <p className="muted">{locale==='pt-BR'?'Carregando pesquisa…':locale==='es'?'Cargando investigación…':'Loading research…'}</p>
         : researchState==='unavailable' ? <p className="muted">{locale==='pt-BR'?'Não foi possível consultar o relatório da organização. Os dados não foram presumidos como zero.':locale==='es'?'Informe no disponible. No se asumió cero.':'Report unavailable. Missing data was not counted as zero.'}</p>
         : !latestResearch ? <p className="muted">{locale==='pt-BR'?'Nenhuma pesquisa Radar 4.0 foi registrada para esta organização. Abra o Radar para começar.':locale==='es'?'Todavía no hay investigaciones registradas para esta organización.':'No Radar 4.0 research recorded for this organization yet.'}</p>
         : <>
-          <NavLink to="/radar?history=1" className="button secondary">{locale==='pt-BR'?'Ver candidatos e histórico da pesquisa →':'View research candidates and history →'}</NavLink>
+          <NavLink to="/affiliate/radar?history=1" className="button secondary">{locale==='pt-BR'?'Ver candidatos e histórico da pesquisa →':'View research candidates and history →'}</NavLink>
           <div className="today-research-metrics">
             <div><strong>{latestResearch.examined}</strong><span>{locale==='pt-BR'?'Candidatos examinados':locale==='es'?'Candidatos examinados':'Examined candidates'}</span></div>
             <div><strong>{latestResearch.report.discovery}</strong><span>{locale==='pt-BR'?'Em investigação':locale==='es'?'En investigación':'Research candidates'}</span></div>
@@ -867,7 +889,7 @@ function CampaignCard({ campaign }: { campaign: Campaign }) {
   const { t } = useI18n();
   const v = campaign.currentVersion;
   return (
-    <NavLink className="campaign-card" to={campaign.status==='PUBLICATION_READY'?`/publish/${campaign.id}`:`/review/${campaign.id}`}>
+    <NavLink className="campaign-card" to={campaign.status==='PUBLICATION_READY'?`/affiliate/publish/${campaign.id}`:`/affiliate/review/${campaign.id}`}>
       <div className="mini-pin">
         <span>{v.keyword}</span><strong>{v.narrative.headline}</strong><em>Achados do Nest</em>
       </div>
@@ -1465,7 +1487,7 @@ function Radar({ addCampaign, organizationId, editable }: { addCampaign: (c: Cam
         ]))
         .catch(()=>undefined);
     }
-    navigate(`/review/${id}`);
+    navigate(`/affiliate/review/${id}`);
   }
 
   function prepareAffiliate(opportunity:Opportunity){
@@ -1979,7 +2001,7 @@ function Review({ campaigns, update, editable }: { campaigns: Campaign[]; update
 
   useEffect(()=>{setPendingEdit(null);setEditError('');},[campaign?.currentVersion.id]);
 
-  if (!campaign) return <Navigate to="/campaigns" replace />;
+  if (!campaign) return <Navigate to="/affiliate/campaigns" replace />;
   const activeCampaign: Campaign = campaign;
   const v = activeCampaign.currentVersion;
   const approvalGuard=runPublishingGuard({
@@ -2168,7 +2190,7 @@ function Review({ campaigns, update, editable }: { campaigns: Campaign[]; update
         organizationId:identity.organizationId,campaign:next,actorId:identity.user.uid,decision:'APPROVED',
       }).catch(()=>undefined);
     }
-    navigate('/publish/'+campaign.id);
+    navigate('/affiliate/publish/'+campaign.id);
     approvingRef.current=false;
   }
 
@@ -2644,7 +2666,7 @@ function Publish({
     return ()=>{active=false;};
   },[campaign,identity.organizationId]);
 
-  if (!campaign) return <Navigate to="/campaigns" replace />;
+  if (!campaign) return <Navigate to="/affiliate/campaigns" replace />;
   const activeCampaign: Campaign = campaign;
   const v = activeCampaign.currentVersion;
   const progressKey=`nestaffiliate:publish:v3:${activeCampaign.organizationId}:${activeCampaign.id}:${v.version}`;
@@ -2870,7 +2892,7 @@ function Publish({
       {activeCampaign.status==='PUBLISHED' && <section className="publish-complete-banner" role="status">
         <h2>{locale==='pt-BR'?'Publicação registrada!':locale==='es'?'¡Publicación registrada!':'Publication recorded!'}</h2>
         <p>{locale==='pt-BR'?'O Pin foi marcado como publicado após o registro da URL pública. Acompanhe cliques e comissões reais em Resultados — a comissão não é garantida apenas pela publicação.':locale==='es'?'El Pin se registró con su URL pública. Consulta resultados reales.':'Your Pin was recorded with its public URL. Track actual performance; commissions are not guaranteed.'}</p>
-        <div><NavLink className="button primary" to="/results">{locale==='pt-BR'?'Ver Resultados →':locale==='es'?'Ver Resultados →':'View Results →'}</NavLink><NavLink className="button secondary" to="/radar">{locale==='pt-BR'?'Encontrar próximo produto':locale==='es'?'Encontrar siguiente producto':'Find next product'}</NavLink></div>
+        <div><NavLink className="button primary" to="/affiliate/results">{locale==='pt-BR'?'Ver Resultados →':locale==='es'?'Ver Resultados →':'View Results →'}</NavLink><NavLink className="button secondary" to="/affiliate/radar">{locale==='pt-BR'?'Encontrar próximo produto':locale==='es'?'Encontrar siguiente producto':'Find next product'}</NavLink></div>
       </section>}
       <ProductSourceActions product={v.product} compact />
       <div className="validation-row">
@@ -2881,7 +2903,7 @@ function Publish({
         <div className="notice danger" role="alert">{referenceValidation==='checking'
           ? 'Conferindo a referência real e sua autorização antes de publicar…'
           : 'Publicação suspensa: a foto de referência está ausente, revogada ou não corresponde à variante. Volte à revisão e valide novamente.'}
-          <NavLink className="button secondary" to={`/review/${activeCampaign.id}`}>Voltar à revisão</NavLink>
+          <NavLink className="button secondary" to={`/affiliate/review/${activeCampaign.id}`}>Voltar à revisão</NavLink>
         </div>}
       {!online && <div className="notice">{t('offlinePublishBlocked')}</div>}
       <section className={`fresh-validation ${freshState}`}>
@@ -2902,7 +2924,7 @@ function Publish({
             <span>{t('manualFreshConfirm')}</span>
           </label>
         )}
-        {freshMaterialBlock && <NavLink className="button secondary" to={`/review/${activeCampaign.id}`}>{t('returnReview')}</NavLink>}
+        {freshMaterialBlock && <NavLink className="button secondary" to={`/affiliate/review/${activeCampaign.id}`}>{t('returnReview')}</NavLink>}
       </section>
       {publishedUrlError&&<p className="notice danger" role="alert">{publishedUrlError}</p>}
       <div className="publish-grid">
@@ -3081,6 +3103,14 @@ function ProgressSteps() {
   </div>;
 }
 
+function LegacyRoute(){
+  const {pathname,search,hash}=useLocation();
+  const aliases:Record<string,string>={'/radar':'/affiliate/radar','/campaigns':'/affiliate/campaigns','/review':'/affiliate/review','/publish':'/affiliate/publish','/results':'/affiliate/results','/boards':'/affiliate/boards','/library':'/affiliate/library','/video-studio':'/affiliate/video-studio','/prompt-studio':'/affiliate/prompt-studio','/radar-europa':'/global/evidence','/global-research':'/global/research','/seasonal':'/global/calendar'};
+  const first='/'+pathname.split('/')[1];
+  const target=aliases[first];
+  return <Navigate replace to={target?target+pathname.slice(first.length)+search+hash:'/'}/>;
+}
+
 export function App() {
   const auth = useAuth();
   const store = useCampaignStore(auth.organizationId, auth.user?.uid ?? null, auth.role);
@@ -3093,7 +3123,7 @@ export function App() {
     authState:auth.state,
     organizationId:auth.organizationId,
   });
-  useEffect(() => localStorage.setItem('na_locale', locale), [locale]);
+  useEffect(() => {localStorage.setItem('na_locale', locale);document.documentElement.lang=locale;if(auth.state==='ready')document.title='NestCommerce · MillionsNest';}, [locale,auth.state]);
 
   useEffect(() => {
     if (auth.state !== 'ready' || !db || !auth.organizationId || !auth.user?.uid || !editable) return;
@@ -3123,25 +3153,27 @@ export function App() {
     <Shell locale={locale} setLocale={setLocale}>
       <SyncErrorBanner kind={store.syncError} onDismiss={store.clearSyncError} onRetry={store.retryPending} />
       <Routes>
-        <Route path="/" element={<Today campaigns={store.campaigns} schedules={scheduleStore.schedules} agentReport={dailyAgentReport} organizationId={org} />} />
-        <Route path="/radar" element={<><NavLink className="button secondary" to="/radar-europa">Radar Europa · produtos digitais</NavLink><NavLink className="button secondary" to="/seasonal">{locale==='pt-BR'?'Calendário comercial':locale==='es'?'Calendario comercial':'Seasonal calendar'}</NavLink><Radar addCampaign={store.add} organizationId={org} editable={editable} /></>} />
-        <Route path="/radar-europa" element={<EuropeRadar key={org+":"+(auth.user?.uid??"")} organizationId={org} actorId={auth.user?.uid??""} editable={editable} />} />
-        <Route path="/seasonal" element={<><NavLink className="button secondary" to="/global-research">{locale==='pt-BR'?'Mineração global':locale==='es'?'Investigación global':'Global research'}</NavLink><SeasonalCalendar /></>} />
-        <Route path="/global-research" element={<ManualGlobalResearch key={org+":"+(auth.user?.uid??"")} organizationId={org} />} />
-        <Route path="/campaigns" element={<Campaigns campaigns={store.campaigns} />} />
-        <Route path="/review/:id" element={<Review campaigns={store.campaigns} update={store.update} editable={editable} />} />
-        <Route path="/publish/:id" element={<Publish campaigns={store.campaigns} update={store.update} preferences={preferenceStore.preferences} onSchedule={scheduleStore.add} completeSchedule={scheduleStore.complete} />} />
-        <Route path="/results" element={<Results campaigns={store.campaigns} organizationId={org} rows={performance.rows} onSave={performance.save} onImport={performance.importMany} />} />
+        <Route path="/" element={<CommerceHome/>} />
+        <Route path="/global" element={<GlobalHome/>} />
+        <Route path="/affiliate" element={<Today campaigns={store.campaigns} schedules={scheduleStore.schedules} agentReport={dailyAgentReport} organizationId={org} />} />
+        <Route path="/affiliate/radar" element={<Radar addCampaign={store.add} organizationId={org} editable={editable} />} />
+        <Route path="/global/evidence" element={<EuropeRadar key={org+":"+(auth.user?.uid??"")} organizationId={org} actorId={auth.user?.uid??""} editable={editable} />} />
+        <Route path="/global/calendar" element={<><NavLink className="button secondary" to="/global/research">{locale==='pt-BR'?'Mineração global':locale==='es'?'Investigación global':'Global research'}</NavLink><SeasonalCalendar /></>} />
+        <Route path="/global/research" element={<ManualGlobalResearch key={org+":"+(auth.user?.uid??"")} organizationId={org} />} />
+        <Route path="/affiliate/campaigns" element={<Campaigns campaigns={store.campaigns} />} />
+        <Route path="/affiliate/review/:id" element={<Review campaigns={store.campaigns} update={store.update} editable={editable} />} />
+        <Route path="/affiliate/publish/:id" element={<Publish campaigns={store.campaigns} update={store.update} preferences={preferenceStore.preferences} onSchedule={scheduleStore.add} completeSchedule={scheduleStore.complete} />} />
+        <Route path="/affiliate/results" element={<Results campaigns={store.campaigns} organizationId={org} rows={performance.rows} onSave={performance.save} onImport={performance.importMany} />} />
         <Route path="/connections" element={<Connections />} />
-        <Route path="/video-studio" element={<VideoStudio campaigns={store.campaigns}/>} />
-        <Route path="/prompt-studio" element={<PromptStudio campaigns={store.campaigns} editable={editable} onUpdate={store.update} />} />
+        <Route path="/affiliate/video-studio" element={<VideoStudio campaigns={store.campaigns}/>} />
+        <Route path="/affiliate/prompt-studio" element={<PromptStudio campaigns={store.campaigns} editable={editable} onUpdate={store.update} />} />
         <Route path="/ai-cost" element={<AiCost />} />
         <Route path="/settings" element={<SettingsPanel preferences={preferenceStore.preferences} editable={editable} onChange={preferenceStore.update} />} />
-        <Route path="/boards" element={<Boards campaigns={store.campaigns} />} />
-        <Route path="/library" element={<Library campaigns={store.campaigns} />} />
+        <Route path="/affiliate/boards" element={<Boards campaigns={store.campaigns} />} />
+        <Route path="/affiliate/library" element={<Library campaigns={store.campaigns} />} />
         <Route path="/workspace" element={<Workspace />} />
         <Route path="/help" element={<Help />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<LegacyRoute/>} />
       </Routes>
     </Shell>
     </I18nProvider>

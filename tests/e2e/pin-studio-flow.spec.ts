@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 
 test('ordinary user can follow copy → image prompt → review without teleportation',async({page})=>{
-  await page.goto('/');
+  await page.goto('/affiliate');
   await page.getByRole('link',{name:/Revisar 3 campanhas/i}).click();
   const workflow=page.getByRole('region',{name:'Criar Pin passo a passo'});
   await expect(workflow).toBeVisible();
@@ -29,7 +29,7 @@ test('ordinary user can follow copy → image prompt → review without teleport
 });
 
 test('NestAI is a deliberate optional choice, never an automatic required step',async({page})=>{
-  await page.goto('/');
+  await page.goto('/affiliate');
   await page.getByRole('link',{name:/Revisar 3 campanhas/i}).click();
   await expect(page.locator('#review-ai')).toBeHidden();
   await page.getByRole('button',{name:/Ou criar com NestAI/}).click();
@@ -39,7 +39,7 @@ test('NestAI is a deliberate optional choice, never an automatic required step',
 });
 
 test('Safari denied clipboard still offers a selectable English image prompt',async({page})=>{
-  await page.goto('/');
+  await page.goto('/affiliate');
   await page.getByRole('link',{name:/Revisar 3 campanhas/i}).click();
   await page.getByRole('button',{name:'2 · Imagem'}).click();
   if(await page.getByRole('button',{name:'Preparar Pin',exact:true}).count()){

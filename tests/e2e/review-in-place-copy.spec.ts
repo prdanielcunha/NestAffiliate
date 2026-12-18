@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 
 test('review copy button opens choices in place without anchor teleport',async({page})=>{
-  await page.goto('/');
+  await page.goto('/affiliate');
   await page.getByRole('link',{name:/Revisar 3 campanhas/i}).click();
   const block=page.getByRole('region',{name:'Próxima ação e textos do Pin'});
   await expect(block).toBeVisible();
@@ -36,7 +36,7 @@ test('review copy button opens choices in place without anchor teleport',async({
 });
 
 test('review image shortcut gives explicit location and return action',async({page})=>{
-  await page.goto('/');
+  await page.goto('/affiliate');
   await page.getByRole('link',{name:/Revisar 3 campanhas/i}).click();
   await page.getByRole('button',{name:'2 · Imagem'}).click();
   await expect(page.locator('.pin-image-steps')).toBeVisible();
