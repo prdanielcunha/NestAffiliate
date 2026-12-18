@@ -47,8 +47,8 @@ export function useGlobalResearchWorkspace(organizationId:string,actorId:string,
      let created=0;
      snapshots.forEach((snap,j)=>{
       if(snap.exists())return;
-      const {draft,payloadJson}=chunk[j];
-      tx.set(refs[j],{id:draft.id,organizationId,actorId,createdAt:serverTimestamp(),kind:draft.kind,destination:draft.destination,source:'HUMAN_RESEARCH',payloadJson,archived:false});created++;
+      const {draft,payloadJson}=chunk[j]!;
+      tx.set(refs[j]!,{id:draft.id,organizationId,actorId,createdAt:serverTimestamp(),kind:draft.kind,destination:draft.destination,source:'HUMAN_RESEARCH',payloadJson,archived:false});created++;
      });
      return created;
     });

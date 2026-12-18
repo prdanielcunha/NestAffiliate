@@ -3,6 +3,7 @@ import {NavLink} from 'react-router-dom';
 import {collection,doc,getDocs,limit,orderBy,query,setDoc,serverTimestamp} from 'firebase/firestore';
 import {COUNTRIES,DICTIONARY,WEIGHTS,calculateEuropeScore,groupOffers,makeEvidence,manualSearchUrl,simulateEurope,europeEvidenceCsv,buildEuropeBrief,PRODUCTION_STEPS,metaObservationEvidence,assessmentForEvidence,type Country,type Evidence,type Assessments,type Criterion,type FinancialInput} from '@nestaffiliate/radar';
 import {db} from '../lib/firebase';
+import {DiscoveryFeed} from './DiscoveryFeed';
 import {useAuth} from '../lib/auth';
 import './europe-radar.css';
 
@@ -131,6 +132,8 @@ export function EuropeRadar({organizationId,actorId,editable}:{organizationId:st
  }
  return <section className="europe-radar">
   <header className="eu-heading"><div><span className="eu-kicker">INTELIGÊNCIA COMERCIAL · EUROPA</span><h1>Radar Europa</h1><p>Descubra em ES, FR e IT. Valide em Portugal antes de produzir.</p></div><button className="button secondary" onClick={()=>downloadJson({schemaVersion:1,source:'MIXED',evidence:allEvidence,assessments,financialScenario:finance,productDraft:brief,productionChecklist:checklist,limitations:['Avaliações humanas; não representam vendas nem lucro comprovado.','Rascunhos podem ser salvos explicitamente; dados não salvos ficam na sessão.']})}>Exportar JSON</button><button className="button secondary" onClick={()=>downloadFile(europeEvidenceCsv(allEvidence),'radar-europa.csv','text/csv;charset=utf-8')}>Exportar CSV</button></header>
+  <DiscoveryFeed organizationId={organizationId}/>
+  <details className="advanced-research" open={import.meta.env.VITE_E2E_MOCK_AUTH==='true'}><summary>Pesquisa e análise detalhada (opcional)</summary>
   <div className="eu-status" role="status"><strong>Pesquisa assistida</strong><span>Meta: {apiState} · {ready?'Nuvem disponível':'Nuvem não confirmada'}</span></div>
   <div className="eu-metrics"><div><span>Ofertas agrupadas</span><strong>{offers.length}</strong></div><div><span>Anúncios distintos</span><strong>{new Set(allEvidence.map(r=>r.adId)).size}</strong></div><div><span>Observações em PT</span><strong>{allEvidence.filter(r=>r.country==='PT').length}</strong></div></div>
   {notice&&<p role="status" className="eu-notice">{notice}</p>}
@@ -168,5 +171,6 @@ export function EuropeRadar({organizationId,actorId,editable}:{organizationId:st
   <p>Checklist de revisão humana ({checklist.length}/{PRODUCTION_STEPS.length})</p><div className="eu-fields">{PRODUCTION_STEPS.map(step=><label className="eu-checkbox" key={step}><input type="checkbox" disabled={!editable} checked={checklist.includes(step)} onChange={e=>setChecklist(old=>e.target.checked?[...old,step]:old.filter(x=>x!==step))}/>{step}</label>)}</div>
   <button className="button primary" disabled={!editable||!db||draftSaving} onClick={()=>void saveProject()}>{draftSaving?'Salvando…':'Salvar rascunho'}</button>{savedProjects.length>0&&<ul>{savedProjects.map(p=><li key={p.id}>{p.title} · hipótese salva</li>)}</ul>}<button className="button secondary" onClick={exportBrief}>Exportar briefing e plano de campanha</button><p>Não publica campanhas nem configura checkout; a conformidade e o rastreamento precisam ser testados antes de vender.</p></section>
   <section className="eu-panel"><h2>7. Conectar a Meta</h2><NavLink className="button secondary" to="/global-research">Continuar na Mineração Global · Cash First</NavLink><p>Os sinais oficiais armazenados podem ser importados na Mineração Global por destino. Um anúncio nunca conta automaticamente como oferta ou venda.</p><p>A conexão só é validada após uma consulta real. Nenhum token deve ser colado no navegador.</p><ol><li><a href="https://www.facebook.com/id" target="_blank" rel="noopener noreferrer">Confirmar identidade e localização</a></li><li><a href="https://www.facebook.com/ads/library/api" target="_blank" rel="noopener noreferrer">Solicitar acesso oficial</a></li><li><a href="https://developers.facebook.com/apps/" target="_blank" rel="noopener noreferrer">Criar aplicativo dedicado</a></li><li><a href="https://developers.facebook.com/tools/debug/" target="_blank" rel="noopener noreferrer">Verificar token no painel oficial</a></li><li>Configurar Secret Manager no backend e validar consultas ES/PT antes de ativar.</li></ol>{(role==='owner'||role==='admin')&&<button className="button primary" disabled={apiBusy||!link} onClick={()=>void queryMeta(true)}>Testar API no mercado selecionado</button>}<p role="status">{apiState}</p></section>
+ </details>
  </section>
 }

@@ -9,7 +9,7 @@ const gapLabels:Record<string,string>={
 const dimensions:Record<Dimension,string>={destinationDemand:'Demanda no destino',competitiveGap:'Lacuna competitiva',conservativeMargin:'Margem conservadora',originEvidence:'Evidência na origem',acquisitionCost:'Custo de aquisição',production:'Produção e localização',digitalGrowth:'Crescimento digital'};
 const gateLabels:Record<Gate,string>={destinationDemand:'Demanda comercial no destino',competitors:'Concorrentes distintos',commercialPersistence:'Persistência comercial',demandTrend:'Tendência sem declínio inexplicado',pricePressure:'Pressão de preços administrável',differentiation:'Diferencial demonstrável',productViability:'Produto original testado',positiveMargin:'Margem positiva validada',eligibility:'Fiscalidade e pagamentos validados',budgetAndDemo:'Demonstração e limite aprovados'};
 const holdGates:readonly Gate[]=['productViability','positiveMargin','eligibility','budgetAndDemo'];
-const potentialLabels={HIGH:'Alto potencial — hipótese',EXTREME:'Potencial extremo — hipótese',MODERATE:'Moderado',LOW:'Baixo',INVESTIGATE:'Investigar',BLOCKED:'Bloqueado'};
+const potentialLabels:Record<string,string>={HIGH:'Alto potencial — hipótese',EXTREME:'Potencial extremo — hipótese',MODERATE:'Moderado',LOW:'Baixo',INVESTIGATE:'Investigar',BLOCKED:'Bloqueado'};
 type Save=(records:readonly ResearchDraft[])=>Promise<number>;
 export function OfferDossierPanel({destination,rows,drafts,save,editable}:{destination:string;rows:readonly ResearchObservation[];drafts:readonly StoredResearchDraft[];save:Save;editable:boolean}){
  const [selected,setSelected]=useState('');

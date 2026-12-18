@@ -45,7 +45,7 @@ export function decodeDraft(value:unknown,id:string,org:string):StoredResearchDr
   const v=obj(value); if(v.id!==id||v.organizationId!==org||v.source!=='HUMAN_RESEARCH'||v.archived!==false||!validId(id)||typeof v.actorId!=='string'||!v.actorId||typeof v.payloadJson!=='string'||v.payloadJson.length>50000)return null;
   const d=str(v.destination,2);if(!/^[A-Z]{2}$/.test(d))return null;
   const p:unknown=JSON.parse(v.payloadJson);let draft:ResearchDraft;
-  if(v.kind==='OBSERVATION')draft=observationDraft(parseResearchExport(JSON.stringify({schema:'nestaffiliate.manual-research.v1',observations:[p]}))[0]);
+  if(v.kind==='OBSERVATION')draft=observationDraft(parseResearchExport(JSON.stringify({schema:'nestaffiliate.manual-research.v1',observations:[p]}))[0]!);
   else if(v.kind==='CONCEPT'){const x=obj(p);draft=conceptDraft(id,{concept:str(x.concept,150),destination:str(x.destination,2),adultBuyer:str(x.adultBuyer,200),problem:str(x.problem),format:str(x.format),differentiationHypothesis:str(x.differentiationHypothesis),freeAlternatives:list(x.freeAlternatives,30,500),productionRisks:list(x.productionRisks,30,500),evidenceIds:list(x.evidenceIds,200,200)})}
   else if(v.kind==='REVIEW'){const x=obj(p);draft=reviewDraft(id,d,{conceptId:str(x.conceptId,220),reviewedAt:str(x.reviewedAt,40),dimensions:obj(x.dimensions) as CashReview['dimensions'],gates:obj(x.gates) as CashReview['gates']})}
   else return null;

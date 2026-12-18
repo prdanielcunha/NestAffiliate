@@ -7,6 +7,8 @@ import {useGlobalResearchWorkspace} from '../lib/globalResearchWorkspace';
 import {normalizeResearchObservation,summarizeResearch,parseResearchExport,SOURCE_FAMILIES,type ResearchObservation,type SourceFamily} from '../../../../packages/radar/manual-mining';
 import {observationDraft,summarizeGlobalResearch,type StoredResearchDraft} from '../../../../packages/radar/research-workspace';
 import './seasonal-calendar.css';
+import {DiscoveryFeed} from './DiscoveryFeed';
+import {PUBLIC_LISTINGS} from '../../../../packages/radar/discovery-samples';
 import {OfferDossierPanel} from './OfferDossierPanel';
 import {ConservativeMarginPanel} from './ConservativeMarginPanel';
 const markets=['PT','ES','IT','GR','FR','IE','HR','PL','RO','CZ','MX','BR','US','GB','CA','AU','DE','NL','CO','CL','PE'];
@@ -65,12 +67,20 @@ export function ManualGlobalResearch({organizationId,actorId,editable,admin}:{or
   setError('');setNotice('');
   try{await workspace.archive(record);setArchiveId('');setNotice('Registro arquivado; histórico preservado.')}catch{setError('Não foi possível arquivar este registro.')}
  }
+ async function importPublicReferences(){
+  setError('');setNotice('');
+  try{
+   const incoming=PUBLIC_LISTINGS.map((l,i)=>observationDraft({id:'public-20261217-'+String(i+1),origin:l.country,destination:l.country,query:l.category,source:'SEARCH',url:l.url,observedAt:l.observedOn,outcome:'OFFER',offerKey:new URL(l.url).pathname,seller:new URL(l.url).hostname,title:l.title,note:'Referência pública observada em '+l.observedOn+'. Domínio da vitrine, não identificação do vendedor. Compras e disponibilidade atuais não verificadas. '+(l.observedPrice??'Preço não confirmado.')}));
+   const count=await workspace.save(incoming);setNotice(count+' referências públicas adicionadas ao espaço de pesquisa. Não representam vendas verificadas.');
+  }catch{setError('Não foi possível adicionar as referências. Verifique a nuvem e as permissões.')}
+ }
  function download(){
   const url=URL.createObjectURL(new Blob([JSON.stringify({schema:'nestaffiliate.manual-research.v1',observations:rows},null,2)],{type:'application/json'}));
   const a=document.createElement('a');a.href=url;a.download='nestaffiliate-research.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  }
  return <section className="seasonal-workspace global-workspace">
  <header><p className="seasonal-eyebrow">Global Revenue Radar · Cash First</p><h1>Mineração global</h1><p>Investigue fontes públicas, compare soluções e selecione um produto original. Sem gasto ou publicação automática.</p></header>
+ <DiscoveryFeed organizationId={organizationId}/>
  <div className="research-cloud" role="status">{cloudLabels[workspace.cloud]} {workspace.busy?' · Salvando…':''}</div>
  {(workspace.invalid>0||workspace.overflow)&&<p role="alert">Visualização parcial: alguns registros são inválidos ou excedem o limite de {1500} registros ativos. Exporte a pesquisa e revise antes de continuar.</p>}
  <section className="cash-progress" aria-label="Progresso da pesquisa global">
@@ -79,6 +89,8 @@ export function ManualGlobalResearch({organizationId,actorId,editable,admin}:{or
  <article><small>Dossiês para revisão</small><strong>{global.dossiersForReview}<span>/ 3</span></strong><progress max={3} value={Math.min(3,global.dossiersForReview)}/></article>
  <article><small>Venda autorizada</small><strong>Não</strong><p>Gates de produto, checkout e elegibilidade pendentes.</p></article>
  </section>
+ <div className="seasonal-controls"><button disabled={!canEdit} className="button primary" onClick={()=>void importPublicReferences()}>Adicionar {PUBLIC_LISTINGS.length} referências públicas à pesquisa</button></div>
+ <details className="advanced-research" open={import.meta.env.VITE_E2E_MOCK_AUTH==='true'}><summary>Pesquisa detalhada, dossiês e revisão manual (opcional)</summary>
  <div className="seasonal-controls"><label>Destino<select value={destination} onChange={e=>{setDestination(e.target.value);setPage(0);setArchiveId('')}}>{[...new Set([...markets,...global.markets.map(x=>x.destination)])].map(m=><option key={m} value={m}>{names.of(m)||m}</option>)}</select></label><label>Termo nativo<input value={query} onChange={e=>setQuery(e.target.value)} maxLength={250} placeholder="ej. plantillas de presupuesto"/></label><a target="_blank" rel="noreferrer" href={'https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country='+destination+'&q='+encodeURIComponent(query)+'&search_type=keyword_unordered'}>Biblioteca Meta</a><a target="_blank" rel="noreferrer" href={'https://trends.google.com/trends/explore?geo='+destination+'&q='+encodeURIComponent(query)}>Google Trends</a></div>
  <div className="seasonal-next"><div><small>Progresso em {names.of(destination)||destination}</small><h2>{summary.distinctOffers} ofertas distintas</h2><p>{summary.observations} observações · {summary.adSignals} sinais publicitários · {summary.sourceFamilies.length} famílias de fontes · {summary.negativeQueries} buscas negativas · {summary.incompleteQueries} incompletas</p><p>Demanda não comprovada: anúncios e preços publicados não confirmam compras.</p></div></div>
  {global.markets.length>0&&<details className="seasonal-detail"><summary>Comparar mercados pesquisados (volume de evidência, não ranking de potencial)</summary><ul>{global.markets.map(m=><li key={m.destination}>{names.of(m.destination)||m.destination}: {m.distinctOffers} ofertas · {m.adSignals} anúncios · {m.sourceFamilies.length} famílias</li>)}</ul></details>}
@@ -97,5 +109,6 @@ export function ManualGlobalResearch({organizationId,actorId,editable,admin}:{or
  {visible.length>12&&<div className="seasonal-controls"><button disabled={actualPage===0} onClick={()=>setPage(actualPage-1)}>Anterior</button><span>Página {actualPage+1} de {pageCount}</span><button disabled={actualPage>=pageCount-1} onClick={()=>setPage(actualPage+1)}>Próxima</button></div>}
  <OfferDossierPanel key={destination} destination={destination} rows={rows} drafts={workspace.drafts} save={workspace.save} editable={canEdit}/>
  <ConservativeMarginPanel key={'margin-'+destination}/>
+ </details>
  </section>;
 }
