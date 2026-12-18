@@ -18,3 +18,14 @@ it('keeps creative, click and page coherent in both modes',()=>{
   expect(text.includes('teste de cozinha')).toBe(!mode);
  }
 });
+it('uses only declared quantities for the headline in either mode',()=>{
+ for(const mode of [false,true]){
+  const ref={...ad,title:'500 recetas'};
+  const draft=promptFor(ref,'PT','receitas',[],false,false,mode);
+  expect(draft).toContain('Quantidade própria ainda não confirmada');
+  const ready=promptFor(ref,'PT','receitas',[],false,false,mode,{count:'300',unit:'receitas',benefit:'uma panela'});
+  expect(ready).toContain('responsável: 300 receitas');
+  expect(ready).toContain('Abra as três imagens com o numeral');
+  expect(ready).not.toContain('responsável: 500');
+ }
+});
