@@ -1,3 +1,4 @@
+import {NavLink} from 'react-router-dom';
 import {useState,type FormEvent} from 'react';
 import {collection,getDocs,limit,orderBy,query as firestoreQuery} from 'firebase/firestore';
 import {metaObservationEvidence,type Evidence} from '@nestaffiliate/radar';
@@ -79,7 +80,7 @@ export function ManualGlobalResearch({organizationId,actorId,editable,admin}:{or
   const a=document.createElement('a');a.href=url;a.download='nestaffiliate-research.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  }
  return <section className="seasonal-workspace global-workspace">
- <header><p className="seasonal-eyebrow">Global Revenue Radar · Cash First</p><h1>Mineração global</h1><p>Investigue fontes públicas, compare soluções e selecione um produto original. Sem gasto ou publicação automática.</p></header>
+ <header><p className="seasonal-eyebrow">Global Revenue Radar · Cash First</p><h1>Mineração global</h1><p>Investigue fontes públicas, compare soluções e selecione um produto original. Sem gasto ou publicação automática.</p><NavLink className="button secondary" to="/global/complaints">Minerar reclamações</NavLink></header>
  <DiscoveryFeed organizationId={organizationId}/>
  <div className="research-cloud" role="status">{cloudLabels[workspace.cloud]} {workspace.busy?' · Salvando…':''}</div>
  {(workspace.invalid>0||workspace.overflow)&&<p role="alert">Visualização parcial: alguns registros são inválidos ou excedem o limite de {1500} registros ativos. Exporte a pesquisa e revise antes de continuar.</p>}
