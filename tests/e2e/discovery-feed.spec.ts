@@ -12,6 +12,8 @@ test('Radar opens with public references, scans official API with one click and 
  await feed.getByLabel('Mercado de pesquisa').selectOption('ES');
  await feed.getByRole('button',{name:'Pesquisar oportunidades automaticamente'}).click();
  await expect(feed.getByText('Kit fixture oficial',{exact:true})).toBeVisible();
+ await expect(feed.getByText(/Nenhum anúncio recomendado/)).toBeVisible();
+ await expect(feed.getByText(/alcance inferior a 1.000 pessoas/)).toBeVisible();
  await expect(feed.getByRole('link',{name:'Ver anúncio oficial'})).toHaveAttribute('href','https://www.facebook.com/ads/library/?id=123456');
  await feed.getByRole('button',{name:'Pesquisar oportunidades automaticamente'}).click();
  await expect(feed.getByRole('status')).toContainText('Token da Meta expirado');

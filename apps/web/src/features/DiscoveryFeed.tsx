@@ -86,13 +86,14 @@ export function DiscoveryFeed({organizationId,compact=false}:{organizationId:str
  const results=ranked.filter(r=>!filter||r.category===filter);
  const board=<section className="priority">
  <h2>Prioridade de pesquisa</h2>
+ <p>Caixa zero · Sem anúncios pagos. {ranked.some(r=>r.fresh)?'Confira a triagem individual antes de modelar.':'Nenhuma categoria com anúncio no filtro. As ideias abaixo são hipóteses.'}</p>
  <div className="rank-tabs">{['',...new Set(ranked.map(r=>r.category))].map(c=><button type="button" key={c} aria-pressed={filter===c} onClick={()=>setFilter(c)}>{c||'Todas'}</button>)}</div>
  {!results.length&&<p>Sem categoria correspondente. Selecione Todas ou consulte os anúncios brutos.</p>}
  {results.slice(0,compact?3:results.length).map((r,i)=><details className="rank" key={r.country+r.category} open={i===0}>
  <summary><span>{r.country}</span><strong>{r.title}</strong><b>{r.points}/6</b></summary>
  <div><meter min="0" max="6" value={r.points}/>
- <p>{r.local?'Oferta local recente':'Sem oferta local recente'} · {r.fresh} anúncios recentes · {r.count} anunciantes identificados</p>
- <strong>{!r.points?'Atualizar fontes':results.filter(x=>x.points===r.points).length>1?'Empate técnico':i===0?'Minha primeira investigação':'Alternativa'}</strong>
+ <p>{r.local?'Oferta local recente':'Sem oferta local recente'} · {r.fresh} anúncios no filtro · {r.count} anunciantes identificados</p>
+ <strong>{!r.fresh?'Só pesquisa · sem anúncio no filtro':results.filter(x=>x.points===r.points).length>1?'Empate técnico':i===0?'Prioridade de pesquisa':'Alternativa'}</strong>
  <p>{!r.local||!r.fresh?'Confirme a oferta e a procura no país antes de testar. ':''}{r.test}</p>
  <a target="_blank" rel="noreferrer" href={'https://trends.google.com/trends/explore?geo='+r.country+'&q='+encodeURIComponent(r.term)}>Pesquisar “{r.term}” ↗</a>
  {compact&&<NavLink to={'/global/research?origin='+r.country+'&category='+encodeURIComponent(r.category)}>Ver anúncios e minerar em {countries[r.country]} →</NavLink>}
@@ -100,7 +101,7 @@ export function DiscoveryFeed({organizationId,compact=false}:{organizationId:str
  <details><summary>Fontes da categoria ({r.offers.length+r.matches.length})</summary>
  {r.offers.map(o=><a key={o.url} target="_blank" rel="noreferrer" href={o.url}>{o.observedOn} · {o.title} ↗</a>)}
  {r.matches.map(a=><a key={a.adId} target="_blank" rel="noreferrer" href={'https://www.facebook.com/ads/library/?id='+a.adId}>{a.observedAt.slice(0,10)} · {a.advertiser} · {a.title} ↗</a>)}</details></div></details>)}
- <details><summary>Como calculamos a nota?</summary><p>Últimos 30 dias por país e categoria. Oferta pública vale 2 pontos, presença na Meta vale 2 e cada anunciante identificado vale 1, até 2. Repetir anúncios não soma pontos. Empates em ordem alfabética. A correspondência por palavras pode errar. Confira as fontes e compare buscas e listagens no Etsy Marketplace Insights.</p></details>
+ <details><summary>Como calculamos a nota?</summary><p>Oferta pública nos últimos 30 dias vale 2 pontos. Só entram na nota anúncios consultados nos últimos 7 dias, com pelo menos 15 dias desde o início e alcance de 1.000 pessoas na União Europeia. Presença na Meta vale 2 pontos e cada anunciante identificado vale 1, até 2. Repetir anúncios não soma pontos. Empates em ordem alfabética. A correspondência por palavras pode errar. Confira as fontes e compare buscas e listagens no Etsy Marketplace Insights.</p></details>
  <p>Hipóteses de produto. Vendas e margem ainda não verificadas.</p></section>;
  if(compact)return <><small role="status">{status||'Consultando histórico Meta…'}</small>{board}</>;
  return <section className="discovery-feed" aria-label="Radar de oportunidades">
@@ -109,21 +110,24 @@ export function DiscoveryFeed({organizationId,compact=false}:{organizationId:str
  <p role="status" className="discovery-status">{status}</p>
  <h3>{batch?'Anúncios desta pesquisa':'Anúncios do histórico'} · {selected.length} grupos</h3>
  {batch&&<p>{queryLabel} <button type="button" className="button secondary" disabled={busy} onClick={()=>{setBatch(null);setStatus('Histórico salvo.')}}>Ver histórico</button></p>}
- <details><summary>Como escolhemos os exemplos?</summary><p>Um ponto por sinal listado, até seis. Para entrar primeiro, o anúncio precisa ter anunciante identificado, consulta recente, formato, uso concreto e indício local em outro país. Desempate pela consulta mais recente e pelo ID. Agrupamos títulos iguais do mesmo anunciante por país e mostramos o melhor exemplo. O alcance e o volume de cópias não dão pontos. A busca por palavras pode errar.</p>
+ <details><summary>Como escolhemos os exemplos?</summary><p>Um ponto por sinal listado, até seis. Para entrar primeiro, o anúncio precisa ter anunciante identificado, consulta recente, formato, uso concreto e indício local em outro país. O filtro exige consulta nos últimos 7 dias, pelo menos 15 dias desde o início e alcance de 1.000 pessoas na União Europeia. Entre os aprovados vêm primeiro os de 20 dias ou mais, depois a nota de contexto e o maior alcance. São cortes de pesquisa escolhidos para poupar tempo. Agrupamos títulos iguais do mesmo anunciante por país e mostramos o melhor exemplo. O intervalo entre início e consulta não comprova veiculação contínua. Alcance não mede lucro. A busca por palavras pode errar.</p>
  <p>Comparamos Portugal, Espanha, Itália e França nos registros disponíveis dos últimos 30 dias. Priorizamos destinos com oferta pública e outro anunciante na categoria. Empates em ordem alfabética. Poucos resultados não comprovam baixa concorrência. A nota mede utilidade para estudo, não retorno financeiro.</p></details>
  {!selected.length&&<p>{busy?'Buscando anúncios…':'Nenhum anúncio neste recorte. Confira o estado da consulta acima ou tente outro termo.'}</p>}
- <div className="discovery-grid">{selected.slice(0,shown).map(({a,count,eligible,score,reasons,target,targets,adapt,category},index)=><article key={a.country+':'+a.adId}>
- <small>#{index+1} · {countries[a.country]} · {score}/6 sinais</small>
- <strong>{eligible?(index===0?'Estudar primeiro':'Outra referência'):'Evidência limitada'}</strong>
+ {!!selected.length&&<strong>{selected.some(x=>x.eligible)?'Referências para pesquisa gratuita · vendas não comprovadas':'Nenhum anúncio recomendado. Apenas registros para consulta.'}</strong>}
+ <div className="discovery-grid">{selected.slice(0,shown).map(({a,count,eligible,screen,blockers,score,reasons,target,targets,adapt,category},index)=><article key={a.country+':'+a.adId}>
+ <small>#{index+1} · {countries[a.country]} · {eligible?score+'/6 sinais de contexto':'Fora do filtro'}</small>
+ <strong>{eligible?(index===0?'Estudar primeiro':'Outra referência'):'Não priorizar'}</strong>
  <h4>{a.title}</h4><p>{a.advertiser}</p>
  <a href={'https://www.facebook.com/ads/library/?id='+a.adId} target="_blank" rel="noopener noreferrer">Ver anúncio oficial ↗</a>
- <p><b>Por quê?</b> {reasons.join(' · ')||'Sem sinais suficientes'}.</p>
- {target?<><strong>{eligible?'Testar interesse':'Investigar'} em {countries[target.country]}</strong>
+ <p>{screen.days===null?'Início desconhecido':screen.days+' dias entre início e consulta'}</p>
+ {!eligible&&<p><b>Motivo</b> · {blockers.join(' · ')}</p>}
+ {eligible&&<p><b>Por quê?</b> {reasons.join(' · ')||'Sem sinais suficientes'}.</p>}
+ {eligible&&target?<><strong>{eligible?'Testar interesse':'Investigar'} em {countries[target.country]}</strong>
  <p>{category} · {target.local?'Oferta pública recente':'Sem oferta pública recente'} · {target.independent} outro(s) anunciante(s) na amostra local. {target.strength===2?'Duas fontes de oferta.':'Uma única fonte de oferta.'} Demanda e margem em aberto.</p>
  {targets.length>1&&<p>Também comparar {targets.slice(1).map(t=>countries[t.country]).join(', ')}.</p>}
  <p><b>O que modelar</b> {adapt}</p>
- <p>Valide com compradores locais antes de investir. Confira preço, alternativas gratuitas e margem após taxas.</p>
- <button className="button secondary" type="button" disabled={busy} onClick={()=>prepare(target.country,target.term,target.category)}>Preparar busca · {target.term}</button></>:<p>Sem destino sustentado pela amostra. Pesquise ofertas semelhantes em outro país antes de adaptar.</p>}
+ <p>Sem gastar, apresente uma amostra original a compradores que você já alcança. Pergunte quem pagaria o preço proposto. Desconte taxas, reembolsos e tempo de produção antes de decidir.</p>
+ <button className="button secondary" type="button" disabled={busy} onClick={()=>prepare(target.country,target.term,target.category)}>Preparar busca · {target.term}</button></>:null}
  <dl><dt>Pessoas alcançadas na União Europeia</dt><dd>{a.reach?.toLocaleString('pt-BR')??'Sem dado'}</dd><dt>Vendas deste anúncio</dt><dd>Desconhecidas</dd></dl>
  <small>Alcance do anúncio aberto no link, não a soma do grupo nem apenas o país pesquisado.</small>
  <details><summary>Detalhes · {count} anúncio(s) no grupo</summary><p>{a.body}</p><p>Início informado · {a.start?.slice(0,10)??'Sem dado'}<br/>Consulta · {a.observedAt.slice(0,10)}</p>
@@ -131,7 +135,7 @@ export function DiscoveryFeed({organizationId,compact=false}:{organizationId:str
  </article>)}</div>
  {selected.length>shown&&<button className="button secondary" onClick={()=>setShown(n=>n+12)}>Mostrar mais anúncios</button>}
  {board}
- <h3>Três linhas para aprofundar agora</h3><p>Hipóteses de produto próprio baseadas na pesquisa anterior. Ainda não são vencedoras: há concorrência e demanda por comprovar.</p>
+ <h3>Ideias anteriores · sem validação</h3><p>Hipóteses de produto próprio baseadas na pesquisa anterior. Ainda não são vencedoras: há concorrência e demanda por comprovar.</p>
  <div className="discovery-grid">{[
   {key:'education',title:'Kit original de atividades sem ecrãs',description:'Há referências de cadernos digitais na Espanha e um pack local em Portugal anunciado por €6,99 na pesquisa anterior. Diferencial e revisão pedagógica necessários.',source:'https://aventuradosaber.pt/packs/pre-escolar'},
   {key:'meals',title:'Planejamento prático de refeições',description:'Diversas ofertas espanholas e soluções portuguesas. Investigar utilidade offline, lista de compras e alternativas gratuitas, sem prometer vendas.',source:'https://nortea.pt/produtos/planeador-de-refeicoes/'},
