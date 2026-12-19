@@ -2,6 +2,8 @@
 
 **Commerce Intelligence by MillionsNest**
 
+
+Produto próprio em operação: [caso Merry Minutes, copy, criativos e plano de teste](docs/cases/merry-minutes/README.md).
 Two workspaces: Radar Global for own-product research and NestAffiliate for affiliate products and campaigns. See [transition and release checklist](docs/releases/NESTCOMMERCE_TRANSITION.md).
 
 NestAffiliate is the zero-cost-first affiliate operating system for discovering opportunities, preparing campaigns, rendering Pinterest creatives, enforcing product truth/compliance, and guiding publication with mandatory human approval.
