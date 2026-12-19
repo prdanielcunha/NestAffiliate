@@ -2,6 +2,8 @@
 
 Retrato de 17/12/2026. Comece por [README](../README.md), [AGENTS](../AGENTS.md), [fila de pesquisa Cash-First](radar/CASH_FIRST_RESEARCH_QUEUE_2026-12-17.md) e [backlog](https://github.com/prdanielcunha/NestAffiliate/issues).
 
+
+Para o piloto de produto próprio publicado fora do app, veja [Merry Minutes: oferta, criativos e plano de teste](cases/merry-minutes/README.md).
 Para executar a pesquisa internacional, siga o [guia operacional do Radar Europa](RADAR_EUROPA_HANDOFF.md).
 
 ## Produto e arquitetura
