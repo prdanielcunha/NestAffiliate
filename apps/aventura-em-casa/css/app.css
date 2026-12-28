@@ -82,3 +82,7 @@ th{background:#e8f4f3;color:var(--teal)}
   body{padding:0;background:#fff}.topbar,.bottomnav,#toast,.no-print{display:none!important}
   main{max-width:none;padding:0}.print-sheet{border:0;box-shadow:none;page-break-inside:avoid}
 }
+.filtros{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 14px}
+.filtros label{margin:8px 0 4px;font-size:14px}
+body{touch-action:manipulation}
+.card,.mission-card{overflow-wrap:break-word}

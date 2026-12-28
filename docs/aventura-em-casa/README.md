@@ -4,11 +4,10 @@ Produto digital da MillionsNest/NestAffiliate: aplicativo web para os pais condu
 
 ## Estado em 28/12/2026
 
-- Prova do app dos pais construída e entregue para julgamento no iPhone.
-- Aventura guiada “A Chave da Estrela Perdida”, 6 missões principais, 3 missões bônus, histórias e falas prontas, passaporte, certificado e folhas imprimíveis.
-- Guia dos Pais em PDF com 19 páginas A4; imprimíveis nas últimas 4 páginas.
-- Modelo visual novo do app em construção: design mais bonito e intuitivo, categorias, cards ilustrados, tela de história refinada, passaporte visual e atividade exemplar de robô de caixa.
-- Combo completo planejado: app com tudo do PDF e mais, 2 aventuras, histórias prontas, 20 atividades completas fora do celular, ilustrações consistentes e imprimíveis.
+- Combo completo montado: 2 aventuras guiadas, 7 histórias prontas, 20 atividades fora do celular (Construir 6, Ciência 5, Arte 3, Família 3, Movimento 2, Cozinha 1), busca e filtros, passaporte com 22 carimbos, 2 certificados e área dos pais.
+- App standalone em `apps/aventura-em-casa/`, publicado via GitHub Pages; progresso em localStorage, compatível com a versão anterior.
+- Guia dos Pais em PDF nova edição espelhando o combo, com imprimíveis no final.
+- 21 ilustrações em série no mesmo estilo, conferidas uma a uma.
 - Ainda sem login de produção, cobrança, assinatura, clube, anúncio ou venda.
 
 ## Arquivos
@@ -17,7 +16,7 @@ Produto digital da MillionsNest/NestAffiliate: aplicativo web para os pais condu
 - `decisao-final.md` — decisão de investir só na versão corrigida e enxuta.
 - `plano-qualidade.md` — plano de construção e qualidade.
 - `combo-completo.md` — escopo do combo vendável e preço recomendado.
-- `guia-dos-pais.pdf` — Guia dos Pais completo da prova.
+- `guia-dos-pais.pdf` — Guia dos Pais do combo completo.
 
 ## Regra de conteúdo
 

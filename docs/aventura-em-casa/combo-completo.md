@@ -86,3 +86,17 @@ Ilustrações: série no mesmo estilo, conferidas uma a uma. Nada de imagem boni
 - Não vender antes de testar compra, acesso, PDF e impressão no celular.
 - Não usar depoimento inventado.
 - Não atrasar o Respostas Prontas, que já está perto de lançar.
+
+
+## Estado real em 28/12/2026
+
+Combo completo montado no app standalone e no Guia dos Pais em PDF:
+
+- 2 aventuras guiadas completas (A Chave da Estrela Perdida; O Mapa das Sete Portas da Lume).
+- 7 histórias originais prontas para ler, com pausas e perguntas prontas.
+- 20 atividades completas: Construir 6, Ciência 5, Arte 3, Família 3, Movimento 2, Cozinha 1.
+- Busca e filtros por categoria, idade, tempo, material, dentro/fora e energia; atalhos por situação.
+- Passaporte com 22 carimbos, 2 certificados, área dos pais e imprimíveis.
+- 21 ilustrações em série no mesmo estilo, conferidas uma a uma.
+- PDF nova edição espelhando o combo, com imprimíveis no final.
+- Sem login, cobrança, assinatura ou clube nesta etapa. Preço recomendado segue R$ 37 no lançamento + bump de R$ 14,90, ainda sem aprovação registrada de Daniel.
