@@ -650,15 +650,15 @@ const ATIVIDADES_NOVAS=[
   "materialTipo": "cozinha",
   "local": "dentro",
   "energia": "acalmar",
-  "objetivo": "Montar camadas coloridas que ficam separadas dentro do copo, como um arco-íris líquido, aprendendo que líquidos mais pesados ficam embaixo.",
+  "objetivo": "Montar camadas coloridas que ficam separadas dentro do copo, como um arco-íris líquido, aprendendo que líquidos de maior densidade tendem a ficar embaixo.",
   "fala": "Cientista das Cores, hoje a gente aprisiona um arco-íris dentro de um copo. Devagar e com paciência, que arco-íris é tímido.",
   "passos": [
    "Prepare as cores: em cada copinho, coloque meio copo de água morna e uma cor diferente de corante, ou use os sucos coloridos puros. Sem corante, os sucos concentrados fazem o mesmo papel: uva roxo, morango vermelho, laranja alaranjado.",
-   "Adoce em escadinha: no copinho da cor que vai ficar embaixo, coloque 4 colheres de açúcar e mexa até dissolver. Na segunda cor, 3 colheres. Na terceira, 2 colheres. Na quarta, 1 colher ou nenhuma. Quanto mais açúcar, mais pesada a água fica. Com mel, a camada de baixo pode ser só mel colorido.",
+   "Adoce em escadinha: no copinho da cor que vai ficar embaixo, coloque 4 colheres de açúcar e mexa até dissolver. Na segunda cor, 3 colheres. Na terceira, 2 colheres. Na quarta, 1 colher ou nenhuma. Quanto mais açúcar dissolvido, maior a densidade da solução para um mesmo volume. Com mel, a camada de baixo pode ser só mel colorido.",
    "Monte a primeira camada: despeje a cor mais doce e pesada no copo alto, com cuidado, até um quarto da altura.",
    "Despeje as próximas bem devagar: encoste a colher na parede interna do copo, com a parte funda virada para cima, e despeje a segunda cor sobre a colher, fiozinho por fiozinho. A colher segura a força da água e a camada nova pousa sobre a outra sem misturar. Com seringa sem agulha ou conta-gotas, pingue devagar encostado na parede do copo.",
    "Repita com as outras cores, sempre da mais doce para a menos doce, até o copo ficar com as faixas do arco-íris separadas. Levantem o copo contra a luz da janela para ver as cores brilhando.",
-   "Explique o que aconteceu, com estas palavras: “A água com muito açúcar fica mais pesada e afunda, por isso fica embaixo. A água com pouco açúcar é mais leve e flutua por cima. É igual ao óleo que flutua na água: cada líquido tem seu peso, e o arco-íris se organiza sozinho, do mais pesado para o mais leve.”"
+   "Explique o que aconteceu, com estas palavras: “Para o mesmo volume, a água com mais açúcar dissolvido tem maior massa: ela é mais densa. As soluções menos densas podem ficar por cima se forem despejadas devagar. Elas acabam se misturando com o tempo.”"
   ],
   "extra": {
    "tipo": "lista",
@@ -675,7 +675,7 @@ const ATIVIDADES_NOVAS=[
   "seguranca": "Adulto junto na cozinha. Copo de vidro só com o adulto segurando; prefira copo transparente de plástico duro. A mistura é para olhar, não para beber depois de montar, principalmente com corante. Limpar respingos na hora para não escorregar.",
   "variacao": "Mais novos (6–7 anos): só duas camadas bem diferentes, como suco de uva embaixo e suco de laranja por cima, despejadas por você com ela segurando a colher. Mais velhos (9–10 anos): quatro camadas medidas por ela, anotando as colheres de açúcar de cada uma na folha imprimível.",
   "fim": "Arco-íris aprisionado, Cientista das Cores. Carimbe o passaporte.",
-  "imprimivel": "RECEITA DO ARCO-ÍRIS NO COPO\nCamada 1 (embaixo, mais pesada): cor __________  colheres de açúcar ___\nCamada 2: cor __________  colheres de açúcar ___\nCamada 3: cor __________  colheres de açúcar ___\nCamada 4 (em cima, mais leve): cor __________  colheres de açúcar ___\nO segredo: água com mais açúcar é mais pesada e fica embaixo.\nAssinatura do Cientista das Cores: ______________________"
+  "imprimivel": "RECEITA DO ARCO-ÍRIS NO COPO\nCamada 1 (embaixo, mais pesada): cor __________  colheres de açúcar ___\nCamada 2: cor __________  colheres de açúcar ___\nCamada 3: cor __________  colheres de açúcar ___\nCamada 4 (em cima, mais leve): cor __________  colheres de açúcar ___\nO segredo: para o mesmo volume, a água com mais açúcar dissolvido tem maior densidade.\nAssinatura do Cientista das Cores: ______________________"
  },
  {
   "id": "planta-colorida",
@@ -748,17 +748,17 @@ const ATIVIDADES_NOVAS=[
   "passos": [
    "Prepare a mesa de testes: coloque sobre a mesa os objetos da lista pronta abaixo, um ao lado do outro. A criança segura o ímã e aproxima devagar de cada objeto, sem encostar primeiro, para sentir o puxão invisível.",
    "Teste um por um: para cada objeto, a criança diz antes a previsão pronta: “Eu acho que o ímã vai grudar porque...” ou “Eu acho que não vai grudar porque...”. Depois testa e separa os objetos em dois grupos: grudou e não grudou.",
-   "Descubram o padrão juntos: olhem os dois grupos e pergunte a pergunta pronta: “O que os objetos que grudaram têm em comum?” Resposta pronta para revelar depois: todos têm ferro ou aço dentro deles.",
+   "Descubram o padrão juntos: olhem os dois grupos e pergunte a pergunta pronta: “O que os objetos que grudaram têm em comum?” Resposta pronta para revelar depois: muitos contêm ferro ou certos tipos de aço; nem todo metal é atraído.",
    "Faça o clipe flutuar: amarre o clipe num barbante, prenda a outra ponta do barbante na mesa com fita e aproxime o ímã por cima do clipe, sem encostar. O clipe levanta e fica flutuando no ar, preso pela força invisível. Afaste o ímã devagar e veja o clipe descer.",
    "Teste através do papel: coloque o clipe sobre a folha de papel e mova o ímã por baixo da folha. O clipe anda sozinho sobre o papel, seguindo o ímã escondido. Fale: “A força do ímã atravessa o papel, Explorador!”",
-   "Explique o que aconteceu, com estas palavras: “O ímã tem uma força invisível chamada magnetismo. Essa força só puxa coisas que têm ferro ou aço dentro, como clipe, tesoura e colher de metal. Madeira, plástico, papel e borracha ele ignora. É essa mesma força que faz a agulha da bússola apontar sempre para o mesmo lado.”"
+   "Explique o que aconteceu, com estas palavras: “O ímã tem uma força invisível chamada magnetismo. Essa força atrai alguns materiais, como ferro e certos tipos de aço. Nem toda colher de metal será atraída. Madeira, plástico, papel e borracha ele ignora. É essa mesma força que faz a agulha da bússola apontar sempre para o mesmo lado.”"
   ],
   "extra": {
    "tipo": "lista",
    "titulo": "Lista pronta da caça magnética",
    "itens": [
     "Clipe de papel — gruda (tem ferro).",
-    "Colher de metal — gruda (tem aço).",
+    "Colher de metal — pode grudar ou não, dependendo do material.",
     "Tesoura fechada, segurada pelo adulto — gruda na lâmina de metal.",
     "Chave de casa — algumas grudam, outras não: teste e descubra.",
     "Colher de plástico — não gruda.",
@@ -769,11 +769,11 @@ const ATIVIDADES_NOVAS=[
     "Pregador de roupa de madeira com molinha de metal — gruda só na molinha."
    ]
   },
-  "dica": "Se a criança achar que o ímã está quebrado porque não grudou em algo, fale: “Explorador, ímã não gruda em tudo: ele só gosta de ferro e aço. Esse objeto não tem ferro, por isso ele ignorou.”",
-  "seguranca": "Ímã longe de celular, cartão de banco, computador e relógio. Nada de ímã na boca: ímãs pequenos são perigosos se engolidos, por isso use um ímã grande de geladeira e guarde depois. Tesoura só fechada e segurada pelo adulto durante o teste.",
+  "dica": "Se a criança achar que o ímã está quebrado porque não grudou em algo, fale: “Explorador, ímã não gruda em tudo: ele atrai alguns materiais, como ferro e certos tipos de aço. Vamos testar mais um.”",
+  "seguranca": "Mantenha ímãs e peças pequenas sob controle do adulto, longe de irmãos menores. Ímã longe de celular, cartão de banco, computador e relógio. Nada de ímã na boca: ímãs pequenos são perigosos se engolidos, por isso use um ímã grande de geladeira e guarde depois. Tesoura só fechada e segurada pelo adulto durante o teste.",
   "variacao": "Mais novos (6–7 anos): só o teste de gruda ou não gruda, com objetos grandes e seguros. Mais velhos (9–10 anos): ela anota as previsões na folha imprimível antes de testar e conta quantas acertou, além de fazer o clipe flutuar.",
   "fim": "Segredo do ímã desvendado, Explorador Magnético. Carimbe o passaporte.",
-  "imprimivel": "FOLHA DO EXPLORADOR MAGNÉTICO\nObjeto | Minha previsão: gruda ou não gruda | Resultado\nClipe de papel | __________ | __________\nColher de metal | __________ | __________\nColher de plástico | __________ | __________\nLápis de madeira | __________ | __________\nTampinha de metal | __________ | __________\nMoeda | __________ | __________\nO segredo: o ímã só puxa o que tem ferro ou aço dentro.\nAssinatura do Explorador Magnético: ______________________"
+  "imprimivel": "FOLHA DO EXPLORADOR MAGNÉTICO\nObjeto | Minha previsão: gruda ou não gruda | Resultado\nClipe de papel | __________ | __________\nColher de metal | __________ | __________\nColher de plástico | __________ | __________\nLápis de madeira | __________ | __________\nTampinha de metal | __________ | __________\nMoeda | __________ | __________\nO segredo: ímãs atraem certos materiais, como ferro e alguns tipos de aço.\nAssinatura do Explorador Magnético: ______________________"
  },
  {
   "id": "gelo-sal",
