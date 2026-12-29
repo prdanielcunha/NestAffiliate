@@ -103,3 +103,6 @@ Mesmo copo, cubo, sal e barbante, cronômetro de 30 segundos, levantamento pelas
 
 ## Checkpoint 26 — Prato de Frutas do Arco-Íris
 Três frutas, mesmas tigelas, prato e personagens. Quadro de higiene corrigido para não misturar espuma de sabonete e alimentos. Texto esclarece ordem da higiene e identifica as frutas como exemplo, com adequação à criança. Faca restrita ao adulto, nenhum espeto. 6 etapas sincronizadas no leitor, ficha de impressão e gerador integral; PDF individual com 8 páginas, inspeção em renderizador ainda pendente. 
+
+## Checkpoint 27 — Museu da Casa da Família
+Sete objetos, cores, posições e toalha mantidos em todas as cenas; teste de continuidade visual concluído no catálogo de 20 atividades e 100 etapas. Texto permite símbolo ilustrado na placa e frase oral. 6 etapas sincronizadas no leitor, ficha de impressão e gerador integral; PDF individual com 8 páginas, inspeção em renderizador ainda pendente. 

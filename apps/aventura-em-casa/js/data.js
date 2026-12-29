@@ -898,7 +898,7 @@ const ATIVIDADES_NOVAS=[
   "passos": [
    "Escolham os tesouros da lista pronta abaixo: a criança, como curadora, passeia pela casa com você e recolhe de 5 a 7 objetos da lista, um de cada tipo. Nada de objeto que quebra fácil, de valor ou perigoso.",
    "Monte a mesa de exposição: estenda a toalha ou o lençol sobre a mesa ou no chão e arrumem os objetos em fila, com espaço entre eles, como num museu de verdade.",
-   "Façam as placas prontas: para cada objeto, a criança copia ou completa a placa modelo da lista abaixo, com o nome engraçado e oficial do objeto e uma frase sobre ele. Você escreve se ela ainda não souber, ditado por ela palavra por palavra.",
+   "Façam as placas prontas: para cada objeto, a criança copia ou completa a placa modelo da lista abaixo, com o nome engraçado e oficial do objeto e uma frase sobre ele. Pode desenhar um símbolo na placa e usar a frase oralmente, como nas ilustrações. Você escreve se ela ainda não souber, ditado por ela palavra por palavra.",
    "Prepare a abertura: apague uma luz, acenda a lanterna sobre a mesa de exposição e a criança recebe o visitante na porta com a fala pronta de abertura da lista abaixo. A entrada custa um abraço, pago na hora.",
    "Façam a visita guiada com o roteiro pronto abaixo: a criança apresenta cada objeto com as falas prontas das placas, e você, visitante, faz as perguntas prontas e reage com espanto de verdade: “Incrível! Nunca vi nada igual!”",
    "Fechem o museu com a cerimônia pronta: a curadora fala a frase de encerramento da lista, todos aplaudem e os objetos voltam para os lugares deles, com a criança devolvendo um por um."
