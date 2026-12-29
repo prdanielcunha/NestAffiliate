@@ -1,7 +1,7 @@
 const vm=require('vm'),fs=require('fs'),assert=require('node:assert/strict');
 const fake={querySelector:()=>null,querySelectorAll:()=>[],addEventListener:()=>{}};
 const c=vm.createContext({document:fake,window:{addEventListener(){}},localStorage:{getItem(){return null},setItem(){}},location:{hash:''},console});
-vm.runInContext(fs.readFileSync(__dirname+'/../js/data.js','utf8')+'\n'+fs.readFileSync(__dirname+'/../js/app.js','utf8').replace(/\nrender\(\);\s*$/,'')+';globalThis.api={makePlan,viewInicio,viewAgora,viewAventura,preparoHTML,adventureClues,viewMissao,viewHistoria,storyVisual,storyScene,viewExplorar,quickResults,S,pistas,rotaTexto,LOCAIS,AVS,TODAS,HISTORIAS,MISSION_DETAIL,viewCertificado,STEP_ART,STEP_SHEETS,STEP_BOUNDS,STEP_ROW_X,stepSource,stepArt,missionPrint,activityArt};',c);
+vm.runInContext(fs.readFileSync(__dirname+'/../js/data.js','utf8')+'\n'+fs.readFileSync(__dirname+'/../js/app.js','utf8').replace(/\nrender\(\);\s*$/,'')+';globalThis.api={makePlan,viewInicio,viewAgora,viewAventura,preparoHTML,adventureClues,viewMissao,viewHistoria,storyVisual,storyScene,viewExplorar,quickResults,S,pistas,rotaTexto,LOCAIS,AVS,TODAS,HISTORIAS,MISSION_DETAIL,viewCertificado,STEP_ART,STEP_SHEETS,STEP_BOUNDS,STEP_ROW_X,stepSource,stepArt,missionPrint,activityArt,examplePlan,adventureOpening};',c);
 const a=c.api;
 for(const id of ['aventura','aventura2'])for(const age of [6,7,8,9,10])for(const mins of [20,45,60])for(const hides of [[],['Sofá'],a.LOCAIS.map(x=>x[0])]){
 const plan=a.makePlan(id,{age,minutes:mins,hideouts:hides,materials:[]});assert.equal(plan.pistas.length,mins===20?3:mins===45?6:8);assert(plan.hideouts.every(x=>hides.includes(x)));assert.equal(new Set(plan.pistas.map(x=>x.titulo)).size,plan.pistas.length);assert.match(plan.rota,/Tesouro com o adulto/);assert(plan.pistas.every(p=>p.texto&&p.resposta&&p.dicas.length));
@@ -52,3 +52,14 @@ const davi=a.HISTORIAS.find(h=>h.id==='familia');const daviPanels=new Set();for(
 const luca=a.HISTORIAS.find(h=>h.id==='natureza');const lucaPanels=new Set();for(let i=0;i<luca.partes.length;i++){const q=a.storyScene(luca.id,i);assert.match(a.storyVisual(luca,i),new RegExp('data-story-scene="'+q.number+'"'));if(typeof luca.partes[i]==='string'){assert(!lucaPanels.has(q.number));lucaPanels.add(q.number)}else assert.equal(q.number,a.storyScene(luca.id,i-1).number);}assert.equal(lucaPanels.size,9);assert.equal(a.storyScene('natureza','cover').number,9);
 
 assert.match(a.viewMissao('forte'),/Quatro cadeiras, dois lençóis, almofadas e lanterna/);assert.match(a.viewMissao('forte'),/Cadeira firme apoiada no chão/);assert.match(a.missionPrint('forte'),/Quatro cadeiras, dois lençóis/);
+
+// V3 adventure: printed clues cannot expose routes; child-facing heading cannot disclose the answer.
+for(const id of ['aventura','aventura2']){
+ delete a.S.progress.plans[id];assert.equal(a.pistas(id).length,6);assert.equal(a.rotaTexto(id),a.examplePlan(id).rota);
+ for(const age of [6,7,8,9,10])for(const minutes of [20,45,60])for(const hideouts of [[],['Sofá'],a.LOCAIS.map(l=>l[0])]){
+  const plan=a.makePlan(id,{age,minutes,hideouts,materials:[]});a.S.progress.plans[id]=plan;a.S.progress[a.AVS[id].status]='playing';
+  for(let i=0;i<plan.pistas.length;i++){a.S.progress[a.AVS[id].step]=i;const html=a.viewAventura(id);assert(!html.includes(plan.rota));assert(!html.includes('· '+plan.pistas[i].titulo+'</h1>'));assert(!html.includes(plan.pistas[i].resposta));}
+  assert(!a.adventureClues(id).includes(plan.rota));
+ }
+}
+console.log('PASS: 90 plans, every clue screen, no route/title/answer leak, safe default example and printable cards.');
