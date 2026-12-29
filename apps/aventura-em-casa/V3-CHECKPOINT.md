@@ -52,3 +52,6 @@ Primeira atividade V3, 4 etapas: cronômetro de 10 minutos, montagem, leitura co
 
 ## Checkpoint 09 — Caça às Cores
 Mesma mãe, menina, roupas e sala; conferidos quatro grupos de exatamente três objetos e a rodada de cores difíceis. 3 etapas sincronizadas no leitor, ficha de impressão e gerador integral; PDF individual com 4 páginas, inspeção em renderizador ainda pendente. 
+
+## Checkpoint 10 — Restaurante Maluco
+Mesma menina, mãe, mesa, cardápio e utensílios. Cardápio ilustrado, refeição de faz de conta e pagamento por elogio e abraço. 4 etapas sincronizadas no leitor, ficha de impressão e gerador integral; PDF individual com 6 páginas, inspeção em renderizador ainda pendente. 

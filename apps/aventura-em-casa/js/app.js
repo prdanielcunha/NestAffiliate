@@ -29,7 +29,7 @@ const ART_TILES={cores:[0,0],restaurante:[1,0],teatro:[2,0],ponte:[0,1],sons:[1,
 const hasArt=m=>!!(m.img||ART_TILES[m.id]);
 const activityArt=(m,lazy=true)=>{const precise=preciseCover(m,lazy);if(precise)return precise;const tile=ART_TILES[m.id],alt=hasArt(m)?'Ilustração de '+m.titulo:'Ilustração temática da categoria';if(!tile)return '<img src="'+artwork(m)+'" alt="'+esc(alt)+'" loading="'+(lazy?'lazy':'eager')+'">';return '<span class="atlas-art" role="img" aria-label="'+esc(alt)+'" style="--tile-x:'+tile[0]+';--tile-y:'+tile[1]+'"><span class="atlas-square"><img src="assets/atividades-ilustradas.png" alt="" loading="'+(lazy?'lazy':'eager')+'"></span></span>'};
 // Per-step instructional art: each entry is sheet:row:column|accurate alt text. Missing cells are deliberately omitted.
-const STEP_SHEETS={"cores-v3":[2,2],"forte-v3":[4,2],"familia-quatro":[4,4],"ciencia-quatro":[4,4],"atividades-capas":[4,2],"casa-tres":[3,5],"ciencia-tres":[3,5],"criatividade-tres":[3,5],"familia-novas":[3,5],"engenharia-etapas":[3,3],"construcao-ciencia-etapas":[3,3],"experimentos-etapas":[3,3]};
+const STEP_SHEETS={"restaurante-v3":[3,2],"cores-v3":[2,2],"forte-v3":[4,2],"familia-quatro":[4,4],"ciencia-quatro":[4,4],"atividades-capas":[4,2],"casa-tres":[3,5],"ciencia-tres":[3,5],"criatividade-tres":[3,5],"familia-novas":[3,5],"engenharia-etapas":[3,3],"construcao-ciencia-etapas":[3,3],"experimentos-etapas":[3,3]};
 const STEP_ART={
  "forte": [
   "forte-v3:0:1|Menina inicia cronômetro de 10 minutos enquanto a mãe posiciona duas cadeiras",
@@ -43,10 +43,10 @@ const STEP_ART={
   "cores-v3:1:0|A menina encontra estrela dourada e bloco turquesa"
  ],
  "restaurante": [
-  "familia-novas:0:2|Criança escrevendo o nome do restaurante no papel com adulto",
-  "casa-tres:2:0|Criança desenhando pratos no cardápio de faz de conta",
-  "casa-tres:2:1|Criança servindo o cliente de faz de conta",
-  "casa-tres:2:2|Cliente e pequena cozinheira comemorando"
+  "restaurante-v3:0:0|Menina escreve Sopa de Nuvem no papel",
+  "restaurante-v3:0:1|Menina desenha os cinco pratos de faz de conta no cardápio",
+  "restaurante-v3:0:2|Menina serve a mãe com cardápio e sopa de nuvem de brincadeira",
+  "restaurante-v3:1:0|Mãe elogia com cinco dedos levantados e dá abraço"
  ],
  "teatro": [
   "casa-tres:3:0|Adulto apontando lanterna para a parede",
@@ -173,11 +173,11 @@ const STEP_ART={
  ]
 };
 // Sheet-specific grid boundaries preserve panel proportions and avoid visible gutters.
-const STEP_BOUNDS={"cores-v3":[[0,627,1254],[0,627,1254]],"forte-v3":[[0,443,887,1330,1774],[0,443,887]],"familia-quatro":[[0,306,625,917,1249],[0,315,629,943,1259]],"ciencia-quatro":[[0,316,632,947,1262],[0,313,603,901,1246]],"atividades-capas":[[0,384,768,1152,1536],[0,384,768]],"casa-tres":[[0,307,614,921],[0,307,614,921,1228,1536]],"ciencia-tres":[[0,307,614,921],[0,307,614,921,1228,1536]],"criatividade-tres":[[0,307,614,921],[0,307,614,921,1228,1536]],"familia-novas":[[0,316,638,971],[0,325,649,972,1296,1620]],"engenharia-etapas":[[0,420,840,1260],[0,416,818,1248]],"construcao-ciencia-etapas":[[0,392,810,1249],[0,420,778,1259]],"experimentos-etapas":[[0,394,804,1250],[0,418,829,1258]]};
+const STEP_BOUNDS={"restaurante-v3":[[0,512,1024,1536],[0,512,1024]],"cores-v3":[[0,627,1254],[0,627,1254]],"forte-v3":[[0,443,887,1330,1774],[0,443,887]],"familia-quatro":[[0,306,625,917,1249],[0,315,629,943,1259]],"ciencia-quatro":[[0,316,632,947,1262],[0,313,603,901,1246]],"atividades-capas":[[0,384,768,1152,1536],[0,384,768]],"casa-tres":[[0,307,614,921],[0,307,614,921,1228,1536]],"ciencia-tres":[[0,307,614,921],[0,307,614,921,1228,1536]],"criatividade-tres":[[0,307,614,921],[0,307,614,921,1228,1536]],"familia-novas":[[0,316,638,971],[0,325,649,972,1296,1620]],"engenharia-etapas":[[0,420,840,1260],[0,416,818,1248]],"construcao-ciencia-etapas":[[0,392,810,1249],[0,420,778,1259]],"experimentos-etapas":[[0,394,804,1250],[0,418,829,1258]]};
 const STEP_ROW_X={"construcao-ciencia-etapas":[[0,391,783,1249],[0,391,810,1249],[0,392,810,1249]]};
-const STEP_SOURCES={"cores-v3":"assets/etapas/cores-v3.png","forte-v3":"assets/etapas/forte-v3.png"};
+const STEP_SOURCES={"restaurante-v3":"assets/etapas/restaurante-v3.png","cores-v3":"assets/etapas/cores-v3.png","forte-v3":"assets/etapas/forte-v3.png"};
 const stepSource=sheet=>STEP_SOURCES[sheet]||"assets/etapas/"+sheet+".webp";
-const ACTIVITY_VISUALS={"cores":{"cover":"cores-v3:1:1|Mãe e menina comemoram as cores encontradas"},forte:{cover:"forte-v3:1:1|Mãe e menina no forte pronto",materials:"forte-v3:0:0|Quatro cadeiras, dois lençóis, almofadas e lanterna",safety:"forte-v3:1:2|Cadeira firme apoiada no chão e lanterna sem chama"}};
+const ACTIVITY_VISUALS={"restaurante":{"cover":"restaurante-v3:1:1|Menina de chapéu de cozinheira com o cardápio e a mãe cliente","materials":"restaurante-v3:1:2|Papel, lápis, pratos, copos, almofadas e livro"},"cores":{"cover":"cores-v3:1:1|Mãe e menina comemoram as cores encontradas"},forte:{cover:"forte-v3:1:1|Mãe e menina no forte pronto",materials:"forte-v3:0:0|Quatro cadeiras, dois lençóis, almofadas e lanterna",safety:"forte-v3:1:2|Cadeira firme apoiada no chão e lanterna sem chama"}};
 function activityDetailArt(id,kind){const entry=ACTIVITY_VISUALS[id]?.[kind];return entry?'<figure class="step-art">'+panelArt(entry)+'</figure>':'';}
 function panelArt(entry,lazy=false,decorative=false){
  if(!entry)return '';
