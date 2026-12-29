@@ -53,3 +53,9 @@ Execução de funções de renderização e roteiro com DOM simulado em JavaScri
 - Recortes corrigidos por coordenadas reais das pranchas, com margem interna para evitar divisórias; 74 miniaturas conferidas visualmente. Capas de Arco-Íris no Copo e Caça Magnética corrigidas para cenas que correspondem às experiências reais.
 - Node: 90 combinações de aventura e 74 referências únicas de arte, limites dos recortes e capas científicas passaram. Chromium local incompleto, sem teste real em navegador nesta revisão.
 - Limite do gerador bloqueou as duas pranchas adicionais. Ver `PENDENCIAS-IMAGENS.md` para os 26 painéis exatos e duas capas a revisar. Não publicar ou declarar o trabalho visual finalizado até concluir e validar esse inventário.
+
+
+## V2.7 — engenharia ilustrada
+- Integrados 9 novos painéis conferidos visualmente: Braço Robótico (7 etapas) e Robô de Caixa (etapas 2 e 4).
+- Capa do Braço Robótico renovada com a mão de papelão realista, cinco fios e anéis, no lugar da máquina articulada anterior (preservada como arquivo). Mantidas todas as 74 imagens anteriores.
+- Cobertura: 83/100 etapas; 17 pendentes. Sem publicação ou mudança de conteúdo.

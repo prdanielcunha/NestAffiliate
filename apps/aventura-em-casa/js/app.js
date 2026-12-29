@@ -29,7 +29,7 @@ const ART_TILES={cores:[0,0],restaurante:[1,0],teatro:[2,0],ponte:[0,1],sons:[1,
 const hasArt=m=>!!(m.img||ART_TILES[m.id]);
 const activityArt=(m,lazy=true)=>{const precise=preciseCover(m,lazy);if(precise)return precise;const tile=ART_TILES[m.id],alt=hasArt(m)?'Ilustração de '+m.titulo:'Ilustração temática da categoria';if(!tile)return '<img src="'+artwork(m)+'" alt="'+esc(alt)+'" loading="'+(lazy?'lazy':'eager')+'">';return '<span class="atlas-art" role="img" aria-label="'+esc(alt)+'" style="--tile-x:'+tile[0]+';--tile-y:'+tile[1]+'"><span class="atlas-square"><img src="assets/atividades-ilustradas.png" alt="" loading="'+(lazy?'lazy':'eager')+'"></span></span>'};
 // Per-step instructional art: each entry is sheet:row:column|accurate alt text. Missing cells are deliberately omitted.
-const STEP_SHEETS={"familia-quatro":[4,4],"ciencia-quatro":[4,4],"atividades-capas":[4,2],"casa-tres":[3,5],"ciencia-tres":[3,5],"criatividade-tres":[3,5],"construcao-novas":[3,5],"ciencia-novas":[3,5],"familia-novas":[3,5]};
+const STEP_SHEETS={"familia-quatro":[4,4],"ciencia-quatro":[4,4],"atividades-capas":[4,2],"casa-tres":[3,5],"ciencia-tres":[3,5],"criatividade-tres":[3,5],"construcao-novas":[3,5],"ciencia-novas":[3,5],"familia-novas":[3,5],"engenharia-etapas":[3,3]};
 const STEP_ART={
  "forte": [
   "casa-tres:0:0|Adulto e criança posicionando cadeiras firmes",
@@ -83,9 +83,9 @@ const STEP_ART={
  ],
  "robo": [
   "criatividade-tres:4:0|Adulto e criança com caixas de papelão",
-  null,
+  "engenharia-etapas:2:1|Adulto recortando a portinha da caixa com tesoura",
   "criatividade-tres:4:1|Adulto segurando a cabeça de papelão para a criança enfeitar",
-  null,
+  "engenharia-etapas:2:2|Adulto e criança fixando os rolos de papelão nos lados da caixa",
   "familia-novas:2:0|Criança colocando tampinhas coloridas no peito do robô",
   "familia-novas:2:1|Criança apresentando o robô terminado ao adulto",
   "criatividade-tres:4:2|Criança colocando desenho no compartimento do robô"
@@ -145,10 +145,19 @@ const STEP_ART={
   "familia-novas:3:2|Criança recebendo a visitante na entrada do museu",
   "familia-quatro:3:3|Criança apresentando itens do museu para a família",
   "familia-novas:4:0|Família aplaudindo enquanto a criança devolve os objetos do museu"
+ ],
+ "braco-robotico": [
+  "engenharia-etapas:0:0|Adulto recortando o contorno da mão de papelão enquanto a criança observa",
+  "engenharia-etapas:0:1|Mão recortada com vincos nos cinco dedos e régua",
+  "engenharia-etapas:0:2|Adulto fixando os cinco anéis de papelão sobre os dedos",
+  "engenharia-etapas:1:0|Cinco barbantes, um por dedo, passando pelos anéis até o pulso",
+  "engenharia-etapas:1:1|Criança puxando os barbantes para dobrar os dedos de papelão",
+  "engenharia-etapas:1:2|Garra de papelão recolhendo uma bola de papel macio",
+  "engenharia-etapas:2:0|Adulto e criança comparam a mão de papelão à mão humana aberta"
  ]
 };
 // Sheet-specific grid boundaries preserve panel proportions and avoid visible gutters.
-const STEP_BOUNDS={"familia-quatro":[[0,306,625,917,1249],[0,315,629,943,1259]],"ciencia-quatro":[[0,316,632,947,1262],[0,313,603,901,1246]],"atividades-capas":[[0,384,768,1152,1536],[0,384,768]],"casa-tres":[[0,307,614,921],[0,307,614,921,1228,1536]],"ciencia-tres":[[0,307,614,921],[0,307,614,921,1228,1536]],"criatividade-tres":[[0,307,614,921],[0,307,614,921,1228,1536]],"familia-novas":[[0,316,638,971],[0,325,649,972,1296,1620]]};
+const STEP_BOUNDS={"familia-quatro":[[0,306,625,917,1249],[0,315,629,943,1259]],"ciencia-quatro":[[0,316,632,947,1262],[0,313,603,901,1246]],"atividades-capas":[[0,384,768,1152,1536],[0,384,768]],"casa-tres":[[0,307,614,921],[0,307,614,921,1228,1536]],"ciencia-tres":[[0,307,614,921],[0,307,614,921,1228,1536]],"criatividade-tres":[[0,307,614,921],[0,307,614,921,1228,1536]],"familia-novas":[[0,316,638,971],[0,325,649,972,1296,1620]],"engenharia-etapas":[[0,420,840,1260],[0,416,818,1248]]};
 function panelArt(entry,lazy=false,decorative=false){
  if(!entry)return '';
  const [coords,alt]=entry.split('|'),[sheet,row,col]=coords.split(':'),grid=STEP_BOUNDS[sheet];if(!grid)return '';
@@ -159,7 +168,7 @@ function panelArt(entry,lazy=false,decorative=false){
  return '<span class="step-art-cell" style="'+style+'"><img src="assets/etapas/'+sheet+'.webp" alt="'+(decorative?'':esc(alt))+'" loading="'+(lazy?'lazy':'eager')+'" decoding="async"></span>';
 }
 function stepArt(id,i,lazy=false){const entry=STEP_ART[id]?.[i];return entry?'<figure class="step-art">'+panelArt(entry,lazy)+'</figure>':'';}
-const EXACT_COVER={"arcoiris-copo":4,"ima":0};
+const EXACT_COVER={"arcoiris-copo":4,"ima":0,"braco-robotico":4};
 function preciseCover(m,lazy){const i=EXACT_COVER[m.id];if(i===undefined)return '';return '<span class="atlas-art exact-cover" role="img" aria-label="'+esc('Ilustração de '+m.titulo)+'"><span class="exact-cover-square">'+panelArt(STEP_ART[m.id][i],lazy,true)+'</span></span>';}
 const achievementVisual=id=>AVS[id]?'<img src="'+AVS[id].img+'" alt="" loading="eager">':activityArt(missao(id),false);
 const resumeExperience=()=>{const r=S.progress.lastExperience;if(!r)return null;if(r.type==='mission'){const m=missao(r.id);return m&&!feita(m.id)?{href:'#/missao/'+m.id,title:m.titulo,img:artwork(m),missionId:m.id,label:'Etapa '+((S.progress.missionSteps[m.id]||0)+1)+' de '+m.passos.length}:null}
