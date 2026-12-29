@@ -650,15 +650,15 @@ const ATIVIDADES_NOVAS=[
   "materialTipo": "cozinha",
   "local": "dentro",
   "energia": "acalmar",
-  "objetivo": "Montar camadas coloridas que ficam separadas dentro do copo, como um arco-íris líquido, aprendendo que líquidos mais pesados ficam embaixo.",
+  "objetivo": "Montar camadas coloridas que ficam separadas dentro do copo, como um arco-íris líquido, aprendendo que líquidos de maior densidade tendem a ficar embaixo.",
   "fala": "Cientista das Cores, hoje a gente aprisiona um arco-íris dentro de um copo. Devagar e com paciência, que arco-íris é tímido.",
   "passos": [
    "Prepare as cores: em cada copinho, coloque meio copo de água morna e uma cor diferente de corante, ou use os sucos coloridos puros. Sem corante, os sucos concentrados fazem o mesmo papel: uva roxo, morango vermelho, laranja alaranjado.",
-   "Adoce em escadinha: no copinho da cor que vai ficar embaixo, coloque 4 colheres de açúcar e mexa até dissolver. Na segunda cor, 3 colheres. Na terceira, 2 colheres. Na quarta, 1 colher ou nenhuma. Quanto mais açúcar, mais pesada a água fica. Com mel, a camada de baixo pode ser só mel colorido.",
+   "Adoce em escadinha: no copinho da cor que vai ficar embaixo, coloque 4 colheres de açúcar e mexa até dissolver. Na segunda cor, 3 colheres. Na terceira, 2 colheres. Na quarta, 1 colher ou nenhuma. Quanto mais açúcar dissolvido, maior a densidade da solução para um mesmo volume. Com mel, a camada de baixo pode ser só mel colorido.",
    "Monte a primeira camada: despeje a cor mais doce e pesada no copo alto, com cuidado, até um quarto da altura.",
    "Despeje as próximas bem devagar: encoste a colher na parede interna do copo, com a parte funda virada para cima, e despeje a segunda cor sobre a colher, fiozinho por fiozinho. A colher segura a força da água e a camada nova pousa sobre a outra sem misturar. Com seringa sem agulha ou conta-gotas, pingue devagar encostado na parede do copo.",
    "Repita com as outras cores, sempre da mais doce para a menos doce, até o copo ficar com as faixas do arco-íris separadas. Levantem o copo contra a luz da janela para ver as cores brilhando.",
-   "Explique o que aconteceu, com estas palavras: “A água com muito açúcar fica mais pesada e afunda, por isso fica embaixo. A água com pouco açúcar é mais leve e flutua por cima. É igual ao óleo que flutua na água: cada líquido tem seu peso, e o arco-íris se organiza sozinho, do mais pesado para o mais leve.”"
+   "Explique o que aconteceu, com estas palavras: “Para o mesmo volume, a água com mais açúcar dissolvido tem maior massa: ela é mais densa. As soluções menos densas podem ficar por cima se forem despejadas devagar. Elas acabam se misturando com o tempo.”"
   ],
   "extra": {
    "tipo": "lista",
@@ -675,7 +675,7 @@ const ATIVIDADES_NOVAS=[
   "seguranca": "Adulto junto na cozinha. Copo de vidro só com o adulto segurando; prefira copo transparente de plástico duro. A mistura é para olhar, não para beber depois de montar, principalmente com corante. Limpar respingos na hora para não escorregar.",
   "variacao": "Mais novos (6–7 anos): só duas camadas bem diferentes, como suco de uva embaixo e suco de laranja por cima, despejadas por você com ela segurando a colher. Mais velhos (9–10 anos): quatro camadas medidas por ela, anotando as colheres de açúcar de cada uma na folha imprimível.",
   "fim": "Arco-íris aprisionado, Cientista das Cores. Carimbe o passaporte.",
-  "imprimivel": "RECEITA DO ARCO-ÍRIS NO COPO\nCamada 1 (embaixo, mais pesada): cor __________  colheres de açúcar ___\nCamada 2: cor __________  colheres de açúcar ___\nCamada 3: cor __________  colheres de açúcar ___\nCamada 4 (em cima, mais leve): cor __________  colheres de açúcar ___\nO segredo: água com mais açúcar é mais pesada e fica embaixo.\nAssinatura do Cientista das Cores: ______________________"
+  "imprimivel": "RECEITA DO ARCO-ÍRIS NO COPO\nCamada 1 (embaixo, mais pesada): cor __________  colheres de açúcar ___\nCamada 2: cor __________  colheres de açúcar ___\nCamada 3: cor __________  colheres de açúcar ___\nCamada 4 (em cima, mais leve): cor __________  colheres de açúcar ___\nO segredo: para o mesmo volume, a água com mais açúcar dissolvido tem maior densidade.\nAssinatura do Cientista das Cores: ______________________"
  },
  {
   "id": "planta-colorida",
@@ -748,17 +748,17 @@ const ATIVIDADES_NOVAS=[
   "passos": [
    "Prepare a mesa de testes: coloque sobre a mesa os objetos da lista pronta abaixo, um ao lado do outro. A criança segura o ímã e aproxima devagar de cada objeto, sem encostar primeiro, para sentir o puxão invisível.",
    "Teste um por um: para cada objeto, a criança diz antes a previsão pronta: “Eu acho que o ímã vai grudar porque...” ou “Eu acho que não vai grudar porque...”. Depois testa e separa os objetos em dois grupos: grudou e não grudou.",
-   "Descubram o padrão juntos: olhem os dois grupos e pergunte a pergunta pronta: “O que os objetos que grudaram têm em comum?” Resposta pronta para revelar depois: todos têm ferro ou aço dentro deles.",
+   "Descubram o padrão juntos: olhem os dois grupos e pergunte a pergunta pronta: “O que os objetos que grudaram têm em comum?” Resposta pronta para revelar depois: muitos contêm ferro ou certos tipos de aço; nem todo metal é atraído.",
    "Faça o clipe flutuar: amarre o clipe num barbante, prenda a outra ponta do barbante na mesa com fita e aproxime o ímã por cima do clipe, sem encostar. O clipe levanta e fica flutuando no ar, preso pela força invisível. Afaste o ímã devagar e veja o clipe descer.",
    "Teste através do papel: coloque o clipe sobre a folha de papel e mova o ímã por baixo da folha. O clipe anda sozinho sobre o papel, seguindo o ímã escondido. Fale: “A força do ímã atravessa o papel, Explorador!”",
-   "Explique o que aconteceu, com estas palavras: “O ímã tem uma força invisível chamada magnetismo. Essa força só puxa coisas que têm ferro ou aço dentro, como clipe, tesoura e colher de metal. Madeira, plástico, papel e borracha ele ignora. É essa mesma força que faz a agulha da bússola apontar sempre para o mesmo lado.”"
+   "Explique o que aconteceu, com estas palavras: “O ímã tem uma força invisível chamada magnetismo. Essa força atrai alguns materiais, como ferro e certos tipos de aço. Nem toda colher de metal será atraída. Madeira, plástico, papel e borracha ele ignora. É essa mesma força que faz a agulha da bússola apontar sempre para o mesmo lado.”"
   ],
   "extra": {
    "tipo": "lista",
    "titulo": "Lista pronta da caça magnética",
    "itens": [
     "Clipe de papel — gruda (tem ferro).",
-    "Colher de metal — gruda (tem aço).",
+    "Colher de metal — pode grudar ou não, dependendo do material.",
     "Tesoura fechada, segurada pelo adulto — gruda na lâmina de metal.",
     "Chave de casa — algumas grudam, outras não: teste e descubra.",
     "Colher de plástico — não gruda.",
@@ -769,11 +769,11 @@ const ATIVIDADES_NOVAS=[
     "Pregador de roupa de madeira com molinha de metal — gruda só na molinha."
    ]
   },
-  "dica": "Se a criança achar que o ímã está quebrado porque não grudou em algo, fale: “Explorador, ímã não gruda em tudo: ele só gosta de ferro e aço. Esse objeto não tem ferro, por isso ele ignorou.”",
-  "seguranca": "Ímã longe de celular, cartão de banco, computador e relógio. Nada de ímã na boca: ímãs pequenos são perigosos se engolidos, por isso use um ímã grande de geladeira e guarde depois. Tesoura só fechada e segurada pelo adulto durante o teste.",
+  "dica": "Se a criança achar que o ímã está quebrado porque não grudou em algo, fale: “Explorador, ímã não gruda em tudo: ele atrai alguns materiais, como ferro e certos tipos de aço. Vamos testar mais um.”",
+  "seguranca": "Mantenha ímãs e peças pequenas sob controle do adulto, longe de irmãos menores. Ímã longe de celular, cartão de banco, computador e relógio. Nada de ímã na boca: ímãs pequenos são perigosos se engolidos, por isso use um ímã grande de geladeira e guarde depois. Tesoura só fechada e segurada pelo adulto durante o teste.",
   "variacao": "Mais novos (6–7 anos): só o teste de gruda ou não gruda, com objetos grandes e seguros. Mais velhos (9–10 anos): ela anota as previsões na folha imprimível antes de testar e conta quantas acertou, além de fazer o clipe flutuar.",
   "fim": "Segredo do ímã desvendado, Explorador Magnético. Carimbe o passaporte.",
-  "imprimivel": "FOLHA DO EXPLORADOR MAGNÉTICO\nObjeto | Minha previsão: gruda ou não gruda | Resultado\nClipe de papel | __________ | __________\nColher de metal | __________ | __________\nColher de plástico | __________ | __________\nLápis de madeira | __________ | __________\nTampinha de metal | __________ | __________\nMoeda | __________ | __________\nO segredo: o ímã só puxa o que tem ferro ou aço dentro.\nAssinatura do Explorador Magnético: ______________________"
+  "imprimivel": "FOLHA DO EXPLORADOR MAGNÉTICO\nObjeto | Minha previsão: gruda ou não gruda | Resultado\nClipe de papel | __________ | __________\nColher de metal | __________ | __________\nColher de plástico | __________ | __________\nLápis de madeira | __________ | __________\nTampinha de metal | __________ | __________\nMoeda | __________ | __________\nO segredo: ímãs atraem certos materiais, como ferro e alguns tipos de aço.\nAssinatura do Explorador Magnético: ______________________"
  },
  {
   "id": "gelo-sal",
@@ -1034,3 +1034,294 @@ const CARIMBOS=[
  }
 ];
 const TODAS=[...MISSOES,...BONUS,ROBO,...ATIVIDADES_NOVAS];
+
+/* Metadados de preparo por atividade — estimativas para teste com famílias. */
+const MISSION_DETAIL = {
+  "forte": [
+    [
+      "2 lençóis leves",
+      "4 cadeiras firmes",
+      "Almofadas",
+      "Lanterna (opcional)"
+    ],
+    5,
+    "Cooperação e imaginação",
+    "Se não houver lençol ou cadeiras firmes, façam um cantinho aberto de leitura com almofadas no chão.",
+    "junto"
+  ],
+  "cores": [
+    [],
+    1,
+    "Observação e reconhecimento de cores",
+    "Sem sacola: apontem os objetos sem recolher.",
+    "supervisão"
+  ],
+  "restaurante": [
+    [
+      "Papel e lápis",
+      "Pratos de brinquedo ou plástico",
+      "Almofadas",
+      "Livros"
+    ],
+    3,
+    "Linguagem, criatividade e contagem",
+    "Sem pratos: desenhem círculos em papel como pratos imaginários.",
+    "junto"
+  ],
+  "teatro": [
+    [
+      "Lanterna ou luminária",
+      "Parede livre"
+    ],
+    2,
+    "Expressão e narrativa",
+    "Sem lanterna: use a história com gestos, em um ambiente iluminado.",
+    "junto"
+  ],
+  "ponte": [
+    [
+      "Almofadas firmes",
+      "Tapete antiderrapante"
+    ],
+    2,
+    "Equilíbrio e coordenação",
+    "Sem almofadas firmes: use marcas de papel fixadas no piso, caminhando com o adulto.",
+    "junto"
+  ],
+  "sons": [
+    [
+      "Chaves",
+      "Colher e copo plástico",
+      "Papel",
+      "Mesa"
+    ],
+    2,
+    "Atenção auditiva e memória",
+    "Use palmas, estalos leves e batidas suaves na mesa se faltar algum item.",
+    "junto"
+  ],
+  "correio": [
+    [
+      "Papel",
+      "Lápis de cor",
+      "Caixa de sapato",
+      "Fita adesiva"
+    ],
+    3,
+    "Expressão de afeto e escrita",
+    "Sem caixa: use um envelope de papel dobrado.",
+    "preparo"
+  ],
+  "torre": [
+    [
+      "Copos de plástico ou papel",
+      "Caixas pequenas",
+      "Livros leves",
+      "Bolinha leve"
+    ],
+    2,
+    "Planejamento, equilíbrio e tentativa e erro",
+    "Use apenas caixas leves se não houver copos.",
+    "junto"
+  ],
+  "quintal": [
+    [
+      "Sacola ou cesta (opcional)",
+      "Área externa segura"
+    ],
+    2,
+    "Observação da natureza e vocabulário",
+    "Sem área externa: observe cores e formas pela janela fechada com um adulto.",
+    "junto"
+  ],
+  "robo": [
+    [
+      "2 caixas de papelão",
+      "2 rolos de papel",
+      "Tampinhas grandes",
+      "Papel colorido e lápis",
+      "Cola escolar",
+      "Fita adesiva",
+      "Tesoura (adulto)"
+    ],
+    5,
+    "Criatividade e planejamento espacial",
+    "Troque tampinhas por círculos desenhados e rolos por tiras de papelão.",
+    "preparo"
+  ],
+  "braco-robotico": [
+    [
+      "Papelão grosso",
+      "Barbante",
+      "5 anéis de papelão ou pregadores",
+      "Tesoura (adulto)",
+      "Fita adesiva forte",
+      "Lápis e régua",
+      "Objetos leves"
+    ],
+    5,
+    "Raciocínio mecânico e coordenação",
+    "Prefira fita forte em vez de cola quente; anéis de papelão substituem pregadores.",
+    "junto"
+  ],
+  "catapulta": [
+    [
+      "Colher plástica firme",
+      "6 palitos de picolé",
+      "2 elásticos",
+      "Fita adesiva",
+      "Bolinhas de papel",
+      "Tigela ou caixa"
+    ],
+    4,
+    "Observação de causa e efeito",
+    "Sem montagem adequada, use a tigela como alvo e lance bolas de papel com a mão, sempre longe de pessoas.",
+    "junto"
+  ],
+  "cidade-caixas": [
+    [
+      "Caixas de tamanhos variados",
+      "Rolos de papel",
+      "Papel colorido",
+      "Cola escolar",
+      "Fita adesiva",
+      "Tesoura (adulto)",
+      "Lápis",
+      "Papel grande",
+      "Carrinhos (opcional)"
+    ],
+    5,
+    "Organização espacial e imaginação",
+    "Uma caixa aberta também pode virar uma rua com prédios desenhados.",
+    "preparo"
+  ],
+  "vulcao": [
+    [
+      "Copo ou garrafa plástica aberta",
+      "Bandeja",
+      "Massa de modelar (opcional)",
+      "Bicarbonato",
+      "Vinagre",
+      "Corante (opcional)",
+      "Detergente (opcional)",
+      "Pano"
+    ],
+    5,
+    "Observação de reação e formulação de hipóteses",
+    "Sem massa ou corante: observe a reação somente no copo aberto, sobre a bandeja.",
+    "junto"
+  ],
+  "arcoiris-copo": [
+    [
+      "Copo transparente plástico",
+      "Água",
+      "Açúcar",
+      "Corantes alimentícios ou sucos coloridos",
+      "3 ou 4 copinhos",
+      "Colheres",
+      "Conta-gotas (opcional)"
+    ],
+    5,
+    "Observação da densidade e comparação",
+    "Sem conta-gotas, despeje lentamente pela parte de trás de uma colher.",
+    "junto"
+  ],
+  "planta-colorida": [
+    [
+      "Aipo, folha de alface ou flor branca",
+      "Copo plástico transparente",
+      "Água",
+      "Corante alimentício",
+      "Tesoura (adulto)",
+      "Papel e lápis"
+    ],
+    4,
+    "Observação de plantas e registro",
+    "Sem flor, faça com um talo de aipo; observe novamente algumas horas depois.",
+    "junto"
+  ],
+  "ima": [
+    [
+      "Ímã grande de geladeira",
+      "Objetos seguros da lista",
+      "Papel",
+      "Clipe grande (adulto)",
+      "Barbante"
+    ],
+    3,
+    "Classificação de materiais e hipóteses",
+    "Sem ímã adequado, faça só a classificação entre metal e não metal, sem afirmar que todo metal é magnético.",
+    "junto"
+  ],
+  "gelo-sal": [
+    [
+      "Cubos de gelo",
+      "Copo com água",
+      "Sal",
+      "Barbante",
+      "Colher",
+      "Pano"
+    ],
+    3,
+    "Observação de mudanças de estado",
+    "Se o barbante não prender, observe a diferença entre o gelo com sal e sem sal sem tocar diretamente na mistura.",
+    "junto"
+  ],
+  "espetinho-frutas": [
+    [
+      "Frutas adequadas à criança",
+      "Tigelinhas",
+      "Prato",
+      "Tábua e faca (adulto)",
+      "Guardanapos"
+    ],
+    5,
+    "Sequência de cores, vocabulário e colaboração",
+    "Use o que tiver e monte as sequências no prato, sem palitos.",
+    "junto"
+  ],
+  "museu-casa": [
+    [
+      "Objetos seguros da casa",
+      "Papel e lápis",
+      "Fita adesiva",
+      "Toalha ou lençol",
+      "Lanterna (opcional)"
+    ],
+    4,
+    "Comunicação e memória familiar",
+    "Sem papel, o adulto anuncia os nomes das obras oralmente.",
+    "preparo"
+  ]
+};
+
+/* Ajustes de segurança editorial da prévia. O PDF antigo ainda exige revisão. */
+const missionById=id=>TODAS.find(m=>m.id===id);
+Object.assign(missionById('forte'), {seguranca:'Use apenas cadeiras firmes, lençóis leves e ventilação livre. Não cubra entradas, não suba em cadeiras, não bloqueie saídas. Sem velas. Adulto junto.'});
+Object.assign(missionById('cores'), {dica:'Façam a última rodada sem cronômetro: encontrem objetos seguros caminhando ou simplesmente apontando.',seguranca:'Combinem os espaços permitidos. Caminhem, sem correr; recolham apenas objetos leves, seguros e ao alcance.'});
+Object.assign(missionById('ponte'), {seguranca:'Adulto ao lado. Almofadas firmes e estáveis em tapete antiderrapante; sem pular, nem usar móveis. Se escorregar, substitua por marcas de papel fixadas no chão.'});
+Object.assign(missionById('quintal'), {seguranca:'Adulto junto em área segura, longe de ruas, animais, lixo, plantas desconhecidas e espinhos. Não toque, cheire ou prove itens desconhecidos. Lave as mãos ao voltar.'});
+missionById('quintal').extra.itens=['Uma folha caída e segura','Uma pedra lisa observada no chão','Uma sombra de árvore','Uma flor caída (apenas observe)','Um graveto visto de longe','Uma forma parecida com uma letra','Uma folha de cor diferente'];
+Object.assign(missionById('catapulta'), {seguranca:'Adulto monta, segura e opera a catapulta; criança observa e registra pontos. Apenas bolas de papel macio, com área livre, longe de rostos, pessoas, animais e objetos frágeis. Não estique os elásticos além do necessário; se a montagem não parecer firme, parem e usem a variação manual.'});
+Object.assign(missionById('espetinho-frutas'),{
+ titulo:'Prato de Frutas do Arco-Íris', objetivo:'Montar sequências coloridas de frutas em um prato, com participação do adulto.',
+ materiais:'Frutas adequadas à criança, tigelinhas, prato, tábua e faca usadas apenas pelo adulto, guardanapos.',
+ fala:'Chef do Arco-Íris, vamos montar um prato colorido de frutas!',
+ passos:['Lavem as mãos e as frutas. O adulto prepara a mesa.','O adulto corta as frutas em pedaços adequados à idade e habilidade de mastigação da criança. Não use uvas inteiras, palitos ou espetos.','Disponha as frutas em tigelinhas e escolham três cores.','A criança organiza as frutas no prato em linhas ou em um arco, sem usar espetos.','Sentem juntos para apreciar as frutas.','Organizem a mesa e guardem os utensílios.'],
+ extra:{tipo:'lista',titulo:'Cardápio de cores',itens:['Arco-íris da Lume: três cores em sequência.','Sol da manhã: frutas amarelas e vermelhas.','Jardim da vovó: frutas de cores alternadas.']},
+ dica:'Se faltar uma fruta, troque pela cor mais parecida que esteja disponível e seja adequada à criança.',
+ seguranca:'O adulto faz todo o corte, verifica alergias e adequação dos alimentos e acompanha a criança sentada durante a refeição. Sem palitos, sem espetos e sem correr enquanto come.',
+ variacao:'6–7 anos: escolha três cores e organize o prato. 9–10 anos: desenhe o cardápio e planeje uma combinação.',
+ fim:'Prato servido, Chef do Arco-Íris! Carimbe o passaporte.',
+ imprimivel:'CARDÁPIO DO CHEF DO ARCO-ÍRIS\nMinha primeira cor: __________\nMinha segunda cor: __________\nMinha terceira cor: __________\nAssinatura: ____________________',
+ img:null
+});
+
+missionById('teatro').materialTipo='casa';
+missionById('quintal').materialTipo='sem-material';
+const launch=missionById('catapulta');
+launch.passos[2]='O adulto verifica a montagem, coloca uma bola de papel macio e opera a catapulta em área livre, longe de pessoas. A criança observa a trajetória a uma distância segura.';
+launch.passos[4]='Façam até cinco tentativas com o adulto operando e a criança contando os pontos, sem buscar distância maior.';
+launch.variacao='Se a montagem não estiver firme, substituam por lançar bolinhas de papel diretamente com a mão para uma caixa próxima. Sem elásticos ou peças soltas.';
+launch.dica='Se a montagem falhar, não force o elástico. Desmonte com o adulto e use a versão manual.';
+launch.passos[5]='Explique: quando uma peça flexível se deforma e retorna, ela pode mover um objeto leve. A criança compara com o lançamento manual.';
