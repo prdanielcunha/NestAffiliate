@@ -76,3 +76,6 @@ Texto corrigido para não coletar itens de observação, incluir papel e lápis 
 
 ## Checkpoint 17 — Robô de Caixa que Guarda Tesouros
 As sete fases de construção foram conferidas: corpo, porta, cabeça, dois braços, três botões, missão e três tesouros. O mesmo robô evolui sem antecipar peças, com estrela, portinha, olhos, proporções e cores constantes. 7 etapas sincronizadas no leitor, ficha de impressão e gerador integral; PDF individual com 9 páginas, inspeção em renderizador ainda pendente. 
+
+## Checkpoint 18 — Braço Robótico de Papelão
+Cinco dedos, cinco anéis, cinco barbantes, progressão da montagem e os três objetos leves conferidos. A garra é ilustrada, não foi prototipada fisicamente; fechamento e soltura devem ser testados antes de considerar a atividade validada. 7 etapas sincronizadas no leitor, ficha de impressão e gerador integral; PDF individual com 9 páginas, inspeção em renderizador ainda pendente. 
