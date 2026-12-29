@@ -565,9 +565,9 @@ const ATIVIDADES_NOVAS=[
   "fala": "Prefeito da Cidade da Lume, hoje a gente constrói a cidade inteira: casas, escola, padaria e até a torre da estrela. Você decide onde fica cada prédio.",
   "passos": [
    "Prepare o chão da cidade: estenda o lençol ou o papel grande no chão. Com fita adesiva ou lápis de cor, desenhem juntos duas ruas que se cruzam no meio, formando uma cruz. É o mapa da cidade.",
-   "Construam os prédios prontos da lista abaixo: cada caixa vira um lugar da cidade, com porta e janela desenhadas e uma plaquinha com o nome escrito. Você recorta as portas; a criança desenha, pinta e escreve as placas.",
+   "Construam os prédios prontos da lista abaixo: cada caixa vira um lugar da cidade, com porta e janela desenhadas e uma plaquinha com o nome ou um símbolo do lugar. Você recorta as portas; a criança desenha, pinta e faz as placas.",
    "Posicionem a cidade: a criança, como prefeita, decide onde cada prédio fica, um de cada lado das ruas. A Torre da Lume fica no cruzamento central, no lugar mais importante.",
-   "Acrescentem os detalhes prontos: rolos de papel viram árvores com copa de papel verde, tampinhas viram carros estacionados, e uma caixa deitada vira a ponte sobre o rio desenhado com papel azul ou lápis.",
+   "Acrescentem os detalhes prontos: rolos de papel viram árvores com copa de papel verde, tampinhas ou carrinhos de brinquedo viram os veículos da cidade, e uma caixa deitada vira a ponte sobre o rio desenhado com papel azul ou lápis.",
    "Inaugurem a cidade com o roteiro pronto de guia abaixo: a criança é a guia oficial e apresenta cada lugar com as falas prontas; você é o visitante que faz as perguntas prontas.",
    "Fechem com a cerimônia pronta: apaguem a luz, acendam a lanterna sobre a Torre da Lume e falem juntos: “Cidade da Lume inaugurada. Que aqui todo mundo seja bem-vindo.”"
   ],

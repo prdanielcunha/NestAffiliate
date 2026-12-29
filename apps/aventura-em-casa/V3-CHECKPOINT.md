@@ -82,3 +82,6 @@ Cinco dedos, cinco anéis, cinco barbantes, progressão da montagem e os três o
 
 ## Checkpoint 19 — Catapulta Segura de Colher
 Cinco palitos (um extra de reserva), alvo de estrela, bolinha de papel macio e operação adulta. Texto e checklist corrigidos de dois para três elásticos; quadro de materiais rejeitado por mostrar dois elásticos em vez dos três usados. A montagem não foi prototipada fisicamente, e a validação de segurança exige teste prático. 6 etapas sincronizadas no leitor, ficha de impressão e gerador integral; PDF individual com 7 páginas, inspeção em renderizador ainda pendente. 
+
+## Checkpoint 20 — Cidade de Caixas da Lume
+Seis prédios com cores e posições mantidas, cruzamento central, árvores, rio e ponte apenas depois da etapa correspondente. Texto permite símbolos nas placas (visíveis na arte) e carrinhos opcionais no lugar de tampinhas. 6 etapas sincronizadas no leitor, ficha de impressão e gerador integral; PDF individual com 8 páginas, inspeção em renderizador ainda pendente. 

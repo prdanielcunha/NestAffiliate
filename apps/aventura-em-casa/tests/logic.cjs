@@ -34,7 +34,7 @@ for(const id of ["arcoiris-copo","ima","braco-robotico","catapulta"])assert.matc
 console.log('PASS: precise image bounds and accurate science covers.');
 
 assert.equal(a.TODAS.reduce((sum,m)=>sum+m.passos.length,0),100);
-assert.equal(Object.keys(a.STEP_SHEETS).length,22);
+assert.equal(Object.keys(a.STEP_SHEETS).length,23);
 console.log('PASS: all 20 activities, all 100 active steps, distinct panels, and print artwork references; zero missing.');
 
 const lumeBook=a.HISTORIAS.find(h=>h.id==='lume');const narrative=new Set();for(let i=0;i<lumeBook.partes.length;i++){const q=a.storyScene('lume',i);assert(q.alt&&q.w>0&&q.h>0);if(typeof lumeBook.partes[i]==='string'){assert(!narrative.has(q.number));narrative.add(q.number)}else assert.equal(q.number,a.storyScene('lume',i-1).number);assert.match(a.storyVisual(lumeBook,i),new RegExp('data-story-scene="'+q.number+'"'));}assert.equal(narrative.size,11);assert.equal(a.storyScene('lume','cover').number,11);console.log('PASS: Lume 11 narrative scenes, 3 contextual pauses, distinct cover.');
