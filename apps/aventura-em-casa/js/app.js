@@ -204,7 +204,7 @@ function storyVisual(h,index,lazy=false){const q=storyScene(h.id,index);if(!q)re
 const cardHistoria=h=>`<a class="card mission-card" href="#/historia/${h.id}">${storyVisual(h,"cover",true)}<div class="mission-body"><span class="badge">${esc(h.tema)} · ${h.min} min</span><h3 style="margin-top:8px">${esc(h.titulo)}</h3><p>${esc(h.resumo)}</p>${S.progress.storiesRead.includes(h.id)?'<p class="small">★ Já lida juntinhos</p>':''}</div></a>`;
 const lume=txt=>`<div class="lume"><div class="star" aria-hidden="true">⭐</div><p style="margin:0"><strong>Lume:</strong> ${txt}</p></div>`;
 const AVS={
- aventura:{dados:AVENTURA,img:'assets/mapa.webp',rota:'Sofá → livro → cozinha → cama → planta → baú',
+ aventura:{dados:AVENTURA,img:'assets/casa.webp',rota:'Sofá → livro → cozinha → cama → planta → baú',
   esconderijos:['Sofá · atrás da almofada','Livro · entre as páginas','Cozinha · fruteira ou mesa','Cama · debaixo do travesseiro','Planta · pertinho do vaso','Baú · debaixo da mesa'],
   certTitulo:'Explorador da Estrela Perdida',certTexto:'seguiu todas as pistas da sua aventura e encontrou a Chave da Estrela.',
   status:'adventureStatus',step:'adventureStep',fim:'adventureFinishedAt',stamp:'aventura'},
@@ -217,7 +217,7 @@ const AVS={
 // Each route is a saved snapshot: preparation, gameplay and print share it.
 const LOCAIS=[
  ['Sofá','atrás de uma almofada acessível','Sou macio e acolho quem se senta.','Onde a família se senta para descansar?'],
- ['Livro','ao lado de um livro ao alcance','Tenho páginas e guardo muitas histórias.','Procure nas páginas das histórias, sem subir em nada.'],
+ ['Livro','ao lado de um livro ao alcance','Tenho páginas e guardo muitas histórias.','Procure ao lado de um livro ao alcance, sem subir em nada.'],
  ['Mesa','sobre uma mesa baixa e livre','Tenho pernas, mas não caminho.','Onde vocês desenham ou brincam?'],
  ['Cama','sobre o travesseiro','É aqui que a cabeça descansa quando chega a noite.','Onde você dorme?'],
  ['Cadeira','sobre o assento de uma cadeira firme','Tenho encosto e sirvo para sentar.','Procure um assento vazio.'],
@@ -227,8 +227,10 @@ const LOCAIS=[
  ['Estante baixa','sobre uma prateleira ao alcance','Guardo objetos lado a lado, sem precisar subir.','Olhe somente a prateleira baixa indicada.']
 ];
 const activePlan=id=>S.progress.plans[id];
-const pistas=id=>activePlan(id)?.pistas||AVS[id].dados.pistas;
-const rotaTexto=id=>activePlan(id)?.rota||AVS[id].rota;
+// Before personalization, print and adult answers use the same safe example.
+const examplePlan=id=>makePlan(id,{age:8,minutes:45,hideouts:['Sofá','Livro','Mesa'],materials:[]});
+const pistas=id=>(activePlan(id)||examplePlan(id)).pistas;
+const rotaTexto=id=>(activePlan(id)||examplePlan(id)).rota;
 const makePlan=(id,p)=>{
  const total=p.minutes===20?3:p.minutes===60?8:6, selected=LOCAIS.filter(l=>p.hideouts.includes(l[0]));
  const youngest=p.age<=7, themed=id==='aventura2';
@@ -254,6 +256,7 @@ const makePlan=(id,p)=>{
  }
  return {pistas:out,rota:[...selected.slice(0,n).map(l=>l[0]),...(total-n-1?['Desafios com o guardião']:[]),'Tesouro com o adulto'].join(' → '),age:p.age,minutes:p.minutes,materials:[...p.materials],hideouts:selected.slice(0,n).map(l=>l[0])};
 };
+const adventureOpening=(id,plan)=>id==='aventura2'?'Lume deixou um mapa de portas imaginárias. Vamos desvendar '+plan.pistas.length+' pistas juntos? As portas são de faz de conta: não abra portas ou janelas reais.':comNome(AVENTURA.falaInicial);
 const cardAventura=id=>{const a=AVS[id];const st=S.progress[a.status];
  return `<a class="card mission-card" href="#/${id}"><img src="${a.img}" alt="Ilustração de ${esc(a.dados.titulo)}" loading="lazy"><div class="mission-body">
  <span class="badge">20–60 min · rota adaptável${st==='finished'?' · concluída ★':st==='playing'?' · em andamento':''}</span>
@@ -408,9 +411,8 @@ function viewAventura(id){
  if(st==='playing'){
   const list=pistas(id),total=list.length,i=Math.min(S.progress[a.step],total-1);const p=list[i];
   return `<a class="back" href="#/inicio">← Pausar e voltar</a>
-  <div class="eyebrow">${esc(d.titulo)}</div><h1>Pista ${i+1} de ${total} · ${esc(p.titulo)}</h1>
+  <div class="eyebrow">${esc(d.titulo)}</div><h1>Pista ${i+1} de ${total}</h1>
   <div class="progress"><i style="width:${((i+1)/total)*100}%"></i></div>
-  <p class="small">Rota: ${esc(rotaTexto(id))}</p>
   <div class="card"><p>${esc(comNome(p.entrega))}</p></div>
   <div class="pista">“${esc(comNome(p.texto))}”</div>
   ${p.extra?`<div class="card"><p>${esc(comNome(p.extra))}</p></div>`:''}
@@ -441,7 +443,7 @@ function viewAventura(id){
  <label>Quais lugares seguros estão disponíveis?</label>
  <div class="checks">${LOCAIS.map(l=>l[0]).map(m=>
   `<label><input type="checkbox" name="hideout" value="${esc(m)}" ${p.hideouts.includes(m)?'checked':''}>${esc(m)}</label>`).join('')}</div>
- <p class="small">Marque apenas locais ao alcance da criança, sem subir ou abrir portas. Se marcar poucos ou nenhum, completamos a rota com desafios ao lado do adulto.</p>
+ <p class="small">Marque apenas locais ao alcance da criança, sem subir ou abrir portas. Na aventura da Lume, as portas são imaginárias. Se marcar poucos ou nenhum, completamos a rota com desafios ao lado do adulto.</p>
  <button class="cta" type="submit">Montar minha aventura →</button></form>
  <div id="preparo">${st==='preparing'&&activePlan(id)?preparoHTML(id):''}</div>`;
 }
@@ -449,7 +451,7 @@ function preparoHTML(id){
  const a=AVS[id],d=a.dados,plan=activePlan(id);if(!plan)return '';
  return `<h2>Sua aventura está pronta!</h2><div class="card"><div class="meta"><span class="chip">${plan.minutes} min estimados</span><span class="chip">${plan.pistas.length} pistas</span><span class="chip">${plan.age} anos</span></div><p><strong>Rota:</strong> ${esc(plan.rota)}</p><p>${plan.materials.includes('Papel e lápis')?'Se quiser, copie ou imprima as pistas.':'Sem papel? Leia cada pista na tela em voz alta; não precisa esconder cartões.'}</p></div>
  <h2>Preparo do guardião</h2><ol class="steps"><li>Escolha um tesouro simbólico, como escolher a próxima brincadeira. Mantenha-o com você.</li><li>Confira os lugares da rota, todos no chão ou ao alcance. Não use portas de saída, janelas, tomadas, locais altos ou produtos perigosos.</li><li>Escolha o modo: no digital, leia as pistas e procurem o local; com papel, entregue a Pista 1 na mão e esconda as próximas conforme o mapa abaixo.</li></ol>${plan.hideouts.length?`<div class="card"><h3>Mapa de preparo dos cartões</h3><ol class="steps">${plan.hideouts.map((loc,i)=>`<li>Esconda a Pista ${i+2} ${esc(LOCAIS.find(l=>l[0]===loc)[1])}. A resposta da Pista ${i+1} leva até ela.</li>`).join('')}</ol><p>Guarde com você os cartões de desafios restantes e o tesouro final.</p></div>`:'<div class="card"><p>Todos os desafios acontecerão junto de você. Não precisa esconder nada.</p></div>'}
- <div class="fala">“${esc(id==='aventura2'?'Lume deixou um mapa cheio de segredos. Vamos desvendar '+plan.pistas.length+' pistas juntos?':comNome(d.falaInicial))}”</div><p><button class="cta ghost" data-action="print-route" data-av="${id}">Imprimir somente minhas pistas</button></p>
+ <div class="fala">“${esc(adventureOpening(id,plan))}”</div><p><button class="cta ghost" data-action="print-route" data-av="${id}">Imprimir somente minhas pistas</button></p>
  <button class="cta" data-action="comecar" data-av="${id}">Começar a aventura →</button>`;
 }
 function viewCertificado(id){
@@ -489,19 +491,19 @@ function viewPais(){
  <a class="card" href="#/aventura"><div class="icon">🗺️</div><h3>A Chave da Estrela Perdida</h3><p>${estado('aventura')}</p></a>
  <a class="card" href="#/aventura2"><div class="icon">🚪</div><h3>O Mapa das Sete Portas</h3><p>${estado('aventura2')}</p></a>
  <a class="card" href="#/imprimir"><div class="icon">🖨️</div><h3>Imprimir folhas</h3><p>Pistas, mapas, passaporte e certificados</p></a>
- <a class="card" href="guia.html"><div class="icon">📕</div><h3>Guia dos Pais em PDF</h3><p>Edição V2.9 · 100 etapas ilustradas</p></a>
+ <a class="card" href="guia.html"><div class="icon">📕</div><h3>Guia dos Pais em PDF</h3><p>Edição V3 em validação · 100 etapas ilustradas</p></a>
  <a class="card" href="#/passaporte"><div class="icon">🎖️</div><h3>Passaporte</h3><p>Carimbos e certificados</p></a>
  <a class="card" href="#/explorar"><div class="icon">🧭</div><h3>Buscar atividades</h3><p>Idade, tempo, material e energia</p></a></div>
  ${['aventura','aventura2'].map(id=>`<h2>Respostas · ${esc(AVS[id].dados.titulo)} (só adulto)</h2>
- <div class="secret">${pistas(id).map((p,i)=>`<p><strong>Pista ${i+1} · ${esc(p.titulo)}:</strong> ${esc(comNome(p.resposta))}</p>`).join('')}</div>`).join('')}
+ <div class="secret">${activePlan(id)?'':'<p>Roteiro de exemplo. Personalize a aventura para obter suas respostas.</p>'}${pistas(id).map((p,i)=>`<p><strong>Pista ${i+1} · ${esc(p.titulo)}:</strong> ${esc(comNome(p.resposta))}</p>`).join('')}</div>`).join('')}
  <h2>Como funciona</h2><div class="card">
  <p>1. Escolha aventura, história ou atividade. 2. Siga um passo de cada vez. 3. Use as dicas só se a criança travar. 4. No final, carimbe o passaporte.</p>
  <p>Não imprima o guia inteiro: só as folhas da criança. Sem impressora, copie cada pista à mão num papel dobrado.</p>
  <p class="small">O progresso fica salvo neste aparelho, no navegador. Sem conta, sem senha.</p></div>
  <h2>Recomeçar</h2><div id="resetArea"><button class="cta ghost" data-action="reset1">Recomeçar do zero</button></div>`;
 }
-function adventureClues(id){const v=AVS[id];return `<section class="print-sheet"><header class="print-brand"><img src="${v.img}" alt=""><div><p>Aventura em Casa</p><h2>${esc(v.dados.titulo)}</h2><p>Cartões de pistas para recortar.</p></div></header><div class="clue-grid">${pistas(id).map((p,i)=>`<div class="clue treasure-clue"><span class="clue-number">${i+1}</span><strong>Pista ${i+1}</strong><p>${esc(comNome(p.texto))}</p><small>Recorte na linha pontilhada.</small></div>`).join('')}</div></section>`}
-function adventureMap(id){const v=AVS[id];return `<section class="print-sheet"><header class="print-brand"><img src="${v.img}" alt=""><div><p>Aventura em Casa</p><h2>Meu mapa de explorador</h2><p>${esc(v.dados.titulo)} · ${esc(nome())}</p></div></header><p>Desenhe os lugares que você encontrou, trace seu caminho e marque o tesouro com um X.</p><div class="map-drawing"><span>★</span><span>✦</span><span>✦</span><span>Desenhe aqui o caminho da sua aventura</span></div><h3>Meu registro de pistas</h3><div class="map-checks">${pistas(id).map((p,i)=>`<span>☐ Pista ${i+1}</span>`).join('')}</div><p>O que mais gostei: __________________________________________________</p></section>`}
+function adventureClues(id){const v=AVS[id];return `<section class="print-sheet"><header class="print-brand"><div><p>Aventura em Casa</p><h2>${esc(v.dados.titulo)}</h2><p>Cartões de pistas para recortar. ${activePlan(id)?'Roteiro personalizado.':'Roteiro de exemplo: prepare os locais ou crie sua própria rota antes de jogar.'}</p></div></header><div class="clue-grid">${pistas(id).map((p,i)=>`<div class="clue treasure-clue"><span class="clue-number">${i+1}</span><strong>Pista ${i+1}</strong><p>${esc(comNome(p.texto))}</p><small>Recorte na linha pontilhada.</small></div>`).join('')}</div></section>`}
+function adventureMap(id){const v=AVS[id];return `<section class="print-sheet"><header class="print-brand"><img src="${v.img}" alt=""><div><p>Aventura em Casa</p><h2>Meu mapa de explorador</h2><p>${esc(v.dados.titulo)} · ${esc(nome())}${activePlan(id)?'':' · Roteiro de exemplo'}</p></div></header><p>Desenhe os lugares que você encontrou, trace seu caminho e marque o tesouro com um X.</p><div class="map-drawing"><span>★</span><span>✦</span><span>✦</span><span>Desenhe aqui o caminho da sua aventura</span></div><h3>Meu registro de pistas</h3><div class="map-checks">${pistas(id).map((p,i)=>`<span>☐ Pista ${i+1}</span>`).join('')}</div><p>O que mais gostei: __________________________________________________</p></section>`}
 function missionPrint(id){const m=missao(id);if(!m)return '';const [items,prep,learning,sub]=MISSION_DETAIL[id];return `<section class="print-sheet"><header class="print-brand">${activityArt(m,false)}<div><p>Aventura em Casa · Guia do adulto</p><h2>${esc(m.titulo)}</h2><p>${prep} min de preparo · ${m.min} min de atividade</p></div></header><p><strong>Objetivo:</strong> ${esc(m.objetivo)} · ${esc(learning)}</p><h3>Separe os materiais</h3>${activityDetailArt(m.id,"materials")}<p>${items.length?items.map(x=>'☐ '+esc(x)).join(' · '):'Nenhum obrigatório'}</p><p>Alternativa: ${esc(sub)}</p><h3>Como conduzir</h3><p>“${esc(comNome(m.fala))}”</p><ol>${m.passos.map((x,i)=>'<li class="illustrated-step">'+stepArt(m.id,i,true)+'<div>'+esc(comNome(x))+'</div></li>').join('')}</ol><p><strong>Segurança:</strong> ${esc(m.seguranca)}</p><p><strong>Encerramento:</strong> ${esc(comNome(m.fim))}</p>${m.imprimivel?'<p><strong>Folha da criança:</strong> '+esc(comNome(m.imprimivel))+'</p>':''}</section>`}
 function viewImprimir(){
  return `<a class="back" href="#/pais">← Área dos pais</a><h1>Kit de exploração para imprimir</h1><p class="lead">Escolha uma folha de cada vez. Tudo funciona também sem impressora.</p><section class="card print-kit-card"><img src="assets/casa.webp" alt=""><div><h2>Passaporte do Explorador</h2><p>Carimbos para preencher no papel e guardar as conquistas.</p><button class="cta" data-action="print-passport">Imprimir passaporte</button></div></section>
