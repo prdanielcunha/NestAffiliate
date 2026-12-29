@@ -49,3 +49,6 @@ Base preservada: 0db51411015ed85a116c144dc7e910c0ec133988. Não publicar nem com
 
 ## Checkpoint 08 — Forte Relâmpago
 Primeira atividade V3, 4 etapas: cronômetro de 10 minutos, montagem, leitura com lanterna, desmontagem. Capa, materiais (quatro cadeiras e dois lençóis) e segurança ilustrados. Menina, mãe, roupas e objetos consistentes. WebApp, ficha de impressão e gerador integral atualizados; PDF individual 7 páginas, ainda requer inspeção em renderizador. 1/20 atividades e 4/100 etapas revisadas semanticamente na V3. As demais não estão aprovadas.
+
+## Checkpoint 09 — Caça às Cores
+Mesma mãe, menina, roupas e sala; conferidos quatro grupos de exatamente três objetos e a rodada de cores difíceis. 3 etapas sincronizadas no leitor, ficha de impressão e gerador integral; PDF individual com 4 páginas, inspeção em renderizador ainda pendente. 
