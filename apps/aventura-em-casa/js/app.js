@@ -484,7 +484,7 @@ function viewPais(){
  <a class="card" href="#/aventura"><div class="icon">🗺️</div><h3>A Chave da Estrela Perdida</h3><p>${estado('aventura')}</p></a>
  <a class="card" href="#/aventura2"><div class="icon">🚪</div><h3>O Mapa das Sete Portas</h3><p>${estado('aventura2')}</p></a>
  <a class="card" href="#/imprimir"><div class="icon">🖨️</div><h3>Imprimir folhas</h3><p>Pistas, mapas, passaporte e certificados</p></a>
- <a class="card" href="assets/guia-dos-pais.pdf" download><div class="icon">📕</div><h3>Guia dos Pais em PDF</h3><p>Combo completo · baixe para ler no celular</p></a>
+ <a class="card" href="guia.html"><div class="icon">📕</div><h3>Guia dos Pais em PDF</h3><p>Edição V2.9 · 100 etapas ilustradas</p></a>
  <a class="card" href="#/passaporte"><div class="icon">🎖️</div><h3>Passaporte</h3><p>Carimbos e certificados</p></a>
  <a class="card" href="#/explorar"><div class="icon">🧭</div><h3>Buscar atividades</h3><p>Idade, tempo, material e energia</p></a></div>
  ${['aventura','aventura2'].map(id=>`<h2>Respostas · ${esc(AVS[id].dados.titulo)} (só adulto)</h2>
@@ -501,7 +501,7 @@ function missionPrint(id){const m=missao(id);if(!m)return '';const [items,prep,l
 function viewImprimir(){
  return `<a class="back" href="#/pais">← Área dos pais</a><h1>Kit de exploração para imprimir</h1><p class="lead">Escolha uma folha de cada vez. Tudo funciona também sem impressora.</p><section class="card print-kit-card"><img src="assets/casa.webp" alt=""><div><h2>Passaporte do Explorador</h2><p>Carimbos para preencher no papel e guardar as conquistas.</p><button class="cta" data-action="print-passport">Imprimir passaporte</button></div></section>
  <h2>Grandes aventuras</h2><div class="feature-grid">${Object.entries(AVS).map(([id,v])=>`<article class="card print-kit-card"><img src="${v.img}" alt=""><div><h3>${esc(v.dados.titulo)}</h3><button class="cta ghost" data-action="print-route" data-av="${id}">Cartões de pistas</button><button class="cta ghost" data-action="print-map" data-av="${id}">Mapa para desenhar</button>${earned(id)?`<button class="cta ghost" data-action="print-cert" data-av="${id}">Certificado conquistado</button>`:'<p class="small">Certificado disponível após a conclusão.</p>'}</div></article>`).join('')}</div>
- <h2>Fichas individuais das atividades</h2><div class="print-mission-list">${TODAS.map(m=>`<button class="card print-mission-item" data-action="print-mission" data-id="${m.id}">${activityArt(m)}<span><strong>${esc(m.titulo)}</strong><small>${m.min} min · materiais e etapas</small></span><span aria-hidden="true">↓</span></button>`).join('')}</div><h2>Guia para os pais</h2><a class="cta ghost" href="assets/guia-dos-pais.pdf" download>Baixar Guia dos Pais (PDF)</a>`;
+ <h2>Fichas individuais das atividades</h2><div class="print-mission-list">${TODAS.map(m=>`<button class="card print-mission-item" data-action="print-mission" data-id="${m.id}">${activityArt(m)}<span><strong>${esc(m.titulo)}</strong><small>${m.min} min · materiais e etapas</small></span><span aria-hidden="true">↓</span></button>`).join('')}</div><h2>Guia para os pais</h2><a class="cta ghost" href="guia.html">Baixar Guia dos Pais (PDF)</a>`;
 }
 
 function render(manterScroll){
