@@ -29,3 +29,8 @@ Base preservada: 0db51411015ed85a116c144dc7e910c0ec133988. Não publicar nem com
 - 9 cenas narrativas, 3 pausas contextualizadas, capa separada. Nina, mãe, Dona Rosa, portão azul, janela verde, sopa, desenho, roseiras, fita e rosa consistentes. Prancha inspecionada; alturas de recorte ajustadas para linhas assimétricas.
 - 12 estados do leitor verificados; vínculo com manifesto e gerador integral. PDF avulso de 10 páginas criado; estrutura verificada, renderização real pendente.
 - 29/65 trechos narrativos e 38/86 partes sincronizadas. Restam quatro histórias, depois atividades, aventuras e PDF integral final.
+
+## Checkpoint 04 — Miguel e o trem dos sonhos
+- 9 cenas narrativas, 3 pausas, capa separada; mesmo Miguel, mãe, pijama de luas, quarto e trem. Quadro 3 rejeitado por duplicação do personagem; quadro dos vagões usado no trecho narrativo correspondente. Não exibir quadro rejeitado na UI ou PDF.
+- 12 estados do leitor verificados; PDF avulso de 10 páginas criado, renderização real pendente.
+- 38/65 trechos e 50/86 partes de leitura sincronizados. Restam três histórias, atividades, aventuras, PDF integral e QA.
