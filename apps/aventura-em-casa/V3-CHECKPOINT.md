@@ -70,3 +70,6 @@ Mesma caixa verde-azulada, estrela dourada, papéis, quarto e personagens; entre
 
 ## Checkpoint 15 — Torre que Não Cai
 Contagem de cinco copos e pirâmide 3–2–1 com bolinha conferidas visualmente; livros, caixas e copos repetidos na torre mista. Quadro de materiais mostra exemplos (uma caixa), não a quantidade completa de caixas. 4 etapas sincronizadas no leitor, ficha de impressão e gerador integral; PDF individual com 6 páginas, inspeção em renderizador ainda pendente. 
+
+## Checkpoint 16 — Tesouro do Quintal
+Texto corrigido para não coletar itens de observação, incluir papel e lápis e devolver as folhas. Cesta, duas folhas, árvore, personagens e desenhos correspondem à narrativa; enquadramento final não mostra o adulto, que continua acompanhando conforme instrução. 4 etapas sincronizadas no leitor, ficha de impressão e gerador integral; PDF individual com 6 páginas, inspeção em renderizador ainda pendente. 

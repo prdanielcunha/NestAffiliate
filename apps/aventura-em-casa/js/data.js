@@ -154,9 +154,9 @@ const BONUS=[
  variacao:'Mais velhos: cronometre 2 minutos para a torre mais alta; depois tente bater o recorde.',
  fim:'Torre de pé, Mestre Construtor. Carimbe o passaporte.'},
 {id:'quintal',titulo:'Tesouro do Quintal',cat:'familia',min:20,idade:'6–10 anos',idadeMin:6,idadeMax:10,materialTipo:'sem-material',local:'fora',energia:'gastar',objetivo:"Caçar tesouros da natureza e montar um museu.",clima:'Natureza e procura',bagunca:'Sem bagunça',bonus:true,tags:['energia','sem-material'],
- materiais:'Uma sacola ou cesta para coletar. Quintal, varanda, praça ou calçada com árvores.',
+ materiais:'Uma sacola ou cesta, papel e lápis para desenhar. Quintal, varanda, praça ou calçada com árvores.',
  fala:'Explorador da Natureza, o museu da casa precisa de tesouros de verdade. Vamos caçar!',
- passos:['Leia a lista pronta abaixo, um tesouro por vez. Ela procura e coloca na cesta.','Para cada tesouro, ela diz onde encontrou usando a frase pronta: “Encontrei na natureza porque...” e completa.','De volta em casa, monte o Museu do Quintal numa bandeja ou caixa. Ela apresenta cada tesouro com a fala pronta do museu.','No final, devolvam os tesouros da natureza para o lugar deles, menos um, que fica de lembrança no passaporte desenhado.'],
+ passos:['Leia a lista pronta abaixo, um tesouro por vez. Ela procura e, com autorização do adulto, recolhe somente folhas caídas seguras. Os outros tesouros são observados sem tocar; ela pode desenhá-los.','Para cada tesouro, ela diz onde encontrou usando a frase pronta: “Encontrei na natureza porque...” e completa.','De volta em casa, monte o Museu do Quintal numa bandeja ou caixa, com as folhas seguras e desenhos dos demais tesouros observados. Ela apresenta cada tesouro com a fala pronta do museu.','No final, devolvam à natureza as folhas recolhidas. A criança desenha seu tesouro favorito no passaporte para guardar a lembrança.'],
  extra:{tipo:'lista',titulo:'Lista pronta da caça',itens:['Uma folha maior que a mão dela','Uma pedra lisinha, que caiba no bolso','Algo que cheira bem','Uma flor caída no chão (não arrancar)','Um graveto em forma de letra','Algo que um passarinho usaria','A folha mais colorida que encontrar']},
  dica:'Fala pronta do museu: “Senhoras e senhores, este tesouro foi encontrado pelo maior explorador da natureza desta rua.”',
  seguranca:'Adulto junto o tempo todo; não pegar nada de animal, espinho ou lixo; lavar as mãos ao voltar.',
@@ -1134,7 +1134,7 @@ const MISSION_DETAIL = {
     [
       "Sacola ou cesta (opcional)",
       "Área externa segura"
-    ],
+    , "Papel e lápis"],
     2,
     "Observação da natureza e vocabulário",
     "Sem área externa: observe cores e formas pela janela fechada com um adulto.",
