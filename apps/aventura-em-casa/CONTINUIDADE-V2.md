@@ -63,3 +63,10 @@ Execução de funções de renderização e roteiro com DOM simulado em JavaScri
 
 ## V2.8 — catapulta e ciência
 - Nove novas cenas: catapulta (seis etapas), densidade (duas) e planta colorida (uma). As ilustrações foram conferidas individualmente, com recortes por linha para divisórias assimétricas. Capa da catapulta substituída por cena da colher real sobre o bloco de palitos, com adulto operando. 92/100 etapas ilustradas; oito faltam.
+
+
+## V2.9 — coleção ilustrada completa
+- Integradas as oito últimas cenas: seis do vulcão com bicarbonato e vinagre (sem fogo), o clipe suspenso por ímã sem contato e a arrumação após o prato de frutas.
+- RESULTADO: 20 atividades, 100 etapas, 100 painéis específicos únicos e 10 pranchas WebP. Todas as 26 novas cenas conferidas visualmente após recorte; uma célula extra da última prancha permanece sem uso. As 74 cenas anteriores foram preservadas.
+- Capas da mão robótica e catapulta foram corrigidas nas revisões V2.7 e V2.8; as originais ficam preservadas. Nenhuma mudança de roteiro, cobrança, preços, ou produção.
+- Testes Node verificam os 100 estados do guia, as referências de impressão, painel único, coordenadas de recorte e as 90 combinações de aventura. Não foi executado teste real em navegadores ou impressão física; a coleção visual está completa, não significa que a publicação comercial esteja validada.

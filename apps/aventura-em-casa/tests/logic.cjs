@@ -25,10 +25,14 @@ assert.match(a.quickResults(),/data-action="quick-adventure"/);
 console.log('PASS: 20 fichas, imagem ou ilustração temática, checklists, segurança antes de começar, certificados condicionados e atalho de aventura.');
 
 const used=new Set();
-for(const m of a.TODAS){const entries=a.STEP_ART[m.id]||[];assert(entries.length<=m.passos.length);for(let i=0;i<m.passos.length;i++){const entry=entries[i],art=a.stepArt(m.id,i);if(!entry){assert.equal(art,'');continue;}const [coordinates,alt]=entry.split('|'),[sheet,row,col]=coordinates.split(':'),[cols,rows]=a.STEP_SHEETS[sheet];assert(alt&&+row>=0&&+row<rows&&+col>=0&&+col<cols);assert.match(art,/assets\/etapas\//);assert(art.includes(sheet+'.webp'));assert(art.includes('alt="'));assert(a.missionPrint(m.id).includes(sheet+'.webp'));used.add(coordinates);}}
+for(const m of a.TODAS){const entries=a.STEP_ART[m.id]||[];assert.equal(entries.length,m.passos.length);for(let i=0;i<m.passos.length;i++){const entry=entries[i],art=a.stepArt(m.id,i);assert(entry,'missing scene '+m.id+':'+(i+1));const [coordinates,alt]=entry.split('|'),[sheet,row,col]=coordinates.split(':'),[cols,rows]=a.STEP_SHEETS[sheet];assert(alt&&+row>=0&&+row<rows&&+col>=0&&+col<cols);assert.match(art,/assets\/etapas\//);assert(art.includes(sheet+'.webp'));assert(art.includes('alt="'));assert(a.missionPrint(m.id).includes(sheet+'.webp'));assert(!used.has(coordinates),'duplicate scene '+coordinates);used.add(coordinates);a.S.progress.missionSteps[m.id]=i;assert(a.viewMissao(m.id).includes(art),'active step illustration '+m.id+':'+(i+1));}}
 console.log('PASS: '+used.size+' unique instructional panels mapped and validated; missing scenes never show a substitute.');
 
-assert.equal(used.size,92,'expected current verified art coverage');
+assert.equal(used.size,100,'expected current verified art coverage');
 for(const coord of used){const [sheet,row,col]=coord.split(':'),[defaultX,ys]=a.STEP_BOUNDS[sheet],xs=a.STEP_ROW_X[sheet]?.[+row]||defaultX;assert(xs[+col+1]-xs[+col]>6&&ys[+row+1]-ys[+row]>6,'panel bounds');}
 for(const id of ["arcoiris-copo","ima","braco-robotico","catapulta"])assert.match(a.activityArt(a.TODAS.find(m=>m.id===id)),/exact-cover/);
 console.log('PASS: precise image bounds and accurate science covers.');
+
+assert.equal(a.TODAS.reduce((sum,m)=>sum+m.passos.length,0),100);
+assert.equal(Object.keys(a.STEP_SHEETS).length,10);
+console.log('PASS: all 20 activities, all 100 active steps, distinct panels, and print artwork references; zero missing.');
