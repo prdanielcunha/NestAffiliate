@@ -45,3 +45,11 @@ Base auditada: PR #147, commit `3002d536caffc95437269c17b36c319a00ef9b93`. PR #1
 - `assets/etapas/experimentos-etapas.webp`: `f5d7076765d5f3cca0c88ff3118e26508dd47a19` ✓
 - `assets/etapas/familia-novas.webp`: `bb9031a054cd26f24fc8d83e62730f8b23ae6b3b` ✓
 - `assets/etapas/familia-quatro.webp`: `c709d67e4d19239439b672f90df9001e7ae6d993` ✓
+
+
+## Continuação — publicação de teste V2.9.1
+- PR #147 incorporada à main (`6b3ec4276baaa1678fd7ac104da4d376f089f354`); PR #148 incorporada (`6ea393cd4b4a1e6ade150f4aebd1545d12536421`). GitHub Pages público, URL: https://prdanielcunha.github.io/NestAffiliate/apps/aventura-em-casa/
+- Teste Chromium real: 20/20 fichas abriram com guia e ilustração; 19 tinham materiais, uma não exige materiais. O fluxo de marcar material, avançar etapa e recarregar persistiu; controles utilizados foram revertidos. Cache inconsistente de data.js detectado e corrigido em `4b7720f6ba3e522825e7eb928c4dc92859b51dd4`. Não houve validação em Safari/iOS físico.
+- PDF V2.9 gerado no Chromium real: 118 páginas, 100 etapas ilustradas, 20 atividades, 7 histórias e 2 aventuras, 24.856.710 bytes. Cabeçalho, contagem de páginas, xref e trailer verificados estruturalmente. Páginas rasterizadas a 144 dpi; ainda falta inspeção visual página por página e impressão física. Arquivo estático arquivado em `assets/Aventura_em_Casa_Guia_dos_Pais_V2.9.pdf` (commit be27eb1), edição anterior preservada. A área dos pais aponta para guia.html; a geração local permanece disponível como contingência.
+- CI geral: testes unitários/integrados e scripts de regressão passaram na PR #147 (329 + 13), auditoria de dependências reprovou por parse5 via jsdom, GHSA-wp8c-jm64-5g84. O app standalone não depende desses pacotes. Não contornar esse gate para os demais produtos.
+- PENDENTE ANTES DE VENDER: impressão física, revisão visual do PDF completo, Safari/iOS/Android reais e famílias, separar conteúdo pago do repositório público (histórico já exposto), entrega autorizada por servidor e testar Stripe em modo de teste, página de venda. Nenhuma cobrança, anúncio ou mudança de visibilidade executada.
