@@ -88,3 +88,6 @@ Seis prédios com cores e posições mantidas, cruzamento central, árvores, rio
 
 ## Checkpoint 21 — Vulcão que Erupciona de Verdade
 Quadro de dosagem original rejeitado e substituído por três colheres de bicarbonato e uma de detergente. Mesmo vulcão, bandeja azul e personagens com proteção ocular. Texto passa a atribuir o despejo ao adulto e exigir proteção ocular; quadro de materiais não utilizado porque não mostra os óculos. Não foi feito ensaio físico. 6 etapas sincronizadas no leitor, ficha de impressão e gerador integral; PDF individual com 7 páginas, inspeção em renderizador ainda pendente. 
+
+## Checkpoint 22 — Arco-Íris no Copo
+Segunda versão corrigiu o fluxo para atingir a colher e cor do frasco. Quatro cores e dosagem 4–3–2–1 mantidas; texto define essa sequência como exemplo ilustrado. Limites de separação das camadas na prática dependem de técnica e tempo, sem promessa de resultado perfeito. 6 etapas sincronizadas no leitor, ficha de impressão e gerador integral; PDF individual com 8 páginas, inspeção em renderizador ainda pendente. 
