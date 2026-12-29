@@ -61,3 +61,6 @@ Continuidade da lanterna, sala, personagens e troca de papéis verificada; sombr
 
 ## Checkpoint 12 — Ponte de Almofadas
 Cinco almofadas iniciais; retirada da mesma almofada vermelha; quatro restantes mantidas e ursinho na etapa final. Ambiente e personagens constantes. 3 etapas sincronizadas no leitor, ficha de impressão e gerador integral; PDF individual com 4 páginas, inspeção em renderizador ainda pendente. 
+
+## Checkpoint 13 — Detetive dos Sons
+Materiais do teste visíveis e constantes. A primeira cena demonstra o primeiro dos cinco sons; as demais ações desse trecho continuam orientadas pelo texto. Troca de papéis e distintivo ilustrados. 3 etapas sincronizadas no leitor, ficha de impressão e gerador integral; PDF individual com 4 páginas, inspeção em renderizador ainda pendente. 
