@@ -710,7 +710,7 @@ const ATIVIDADES_NOVAS=[
    "Prepare a água colorida: encha o copo com água e coloque bastante corante azul ou vermelho, ou suco de beterraba concentrado, até a água ficar bem escura. Quanto mais forte a cor, mais fácil de ver subindo.",
    "Coloque a planta para beber: mergulhe o talo cortado na água colorida, com as folhas ou a flor para fora do copo, e deixem o copo num lugar claro, sem sol direto forte.",
    "Façam a previsão pronta: antes de esperar, a criança escolhe uma das frases prontas e completa em voz alta: “Eu acho que a cor vai aparecer primeiro nas folhas porque...” ou “Eu acho que a flor vai ficar colorida porque...”. Anotem a previsão na folha imprimível.",
-   "Observem em três momentos prontos: depois de 1 hora, depois de 3 horas e no dia seguinte. A cada observação, comparem as folhas ou pétalas com o desenho anterior e marquem na folha o que mudou. A cor aparece nas bordas das folhas e nas veias do talo.",
+   "Observem em três momentos prontos: depois de 1 hora, depois de 3 horas e no dia seguinte. A cada observação, comparem as folhas ou pétalas com o desenho anterior e marquem na folha o que mudou. A cor pode aparecer nas bordas das folhas ou pétalas e nas veias do talo. O tempo e a intensidade variam; registrem também quando nada mudou. As ilustrações mostram um exemplo com cravo branco e corante azul.",
    "Explique o que aconteceu, com estas palavras: “Dentro do talo da planta tem canudinhos bem fininhos que levam água da raiz até as folhas, igual a veias. A planta bebeu a água colorida por esses canudinhos, e a cor viajou junto, até pintar as folhinhas. É assim que a planta de verdade bebe água da terra.”"
   ],
   "extra": {

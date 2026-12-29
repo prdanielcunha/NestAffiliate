@@ -91,3 +91,6 @@ Quadro de dosagem original rejeitado e substituído por três colheres de bicarb
 
 ## Checkpoint 22 — Arco-Íris no Copo
 Segunda versão corrigiu o fluxo para atingir a colher e cor do frasco. Quatro cores e dosagem 4–3–2–1 mantidas; texto define essa sequência como exemplo ilustrado. Limites de separação das camadas na prática dependem de técnica e tempo, sem promessa de resultado perfeito. 6 etapas sincronizadas no leitor, ficha de impressão e gerador integral; PDF individual com 8 páginas, inspeção em renderizador ainda pendente. 
+
+## Checkpoint 23 — A Planta que Bebe Água Colorida
+Mesmo cravo, copo, corante azul e personagens durante as seis etapas. Comparação de 1 h, 3 h e 24 h com evolução gradual; texto esclarece que resultado e tempo variam, e que ausência de mudança também deve ser registrada. 6 etapas sincronizadas no leitor, ficha de impressão e gerador integral; PDF individual com 8 páginas, inspeção em renderizador ainda pendente. 
