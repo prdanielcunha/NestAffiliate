@@ -100,3 +100,6 @@ Mesmo ímã azul grande, objetos classificados, clipe suspenso com espaço entre
 
 ## Checkpoint 25 — O Barbante que Levanta o Gelo
 Mesmo copo, cubo, sal e barbante, cronômetro de 30 segundos, levantamento pelas duas pontas sem nó. Explicação científica ajustada para não prometer recongelamento em qualquer condição. 6 etapas sincronizadas no leitor, ficha de impressão e gerador integral; PDF individual com 8 páginas, inspeção em renderizador ainda pendente. 
+
+## Checkpoint 26 — Prato de Frutas do Arco-Íris
+Três frutas, mesmas tigelas, prato e personagens. Quadro de higiene corrigido para não misturar espuma de sabonete e alimentos. Texto esclarece ordem da higiene e identifica as frutas como exemplo, com adequação à criança. Faca restrita ao adulto, nenhum espeto. 6 etapas sincronizadas no leitor, ficha de impressão e gerador integral; PDF individual com 8 páginas, inspeção em renderizador ainda pendente. 
