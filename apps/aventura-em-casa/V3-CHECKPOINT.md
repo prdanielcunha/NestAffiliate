@@ -43,3 +43,6 @@ Base preservada: 0db51411015ed85a116c144dc7e910c0ec133988. Não publicar nem com
 ## Checkpoint 06 — O piquenique que a chuva mudou de lugar
 - 9 cenas narrativas, 3 pausas e capa separada. Mesma família, roupas, sala, cesta, toalha, sanduíches, bolo, violão e barquinho. Dois enquadramentos ajustados antes de montar o piquenique para não antecipar a toalha estendida; mesmo recorte no PDF e app.
 - 12 estados do leitor verificados, PDF avulso de 10 páginas gerado. Renderização real pendente. 56/65 trechos, 74/86 partes de leitura sincronizadas. Restam Luca, atividades, aventuras e PDF integral.
+
+## Checkpoint 07 — Luca e a sementinha paciente
+9 cenas narrativas, 3 pausas, capa própria; mesmo Luca, mãe, copo, 3 sementes e progressão da germinação. Dois trechos ajustados de texto escrito para fala (plaquinha e envelope), preservando sua mensagem. Régua ilustrativa sem escala verificável. WebApp validado nas 12 partes; PDF individual de 10 páginas produzido estruturalmente. Total: 65 cenas narrativas, 21 pausas e 86 partes em 7 histórias. Ainda falta renderizar e inspecionar os PDFs, gerar o PDF estático integral V3 e auditar atividades, desafios e aventuras.
