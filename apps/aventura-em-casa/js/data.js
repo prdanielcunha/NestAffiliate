@@ -1385,3 +1385,5 @@ const STORY_VISUALS={
   }
 };
 function storyScene(id,index){const book=STORY_VISUALS[id];if(!book)return null;const n=index==='cover'?book.cover:book.partMap[index];if(!Number.isInteger(n))throw new Error('Cena ausente: '+id+' '+index);const c=n%4,r=Math.floor(n/4),x=book.x[c]+3,y=book.y[r]+3,w=book.x[c+1]-x-3,h=book.y[r+1]-y-3;return {src:book.src,fullW:book.width,fullH:book.height,x,y,w,h,number:n,alt:book.alt[n]};}
+
+STORY_VISUALS.coragem={"src":"assets/historias/theo-cenas-v3.png","width":1448,"height":1086,"x":[0,362,724,1086,1448],"y":[0,361,723,1086],"cover":9,"partMap":[0,1,1,2,3,3,4,5,6,6,7,8],"alt":["Theo observa o escorregador amarelo alto no parquinho","Theo tem medo da escada e olha as formigas na areia","O pai conversa com Theo no banco do parquinho","Theo para no terceiro degrau e olha para o pai","Theo respira fundo e continua a subir","Theo se senta no alto do escorregador e segura as laterais enquanto o pai espera","Theo chega à areia rindo enquanto seu pai aplaude","Theo olha Lume brilhando pela janela do quarto","Theo dorme tranquilo após vencer o medo","Theo e o pai diante do escorregador no parquinho"]};

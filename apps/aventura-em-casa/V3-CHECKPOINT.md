@@ -18,3 +18,9 @@ Base preservada: 0db51411015ed85a116c144dc7e910c0ec133988. Não publicar nem com
 - 20 atividades / 100 etapas: rever cada imagem real e sequência, dividir ações compostas; preservar somente arte coerente. Verificar quantidade, materiais, medidas, segurança e funcionamento real.
 - 2 aventuras adaptáveis: arte contextual que não revela soluções; teste de rotas e impressão.
 - Regenerar PDF integral final e validar todas as páginas, mobile real e famílias. Nenhum lançamento comercial nesta revisão.
+
+## Checkpoint 02 — Theo e o degrau mais alto
+- 9 cenas narrativas sincronizadas, 3 pausas na cena anterior, capa distinta; mesmo Theo, pai, roupa, parquinho e escorregador amarelo durante o dia. Pijama consistente nas cenas noturnas. Arte conferida visualmente por prancha. Dois quadros extras não vinculados ao roteiro.
+- Verificados 12 estados do leitor e 9 cenas narrativas únicas, sem substituir por capa. Gerador PDF integral usa o manifesto único.
+- PDF avulso assets/historias/Theo_V3_checkpoint.pdf, 10 páginas; estrutura gerada, ainda não renderizada em leitor real.
+- 20/65 trechos narrativos implementados, 26/86 partes de leitura sincronizadas. Restam 5 histórias (45 trechos/15 pausas), 20 atividades, 2 aventuras e PDF integral final. Sem publicação.
