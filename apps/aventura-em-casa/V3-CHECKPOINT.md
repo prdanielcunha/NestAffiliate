@@ -46,3 +46,6 @@ Base preservada: 0db51411015ed85a116c144dc7e910c0ec133988. Não publicar nem com
 
 ## Checkpoint 07 — Luca e a sementinha paciente
 9 cenas narrativas, 3 pausas, capa própria; mesmo Luca, mãe, copo, 3 sementes e progressão da germinação. Dois trechos ajustados de texto escrito para fala (plaquinha e envelope), preservando sua mensagem. Régua ilustrativa sem escala verificável. WebApp validado nas 12 partes; PDF individual de 10 páginas produzido estruturalmente. Total: 65 cenas narrativas, 21 pausas e 86 partes em 7 histórias. Ainda falta renderizar e inspecionar os PDFs, gerar o PDF estático integral V3 e auditar atividades, desafios e aventuras.
+
+## Checkpoint 08 — Forte Relâmpago
+Primeira atividade V3, 4 etapas: cronômetro de 10 minutos, montagem, leitura com lanterna, desmontagem. Capa, materiais (quatro cadeiras e dois lençóis) e segurança ilustrados. Menina, mãe, roupas e objetos consistentes. WebApp, ficha de impressão e gerador integral atualizados; PDF individual 7 páginas, ainda requer inspeção em renderizador. 1/20 atividades e 4/100 etapas revisadas semanticamente na V3. As demais não estão aprovadas.

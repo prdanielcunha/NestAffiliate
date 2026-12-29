@@ -1,7 +1,7 @@
 const vm=require('vm'),fs=require('fs'),assert=require('node:assert/strict');
 const fake={querySelector:()=>null,querySelectorAll:()=>[],addEventListener:()=>{}};
 const c=vm.createContext({document:fake,window:{addEventListener(){}},localStorage:{getItem(){return null},setItem(){}},location:{hash:''},console});
-vm.runInContext(fs.readFileSync(__dirname+'/../js/data.js','utf8')+'\n'+fs.readFileSync(__dirname+'/../js/app.js','utf8').replace(/\nrender\(\);\s*$/,'')+';globalThis.api={makePlan,viewInicio,viewAgora,viewAventura,preparoHTML,adventureClues,viewMissao,viewHistoria,storyVisual,storyScene,viewExplorar,quickResults,S,pistas,rotaTexto,LOCAIS,AVS,TODAS,HISTORIAS,MISSION_DETAIL,viewCertificado,STEP_ART,STEP_SHEETS,STEP_BOUNDS,STEP_ROW_X,stepArt,missionPrint,activityArt};',c);
+vm.runInContext(fs.readFileSync(__dirname+'/../js/data.js','utf8')+'\n'+fs.readFileSync(__dirname+'/../js/app.js','utf8').replace(/\nrender\(\);\s*$/,'')+';globalThis.api={makePlan,viewInicio,viewAgora,viewAventura,preparoHTML,adventureClues,viewMissao,viewHistoria,storyVisual,storyScene,viewExplorar,quickResults,S,pistas,rotaTexto,LOCAIS,AVS,TODAS,HISTORIAS,MISSION_DETAIL,viewCertificado,STEP_ART,STEP_SHEETS,STEP_BOUNDS,STEP_ROW_X,stepSource,stepArt,missionPrint,activityArt};',c);
 const a=c.api;
 for(const id of ['aventura','aventura2'])for(const age of [6,7,8,9,10])for(const mins of [20,45,60])for(const hides of [[],['Sofá'],a.LOCAIS.map(x=>x[0])]){
 const plan=a.makePlan(id,{age,minutes:mins,hideouts:hides,materials:[]});assert.equal(plan.pistas.length,mins===20?3:mins===45?6:8);assert(plan.hideouts.every(x=>hides.includes(x)));assert.equal(new Set(plan.pistas.map(x=>x.titulo)).size,plan.pistas.length);assert.match(plan.rota,/Tesouro com o adulto/);assert(plan.pistas.every(p=>p.texto&&p.resposta&&p.dicas.length));
@@ -25,7 +25,7 @@ assert.match(a.quickResults(),/data-action="quick-adventure"/);
 console.log('PASS: 20 fichas, imagem ou ilustração temática, checklists, segurança antes de começar, certificados condicionados e atalho de aventura.');
 
 const used=new Set();
-for(const m of a.TODAS){const entries=a.STEP_ART[m.id]||[];assert.equal(entries.length,m.passos.length);for(let i=0;i<m.passos.length;i++){const entry=entries[i],art=a.stepArt(m.id,i);assert(entry,'missing scene '+m.id+':'+(i+1));const [coordinates,alt]=entry.split('|'),[sheet,row,col]=coordinates.split(':'),[cols,rows]=a.STEP_SHEETS[sheet];assert(alt&&+row>=0&&+row<rows&&+col>=0&&+col<cols);assert.match(art,/assets\/etapas\//);assert(art.includes(sheet+'.webp'));assert(art.includes('alt="'));assert(a.missionPrint(m.id).includes(sheet+'.webp'));assert(!used.has(coordinates),'duplicate scene '+coordinates);used.add(coordinates);a.S.progress.missionSteps[m.id]=i;assert(a.viewMissao(m.id).includes(art),'active step illustration '+m.id+':'+(i+1));}}
+for(const m of a.TODAS){const entries=a.STEP_ART[m.id]||[];assert.equal(entries.length,m.passos.length);for(let i=0;i<m.passos.length;i++){const entry=entries[i],art=a.stepArt(m.id,i);assert(entry,'missing scene '+m.id+':'+(i+1));const [coordinates,alt]=entry.split('|'),[sheet,row,col]=coordinates.split(':'),[cols,rows]=a.STEP_SHEETS[sheet];assert(alt&&+row>=0&&+row<rows&&+col>=0&&+col<cols);assert.match(art,/assets\/etapas\//);assert(art.includes(a.stepSource(sheet)));assert(art.includes('alt="'));assert(a.missionPrint(m.id).includes(a.stepSource(sheet)));assert(!used.has(coordinates),'duplicate scene '+coordinates);used.add(coordinates);a.S.progress.missionSteps[m.id]=i;assert(a.viewMissao(m.id).includes(art),'active step illustration '+m.id+':'+(i+1));}}
 console.log('PASS: '+used.size+' unique instructional panels mapped and validated; missing scenes never show a substitute.');
 
 assert.equal(used.size,100,'expected current verified art coverage');
@@ -34,7 +34,7 @@ for(const id of ["arcoiris-copo","ima","braco-robotico","catapulta"])assert.matc
 console.log('PASS: precise image bounds and accurate science covers.');
 
 assert.equal(a.TODAS.reduce((sum,m)=>sum+m.passos.length,0),100);
-assert.equal(Object.keys(a.STEP_SHEETS).length,10);
+assert.equal(Object.keys(a.STEP_SHEETS).length,11);
 console.log('PASS: all 20 activities, all 100 active steps, distinct panels, and print artwork references; zero missing.');
 
 const lumeBook=a.HISTORIAS.find(h=>h.id==='lume');const narrative=new Set();for(let i=0;i<lumeBook.partes.length;i++){const q=a.storyScene('lume',i);assert(q.alt&&q.w>0&&q.h>0);if(typeof lumeBook.partes[i]==='string'){assert(!narrative.has(q.number));narrative.add(q.number)}else assert.equal(q.number,a.storyScene('lume',i-1).number);assert.match(a.storyVisual(lumeBook,i),new RegExp('data-story-scene="'+q.number+'"'));}assert.equal(narrative.size,11);assert.equal(a.storyScene('lume','cover').number,11);console.log('PASS: Lume 11 narrative scenes, 3 contextual pauses, distinct cover.');
@@ -50,3 +50,5 @@ const sofia=a.HISTORIAS.find(h=>h.id==='aniversario');const sofiaPanels=new Set(
 const davi=a.HISTORIAS.find(h=>h.id==='familia');const daviPanels=new Set();for(let i=0;i<davi.partes.length;i++){const q=a.storyScene(davi.id,i);assert.match(a.storyVisual(davi,i),new RegExp('data-story-scene="'+q.number+'"'));if(typeof davi.partes[i]==='string'){assert(!daviPanels.has(q.number));daviPanels.add(q.number)}else assert.equal(q.number,a.storyScene(davi.id,i-1).number);}assert.equal(daviPanels.size,9);assert.equal(a.storyScene('familia',1).h,286);
 
 const luca=a.HISTORIAS.find(h=>h.id==='natureza');const lucaPanels=new Set();for(let i=0;i<luca.partes.length;i++){const q=a.storyScene(luca.id,i);assert.match(a.storyVisual(luca,i),new RegExp('data-story-scene="'+q.number+'"'));if(typeof luca.partes[i]==='string'){assert(!lucaPanels.has(q.number));lucaPanels.add(q.number)}else assert.equal(q.number,a.storyScene(luca.id,i-1).number);}assert.equal(lucaPanels.size,9);assert.equal(a.storyScene('natureza','cover').number,9);
+
+assert.match(a.viewMissao('forte'),/Quatro cadeiras, dois lençóis, almofadas e lanterna/);assert.match(a.viewMissao('forte'),/Cadeira firme apoiada no chão/);assert.match(a.missionPrint('forte'),/Quatro cadeiras, dois lençóis/);
