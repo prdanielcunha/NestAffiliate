@@ -28,6 +28,131 @@ const artwork=m=>m.img||categoryArt[m.cat]||'assets/casa.webp';
 const ART_TILES={cores:[0,0],restaurante:[1,0],teatro:[2,0],ponte:[0,1],sons:[1,1],correio:[2,1],torre:[0,2],quintal:[1,2],'espetinho-frutas':[2,2]};
 const hasArt=m=>!!(m.img||ART_TILES[m.id]);
 const activityArt=(m,lazy=true)=>{const tile=ART_TILES[m.id],alt=hasArt(m)?'Ilustração de '+m.titulo:'Ilustração temática da categoria';if(!tile)return '<img src="'+artwork(m)+'" alt="'+esc(alt)+'" loading="'+(lazy?'lazy':'eager')+'">';return '<span class="atlas-art" role="img" aria-label="'+esc(alt)+'" style="--tile-x:'+tile[0]+';--tile-y:'+tile[1]+'"><span class="atlas-square"><img src="assets/atividades-ilustradas.png" alt="" loading="'+(lazy?'lazy':'eager')+'"></span></span>'};
+// Per-step instructional art: each entry is sheet:row:column|accurate alt text. Missing cells are deliberately omitted.
+const STEP_SHEETS={"familia-quatro":[4,4],"ciencia-quatro":[4,4],"atividades-capas":[4,2],"casa-tres":[3,5],"ciencia-tres":[3,5],"criatividade-tres":[3,5],"construcao-novas":[3,5],"ciencia-novas":[3,5],"familia-novas":[3,5]};
+const STEP_ART={
+ "forte": [
+  "casa-tres:0:0|Adulto e criança posicionando cadeiras firmes",
+  "casa-tres:0:1|Adulto estendendo um lençol leve sobre as cadeiras",
+  "casa-tres:0:2|Leitura junto da criança dentro do forte",
+  null
+ ],
+ "cores": [
+  "atividades-capas:0:0|Criança procurando objetos de diferentes cores na sala",
+  "casa-tres:1:2|Adulto e criança observando grupos de objetos coloridos",
+  null
+ ],
+ "restaurante": [
+  null,
+  "casa-tres:2:0|Criança desenhando pratos no cardápio de faz de conta",
+  "casa-tres:2:1|Criança servindo o cliente de faz de conta",
+  "casa-tres:2:2|Cliente e pequena cozinheira comemorando"
+ ],
+ "teatro": [
+  "casa-tres:3:0|Adulto apontando lanterna para a parede",
+  "casa-tres:3:1|Criança formando uma sombra de coelho",
+  "casa-tres:3:2|Adulto formando uma sombra de pássaro"
+ ],
+ "ponte": [
+  "casa-tres:4:0|Adulto organizando almofadas no chão",
+  null,
+  "casa-tres:4:2|Criança levando um ursinho pela ponte"
+ ],
+ "sons": [
+  "criatividade-tres:0:0|Adulto balançando chaves longe do ouvido da criança",
+  null,
+  "criatividade-tres:0:2|Criança amassando papel para o adulto adivinhar"
+ ],
+ "correio": [
+  "criatividade-tres:1:0|Criança decorando a caixa de correio",
+  "criatividade-tres:1:1|Adulto e criança escrevendo bilhetes",
+  null,
+  "criatividade-tres:1:2|Família lendo os bilhetes"
+ ],
+ "torre": [
+  "criatividade-tres:2:0|Criança equilibrando copos em coluna",
+  "criatividade-tres:2:1|Criança montando uma pirâmide de copos",
+  "criatividade-tres:2:2|Adulto e criança montando torre de caixas e copos",
+  null
+ ],
+ "quintal": [
+  "familia-quatro:0:0|Adulto e criança com uma cesta para procurar objetos",
+  "familia-quatro:0:1|Adulto acompanhando a descoberta de folhas e gravetos",
+  "familia-quatro:0:2|Folhas e gravetos separados em bandeja",
+  null
+ ],
+ "robo": [
+  "criatividade-tres:4:0|Adulto e criança com caixas de papelão",
+  null,
+  "criatividade-tres:4:1|Adulto segurando a cabeça de papelão para a criança enfeitar",
+  null,
+  null,
+  null,
+  "criatividade-tres:4:2|Criança colocando desenho no compartimento do robô"
+ ],
+ "cidade-caixas": [
+  null,
+  "familia-quatro:1:1|Adulto e criança decorando um prédio de papelão",
+  "familia-quatro:1:2|Prédios organizados nas ruas da cidade",
+  "familia-quatro:1:3|Crianças brincando na cidade montada",
+  null,
+  null
+ ],
+ "arcoiris-copo": [
+  "ciencia-quatro:0:0|Quatro soluções coloridas e açúcar",
+  "ciencia-quatro:0:1|Adulto dissolvendo açúcar nas soluções coloridas",
+  null,
+  "ciencia-quatro:0:2|Adulto despejando líquido devagar sobre uma colher",
+  "ciencia-quatro:0:3|Copo com camadas de cores separadas",
+  null
+ ],
+ "planta-colorida": [
+  "ciencia-quatro:1:0|Flor, talo de aipo e tesoura para uso do adulto",
+  "ciencia-quatro:1:1|Copo transparente com água colorida",
+  "ciencia-quatro:1:2|Talo de aipo em água colorida",
+  null,
+  "ciencia-tres:0:2|Adulto e criança observando folhas coloridas e registrando o resultado",
+  "ciencia-quatro:1:3|Corte do talo mostrando os canais coloridos"
+ ],
+ "ima": [
+  "ciencia-quatro:2:0|Ímã grande e objetos para teste",
+  "ciencia-quatro:2:1|Adulto testando atração de um clipe",
+  null,
+  null,
+  "ciencia-quatro:2:2|Adulto movendo ímã por baixo de papel",
+  null
+ ],
+ "gelo-sal": [
+  "ciencia-quatro:3:0|Cubo de gelo, copo e barbante",
+  "ciencia-quatro:3:1|Barbante estendido sobre cubo de gelo",
+  "ciencia-quatro:3:2|Adulto polvilhando sal sobre barbante e gelo",
+  null,
+  "ciencia-quatro:3:3|Adulto erguendo o cubo pelo barbante",
+  null
+ ],
+ "espetinho-frutas": [
+  "ciencia-tres:3:0|Adulto lavando morangos com a criança",
+  "familia-quatro:2:1|Adulto cortando frutas sob supervisão própria",
+  "ciencia-tres:3:1|Frutas preparadas em tigelas",
+  "ciencia-tres:3:2|Criança organizando frutas em um arco no prato",
+  "familia-quatro:2:3|Família sentada à mesa com prato de frutas",
+  null
+ ],
+ "museu-casa": [
+  "familia-quatro:3:0|Objetos escolhidos para a exposição",
+  "familia-quatro:3:1|Criança organizando objetos sobre uma mesa",
+  "familia-quatro:3:2|Criança preparando plaquinhas para os objetos",
+  null,
+  "familia-quatro:3:3|Criança apresentando itens do museu para a família",
+  null
+ ]
+};
+function stepArt(id,i,lazy=false){
+ const entry=STEP_ART[id]?.[i];if(!entry)return '';
+ const [coords,alt]=entry.split('|'),[sheet,row,col]=coords.split(':'),[cols,rows]=STEP_SHEETS[sheet];
+ return '<figure class="step-art"><span class="step-art-cell" style="--sheet-cols:'+cols+';--sheet-rows:'+rows+';--step-row:'+row+';--step-col:'+col+'"><img src="assets/etapas/'+sheet+'.webp" alt="'+esc(alt)+'" loading="'+(lazy?'lazy':'eager')+'" decoding="async"></span></figure>';
+}
+
 const achievementVisual=id=>AVS[id]?'<img src="'+AVS[id].img+'" alt="" loading="eager">':activityArt(missao(id),false);
 const resumeExperience=()=>{const r=S.progress.lastExperience;if(!r)return null;if(r.type==='mission'){const m=missao(r.id);return m&&!feita(m.id)?{href:'#/missao/'+m.id,title:m.titulo,img:artwork(m),missionId:m.id,label:'Etapa '+((S.progress.missionSteps[m.id]||0)+1)+' de '+m.passos.length}:null}
 if(r.type==='story'){const h=HISTORIAS.find(x=>x.id===r.id);return h&&!S.progress.storiesRead.includes(h.id)?{href:'#/historia/'+h.id,title:h.titulo,img:h.img,label:'Parte '+((S.progress.storyPositions[h.id]||0)+1)+' de '+h.partes.length}:null}return null};
@@ -210,7 +335,7 @@ function viewMissao(id){
  <div class="activity-facts"><div><strong>${prep} min</strong><span>preparo estimado</span></div><div><strong>${m.min} min</strong><span>atividade estimada</span></div><div><strong>${esc(adultLabel)}</strong><span>participação</span></div></div><div class="card"><h3>O que vamos descobrir</h3><p>${esc(m.objetivo)}</p><p><strong>Habilidades exploradas:</strong> ${esc(learning)}.</p></div><div class="safety-first"><strong>Antes de começar</strong><p>${esc(m.seguranca)}</p></div>
  <div class="card" style="margin-top:12px"><h3>Materiais</h3><p>${esc(m.materiais)}</p>${items.length?`<p class="small" id="material-status" role="status">${items.filter((_,i)=>checked.includes(i)).length} de ${items.length} materiais conferidos. Marque os que separou.</p><div class="material-list">${items.map((item,i)=>`<label><input type="checkbox" data-material-id="${m.id}" data-index="${i}" ${checked.includes(i)?'checked':''}>${esc(item)}</label>`).join('')}</div>`:'<p>Nenhum material obrigatório.</p>'}<p><strong>Se faltar algo:</strong> ${esc(sub)}</p></div>
  <h2>Fale assim para começar</h2><div class="fala">“${esc(comNome(m.fala))}”</div>
- <h2>Como conduzir</h2><div class="card guided" id="mission-guide"><div class="guide-header">${activityArt(m,false)}<div><span class="eyebrow">Guia do adulto</span><h3>${esc(m.titulo)}</h3></div></div><p class="small">Etapa ${(S.progress.missionSteps[m.id]||0)+1} de ${m.passos.length}</p><div class="progress"><i style="width:${((S.progress.missionSteps[m.id]||0)+1)/m.passos.length*100}%"></i></div><p class="guide-text">${esc(comNome(m.passos[S.progress.missionSteps[m.id]||0]))}</p><div class="row"><button class="cta ghost mini" data-action="mission-step" data-id="${m.id}" data-delta="-1" ${!(S.progress.missionSteps[m.id]||0)?'disabled':''}>Anterior</button><button class="cta mini" data-action="mission-step" data-id="${m.id}" data-delta="1" ${(S.progress.missionSteps[m.id]||0)>=m.passos.length-1?'disabled':''}>Próxima etapa</button></div><details><summary>Ver todas as etapas</summary><ol class="steps">${m.passos.map(p=>`<li>${esc(comNome(p))}</li>`).join('')}</ol></details></div>
+ <h2>Como conduzir</h2><div class="card guided" id="mission-guide"><div class="guide-header">${activityArt(m,false)}<div><span class="eyebrow">Guia do adulto</span><h3>${esc(m.titulo)}</h3></div></div><p class="small">Etapa ${(S.progress.missionSteps[m.id]||0)+1} de ${m.passos.length}</p><div class="progress"><i style="width:${((S.progress.missionSteps[m.id]||0)+1)/m.passos.length*100}%"></i></div>${stepArt(m.id,S.progress.missionSteps[m.id]||0)}<p class="guide-text">${esc(comNome(m.passos[S.progress.missionSteps[m.id]||0]))}</p><div class="row"><button class="cta ghost mini" data-action="mission-step" data-id="${m.id}" data-delta="-1" ${!(S.progress.missionSteps[m.id]||0)?'disabled':''}>Anterior</button><button class="cta mini" data-action="mission-step" data-id="${m.id}" data-delta="1" ${(S.progress.missionSteps[m.id]||0)>=m.passos.length-1?'disabled':''}>Próxima etapa</button></div><details><summary>Ver todas as etapas</summary><ol class="steps">${m.passos.map((p,i)=>`<li class="illustrated-step">${stepArt(m.id,i,true)}<div>${esc(comNome(p))}</div></li>`).join('')}</ol></details></div>
  ${extraHTML(m)}
  <h2>Se travar</h2><div class="card"><p>${esc(comNome(m.dica))}</p></div>
  <h2>Segurança</h2><div class="card"><p>🛡️ ${esc(m.seguranca)}</p><p><strong>Variação:</strong> ${esc(m.variacao)}</p></div>
@@ -338,7 +463,7 @@ function viewPais(){
 }
 function adventureClues(id){const v=AVS[id];return `<section class="print-sheet"><header class="print-brand"><img src="${v.img}" alt=""><div><p>Aventura em Casa</p><h2>${esc(v.dados.titulo)}</h2><p>Cartões de pistas para recortar.</p></div></header><div class="clue-grid">${pistas(id).map((p,i)=>`<div class="clue treasure-clue"><span class="clue-number">${i+1}</span><strong>Pista ${i+1}</strong><p>${esc(comNome(p.texto))}</p><small>Recorte na linha pontilhada.</small></div>`).join('')}</div></section>`}
 function adventureMap(id){const v=AVS[id];return `<section class="print-sheet"><header class="print-brand"><img src="${v.img}" alt=""><div><p>Aventura em Casa</p><h2>Meu mapa de explorador</h2><p>${esc(v.dados.titulo)} · ${esc(nome())}</p></div></header><p>Desenhe os lugares que você encontrou, trace seu caminho e marque o tesouro com um X.</p><div class="map-drawing"><span>★</span><span>✦</span><span>✦</span><span>Desenhe aqui o caminho da sua aventura</span></div><h3>Meu registro de pistas</h3><div class="map-checks">${pistas(id).map((p,i)=>`<span>☐ Pista ${i+1}</span>`).join('')}</div><p>O que mais gostei: __________________________________________________</p></section>`}
-function missionPrint(id){const m=missao(id);if(!m)return '';const [items,prep,learning,sub]=MISSION_DETAIL[id];return `<section class="print-sheet"><header class="print-brand">${activityArt(m,false)}<div><p>Aventura em Casa · Guia do adulto</p><h2>${esc(m.titulo)}</h2><p>${prep} min de preparo · ${m.min} min de atividade</p></div></header><p><strong>Objetivo:</strong> ${esc(m.objetivo)} · ${esc(learning)}</p><h3>Separe os materiais</h3><p>${items.length?items.map(x=>'☐ '+esc(x)).join(' · '):'Nenhum obrigatório'}</p><p>Alternativa: ${esc(sub)}</p><h3>Como conduzir</h3><p>“${esc(comNome(m.fala))}”</p><ol>${m.passos.map(x=>'<li>'+esc(comNome(x))+'</li>').join('')}</ol><p><strong>Segurança:</strong> ${esc(m.seguranca)}</p><p><strong>Encerramento:</strong> ${esc(comNome(m.fim))}</p>${m.imprimivel?'<p><strong>Folha da criança:</strong> '+esc(comNome(m.imprimivel))+'</p>':''}</section>`}
+function missionPrint(id){const m=missao(id);if(!m)return '';const [items,prep,learning,sub]=MISSION_DETAIL[id];return `<section class="print-sheet"><header class="print-brand">${activityArt(m,false)}<div><p>Aventura em Casa · Guia do adulto</p><h2>${esc(m.titulo)}</h2><p>${prep} min de preparo · ${m.min} min de atividade</p></div></header><p><strong>Objetivo:</strong> ${esc(m.objetivo)} · ${esc(learning)}</p><h3>Separe os materiais</h3><p>${items.length?items.map(x=>'☐ '+esc(x)).join(' · '):'Nenhum obrigatório'}</p><p>Alternativa: ${esc(sub)}</p><h3>Como conduzir</h3><p>“${esc(comNome(m.fala))}”</p><ol>${m.passos.map((x,i)=>'<li class="illustrated-step">'+stepArt(m.id,i,true)+'<div>'+esc(comNome(x))+'</div></li>').join('')}</ol><p><strong>Segurança:</strong> ${esc(m.seguranca)}</p><p><strong>Encerramento:</strong> ${esc(comNome(m.fim))}</p>${m.imprimivel?'<p><strong>Folha da criança:</strong> '+esc(comNome(m.imprimivel))+'</p>':''}</section>`}
 function viewImprimir(){
  return `<a class="back" href="#/pais">← Área dos pais</a><h1>Kit de exploração para imprimir</h1><p class="lead">Escolha uma folha de cada vez. Tudo funciona também sem impressora.</p><section class="card print-kit-card"><img src="assets/casa.webp" alt=""><div><h2>Passaporte do Explorador</h2><p>Carimbos para preencher no papel e guardar as conquistas.</p><button class="cta" data-action="print-passport">Imprimir passaporte</button></div></section>
  <h2>Grandes aventuras</h2><div class="feature-grid">${Object.entries(AVS).map(([id,v])=>`<article class="card print-kit-card"><img src="${v.img}" alt=""><div><h3>${esc(v.dados.titulo)}</h3><button class="cta ghost" data-action="print-route" data-av="${id}">Cartões de pistas</button><button class="cta ghost" data-action="print-map" data-av="${id}">Mapa para desenhar</button>${earned(id)?`<button class="cta ghost" data-action="print-cert" data-av="${id}">Certificado conquistado</button>`:'<p class="small">Certificado disponível após a conclusão.</p>'}</div></article>`).join('')}</div>

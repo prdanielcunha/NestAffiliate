@@ -38,3 +38,11 @@ Execução de funções de renderização e roteiro com DOM simulado em JavaScri
 - PNG único (~3,5 MB); antes de lançamento, converter para WebP otimizado e testar consumo de dados/rede lenta. Não há imagem duplicada por arquivo.
 - Verificação de 102 saídas por execução JS com DOM simulado, inclusão de arte em 20/20 atividades, 9 novos recortes, retomada, proteção de certificado, escape de nome. Inspeção visual da prancha original realizada, mas recortes no layout, impressão e acessibilidade ainda precisam de teste real em navegador.
 - O passo anterior que indicava imagens temáticas pendentes foi parcialmente resolvido: capas de atividades completas; ilustrações específicas por etapa e revisão do PDF ainda pendentes.
+
+
+## V2.5 — recuperação das imagens por etapa
+- Seis pranchas WebP fornecidas pelo Daniel foram recuperadas, preservadas sem recomposição. Os painéis são exibidos individualmente por recorte CSS, sem repetir imagens genéricas para suprir etapas ausentes.
+- 55 de 100 etapas possuem correspondência visual inicial verificada; 45 ainda exigem ilustração dedicada. As 20 capas anteriores continuam intactas.
+- A arte da etapa aparece no guia progressivo, na lista de etapas e na impressão individual de atividades. A descrição alternativa identifica a cena.
+- Regressão do teste de impressão corrigida: cartões infantis não devem conter a rota-resposta. Teste Node local passou, incluindo 90 combinações de aventura e 55 referências de arte; não representa inspeção de layout em navegador.
+- Sem alteração de texto de atividades, preços, acesso comercial, PDF ou publicação.
