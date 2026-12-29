@@ -39,3 +39,7 @@ Base preservada: 0db51411015ed85a116c144dc7e910c0ec133988. Não publicar nem com
 - 9 cenas narrativas, 3 pausas, capa separada. Mesma Sofia, vestido, familiares, sala, caixa azul e bolo de chocolate com morangos, torto após queda. Quadro incorreto de seis velas rejeitado e substituído por uma nova cena independente com exatamente sete, conferida visualmente. Gerador integral e leitor compartilham a imagem específica.
 - Ajuste editorial pontual: caixa permanece fechada ao cair, bolo não toca o chão; servir em pratos; sete velas alinhadas. Sem mudar arco da história.
 - 12 estados do leitor verificados; PDF avulso de 10 páginas criado com os dois recursos. Renderização real pendente. 47/65 trechos, 62/86 partes de leitura. Restam duas histórias e demais revisões.
+
+## Checkpoint 06 — O piquenique que a chuva mudou de lugar
+- 9 cenas narrativas, 3 pausas e capa separada. Mesma família, roupas, sala, cesta, toalha, sanduíches, bolo, violão e barquinho. Dois enquadramentos ajustados antes de montar o piquenique para não antecipar a toalha estendida; mesmo recorte no PDF e app.
+- 12 estados do leitor verificados, PDF avulso de 10 páginas gerado. Renderização real pendente. 56/65 trechos, 74/86 partes de leitura sincronizadas. Restam Luca, atividades, aventuras e PDF integral.
