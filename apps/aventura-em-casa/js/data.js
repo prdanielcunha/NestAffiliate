@@ -1034,3 +1034,294 @@ const CARIMBOS=[
  }
 ];
 const TODAS=[...MISSOES,...BONUS,ROBO,...ATIVIDADES_NOVAS];
+
+/* Metadados de preparo por atividade — estimativas para teste com famílias. */
+const MISSION_DETAIL = {
+  "forte": [
+    [
+      "2 lençóis leves",
+      "4 cadeiras firmes",
+      "Almofadas",
+      "Lanterna (opcional)"
+    ],
+    5,
+    "Cooperação e imaginação",
+    "Se não houver lençol ou cadeiras firmes, façam um cantinho aberto de leitura com almofadas no chão.",
+    "junto"
+  ],
+  "cores": [
+    [],
+    1,
+    "Observação e reconhecimento de cores",
+    "Sem sacola: apontem os objetos sem recolher.",
+    "supervisão"
+  ],
+  "restaurante": [
+    [
+      "Papel e lápis",
+      "Pratos de brinquedo ou plástico",
+      "Almofadas",
+      "Livros"
+    ],
+    3,
+    "Linguagem, criatividade e contagem",
+    "Sem pratos: desenhem círculos em papel como pratos imaginários.",
+    "junto"
+  ],
+  "teatro": [
+    [
+      "Lanterna ou luminária",
+      "Parede livre"
+    ],
+    2,
+    "Expressão e narrativa",
+    "Sem lanterna: use a história com gestos, em um ambiente iluminado.",
+    "junto"
+  ],
+  "ponte": [
+    [
+      "Almofadas firmes",
+      "Tapete antiderrapante"
+    ],
+    2,
+    "Equilíbrio e coordenação",
+    "Sem almofadas firmes: use marcas de papel fixadas no piso, caminhando com o adulto.",
+    "junto"
+  ],
+  "sons": [
+    [
+      "Chaves",
+      "Colher e copo plástico",
+      "Papel",
+      "Mesa"
+    ],
+    2,
+    "Atenção auditiva e memória",
+    "Use palmas, estalos leves e batidas suaves na mesa se faltar algum item.",
+    "junto"
+  ],
+  "correio": [
+    [
+      "Papel",
+      "Lápis de cor",
+      "Caixa de sapato",
+      "Fita adesiva"
+    ],
+    3,
+    "Expressão de afeto e escrita",
+    "Sem caixa: use um envelope de papel dobrado.",
+    "preparo"
+  ],
+  "torre": [
+    [
+      "Copos de plástico ou papel",
+      "Caixas pequenas",
+      "Livros leves",
+      "Bolinha leve"
+    ],
+    2,
+    "Planejamento, equilíbrio e tentativa e erro",
+    "Use apenas caixas leves se não houver copos.",
+    "junto"
+  ],
+  "quintal": [
+    [
+      "Sacola ou cesta (opcional)",
+      "Área externa segura"
+    ],
+    2,
+    "Observação da natureza e vocabulário",
+    "Sem área externa: observe cores e formas pela janela fechada com um adulto.",
+    "junto"
+  ],
+  "robo": [
+    [
+      "2 caixas de papelão",
+      "2 rolos de papel",
+      "Tampinhas grandes",
+      "Papel colorido e lápis",
+      "Cola escolar",
+      "Fita adesiva",
+      "Tesoura (adulto)"
+    ],
+    5,
+    "Criatividade e planejamento espacial",
+    "Troque tampinhas por círculos desenhados e rolos por tiras de papelão.",
+    "preparo"
+  ],
+  "braco-robotico": [
+    [
+      "Papelão grosso",
+      "Barbante",
+      "5 anéis de papelão ou pregadores",
+      "Tesoura (adulto)",
+      "Fita adesiva forte",
+      "Lápis e régua",
+      "Objetos leves"
+    ],
+    5,
+    "Raciocínio mecânico e coordenação",
+    "Prefira fita forte em vez de cola quente; anéis de papelão substituem pregadores.",
+    "junto"
+  ],
+  "catapulta": [
+    [
+      "Colher plástica firme",
+      "6 palitos de picolé",
+      "2 elásticos",
+      "Fita adesiva",
+      "Bolinhas de papel",
+      "Tigela ou caixa"
+    ],
+    4,
+    "Observação de causa e efeito",
+    "Sem montagem adequada, use a tigela como alvo e lance bolas de papel com a mão, sempre longe de pessoas.",
+    "junto"
+  ],
+  "cidade-caixas": [
+    [
+      "Caixas de tamanhos variados",
+      "Rolos de papel",
+      "Papel colorido",
+      "Cola escolar",
+      "Fita adesiva",
+      "Tesoura (adulto)",
+      "Lápis",
+      "Papel grande",
+      "Carrinhos (opcional)"
+    ],
+    5,
+    "Organização espacial e imaginação",
+    "Uma caixa aberta também pode virar uma rua com prédios desenhados.",
+    "preparo"
+  ],
+  "vulcao": [
+    [
+      "Copo ou garrafa plástica aberta",
+      "Bandeja",
+      "Massa de modelar (opcional)",
+      "Bicarbonato",
+      "Vinagre",
+      "Corante (opcional)",
+      "Detergente (opcional)",
+      "Pano"
+    ],
+    5,
+    "Observação de reação e formulação de hipóteses",
+    "Sem massa ou corante: observe a reação somente no copo aberto, sobre a bandeja.",
+    "junto"
+  ],
+  "arcoiris-copo": [
+    [
+      "Copo transparente plástico",
+      "Água",
+      "Açúcar",
+      "Corantes alimentícios ou sucos coloridos",
+      "3 ou 4 copinhos",
+      "Colheres",
+      "Conta-gotas (opcional)"
+    ],
+    5,
+    "Observação da densidade e comparação",
+    "Sem conta-gotas, despeje lentamente pela parte de trás de uma colher.",
+    "junto"
+  ],
+  "planta-colorida": [
+    [
+      "Aipo, folha de alface ou flor branca",
+      "Copo plástico transparente",
+      "Água",
+      "Corante alimentício",
+      "Tesoura (adulto)",
+      "Papel e lápis"
+    ],
+    4,
+    "Observação de plantas e registro",
+    "Sem flor, faça com um talo de aipo; observe novamente algumas horas depois.",
+    "junto"
+  ],
+  "ima": [
+    [
+      "Ímã grande de geladeira",
+      "Objetos seguros da lista",
+      "Papel",
+      "Clipe grande (adulto)",
+      "Barbante"
+    ],
+    3,
+    "Classificação de materiais e hipóteses",
+    "Sem ímã adequado, faça só a classificação entre metal e não metal, sem afirmar que todo metal é magnético.",
+    "junto"
+  ],
+  "gelo-sal": [
+    [
+      "Cubos de gelo",
+      "Copo com água",
+      "Sal",
+      "Barbante",
+      "Colher",
+      "Pano"
+    ],
+    3,
+    "Observação de mudanças de estado",
+    "Se o barbante não prender, observe a diferença entre o gelo com sal e sem sal sem tocar diretamente na mistura.",
+    "junto"
+  ],
+  "espetinho-frutas": [
+    [
+      "Frutas adequadas à criança",
+      "Tigelinhas",
+      "Prato",
+      "Tábua e faca (adulto)",
+      "Guardanapos"
+    ],
+    5,
+    "Sequência de cores, vocabulário e colaboração",
+    "Use o que tiver e monte as sequências no prato, sem palitos.",
+    "junto"
+  ],
+  "museu-casa": [
+    [
+      "Objetos seguros da casa",
+      "Papel e lápis",
+      "Fita adesiva",
+      "Toalha ou lençol",
+      "Lanterna (opcional)"
+    ],
+    4,
+    "Comunicação e memória familiar",
+    "Sem papel, o adulto anuncia os nomes das obras oralmente.",
+    "preparo"
+  ]
+};
+
+/* Ajustes de segurança editorial da prévia. O PDF antigo ainda exige revisão. */
+const missionById=id=>TODAS.find(m=>m.id===id);
+Object.assign(missionById('forte'), {seguranca:'Use apenas cadeiras firmes, lençóis leves e ventilação livre. Não cubra entradas, não suba em cadeiras, não bloqueie saídas. Sem velas. Adulto junto.'});
+Object.assign(missionById('cores'), {dica:'Façam a última rodada sem cronômetro: encontrem objetos seguros caminhando ou simplesmente apontando.',seguranca:'Combinem os espaços permitidos. Caminhem, sem correr; recolham apenas objetos leves, seguros e ao alcance.'});
+Object.assign(missionById('ponte'), {seguranca:'Adulto ao lado. Almofadas firmes e estáveis em tapete antiderrapante; sem pular, nem usar móveis. Se escorregar, substitua por marcas de papel fixadas no chão.'});
+Object.assign(missionById('quintal'), {seguranca:'Adulto junto em área segura, longe de ruas, animais, lixo, plantas desconhecidas e espinhos. Não toque, cheire ou prove itens desconhecidos. Lave as mãos ao voltar.'});
+missionById('quintal').extra.itens=['Uma folha caída e segura','Uma pedra lisa observada no chão','Uma sombra de árvore','Uma flor caída (apenas observe)','Um graveto visto de longe','Uma forma parecida com uma letra','Uma folha de cor diferente'];
+Object.assign(missionById('catapulta'), {seguranca:'Adulto monta, segura e opera a catapulta; criança observa e registra pontos. Apenas bolas de papel macio, com área livre, longe de rostos, pessoas, animais e objetos frágeis. Não estique os elásticos além do necessário; se a montagem não parecer firme, parem e usem a variação manual.'});
+Object.assign(missionById('espetinho-frutas'),{
+ titulo:'Prato de Frutas do Arco-Íris', objetivo:'Montar sequências coloridas de frutas em um prato, com participação do adulto.',
+ materiais:'Frutas adequadas à criança, tigelinhas, prato, tábua e faca usadas apenas pelo adulto, guardanapos.',
+ fala:'Chef do Arco-Íris, vamos montar um prato colorido de frutas!',
+ passos:['Lavem as mãos e as frutas. O adulto prepara a mesa.','O adulto corta as frutas em pedaços adequados à idade e habilidade de mastigação da criança. Não use uvas inteiras, palitos ou espetos.','Disponha as frutas em tigelinhas e escolham três cores.','A criança organiza as frutas no prato em linhas ou em um arco, sem usar espetos.','Sentem juntos para apreciar as frutas.','Organizem a mesa e guardem os utensílios.'],
+ extra:{tipo:'lista',titulo:'Cardápio de cores',itens:['Arco-íris da Lume: três cores em sequência.','Sol da manhã: frutas amarelas e vermelhas.','Jardim da vovó: frutas de cores alternadas.']},
+ dica:'Se faltar uma fruta, troque pela cor mais parecida que esteja disponível e seja adequada à criança.',
+ seguranca:'O adulto faz todo o corte, verifica alergias e adequação dos alimentos e acompanha a criança sentada durante a refeição. Sem palitos, sem espetos e sem correr enquanto come.',
+ variacao:'6–7 anos: escolha três cores e organize o prato. 9–10 anos: desenhe o cardápio e planeje uma combinação.',
+ fim:'Prato servido, Chef do Arco-Íris! Carimbe o passaporte.',
+ imprimivel:'CARDÁPIO DO CHEF DO ARCO-ÍRIS\nMinha primeira cor: __________\nMinha segunda cor: __________\nMinha terceira cor: __________\nAssinatura: ____________________',
+ img:null
+});
+
+missionById('teatro').materialTipo='casa';
+missionById('quintal').materialTipo='sem-material';
+const launch=missionById('catapulta');
+launch.passos[2]='O adulto verifica a montagem, coloca uma bola de papel macio e opera a catapulta em área livre, longe de pessoas. A criança observa a trajetória a uma distância segura.';
+launch.passos[4]='Façam até cinco tentativas com o adulto operando e a criança contando os pontos, sem buscar distância maior.';
+launch.variacao='Se a montagem não estiver firme, substituam por lançar bolinhas de papel diretamente com a mão para uma caixa próxima. Sem elásticos ou peças soltas.';
+launch.dica='Se a montagem falhar, não force o elástico. Desmonte com o adulto e use a versão manual.';
+launch.passos[5]='Explique: quando uma peça flexível se deforma e retorna, ela pode mover um objeto leve. A criança compara com o lançamento manual.';

@@ -1,10 +1,25 @@
 const vm=require('vm'),fs=require('fs'),assert=require('node:assert/strict');
 const fake={querySelector:()=>null,querySelectorAll:()=>[],addEventListener:()=>{}};
 const c=vm.createContext({document:fake,window:{addEventListener(){}},localStorage:{getItem(){return null},setItem(){}},location:{hash:''},console});
-vm.runInContext(fs.readFileSync(__dirname+'/../js/data.js','utf8')+'\n'+fs.readFileSync(__dirname+'/../js/app.js','utf8').replace(/\nrender\(\);\s*$/,'')+';globalThis.api={makePlan,viewInicio,viewAgora,viewAventura,preparoHTML,folhasAventura,viewMissao,viewHistoria,viewExplorar,quickResults,S,pistas,rotaTexto,LOCAIS,AVS};',c);
+vm.runInContext(fs.readFileSync(__dirname+'/../js/data.js','utf8')+'\n'+fs.readFileSync(__dirname+'/../js/app.js','utf8').replace(/\nrender\(\);\s*$/,'')+';globalThis.api={makePlan,viewInicio,viewAgora,viewAventura,preparoHTML,folhasAventura,viewMissao,viewHistoria,viewExplorar,quickResults,S,pistas,rotaTexto,LOCAIS,AVS,TODAS,HISTORIAS,MISSION_DETAIL,viewCertificado};',c);
 const a=c.api;
-for(const id of ['aventura','aventura2'])for(const age of [6,10])for(const mins of [20,45,60])for(const hides of [[],['Sofá'],a.LOCAIS.map(x=>x[0])]){
+for(const id of ['aventura','aventura2'])for(const age of [6,7,8,9,10])for(const mins of [20,45,60])for(const hides of [[],['Sofá'],a.LOCAIS.map(x=>x[0])]){
 const plan=a.makePlan(id,{age,minutes:mins,hideouts:hides,materials:[]});assert.equal(plan.pistas.length,mins===20?3:mins===45?6:8);assert(plan.hideouts.every(x=>hides.includes(x)));assert.equal(new Set(plan.pistas.map(x=>x.titulo)).size,plan.pistas.length);assert.match(plan.rota,/Tesouro com o adulto/);assert(plan.pistas.every(p=>p.texto&&p.resposta&&p.dicas.length));
-a.S.progress.plans[id]=plan;a.S.progress[a.AVS[id].status]='preparing';assert(a.preparoHTML(id).includes(plan.rota));assert(a.folhasAventura(id).includes(plan.rota));a.S.progress[a.AVS[id].status]='playing';a.S.progress[a.AVS[id].step]=plan.pistas.length-1;assert(a.viewAventura(id).includes('Pista '+plan.pistas.length+' de '+plan.pistas.length));}
+a.S.progress.plans[id]=plan;a.S.progress[a.AVS[id].status]='preparing';assert(a.preparoHTML(id).includes(plan.rota));assert(a.preparoHTML(id).includes(plan.hideouts.length?'Mapa de preparo dos cartões':'Todos os desafios'));assert(a.folhasAventura(id).includes(plan.rota));a.S.progress[a.AVS[id].status]='playing';a.S.progress[a.AVS[id].step]=plan.pistas.length-1;assert(a.viewAventura(id).includes('Pista '+plan.pistas.length+' de '+plan.pistas.length));}
 assert(a.viewInicio().includes('Mais tempo juntos'));assert(a.viewAgora().includes('Encontrar opções'));assert(a.viewMissao('robo').includes('Próxima etapa'));assert(a.viewMissao('robo').includes('data-material-id="robo"'));assert(a.viewHistoria('lume').includes('Parte 1'));assert(a.viewExplorar().includes('Buscar atividades'));assert(a.quickResults().includes('Caça às Cores'));
-console.log('PASS: 36 combinações de aventura; tamanho, esconderijos, pistas únicas, dicas, preparo/print coerentes, tela de jogo; renderização inicial, busca, atividade, história e catálogo.');
+console.log('PASS: 90 combinações de aventura; tamanho, esconderijos, pistas únicas, dicas, preparo/print coerentes, tela de jogo; renderização inicial, busca, atividade, história e catálogo.');
+
+assert.equal(a.TODAS.length,20);
+for(const m of a.TODAS){
+ const html=a.viewMissao(m.id);
+ assert.match(html,/<img src=/);
+ assert.match(html,/Antes de começar/);
+ assert.match(html,/preparo estimado/);
+ assert.match(html,/Habilidades exploradas/);
+ assert.match(html,/Se faltar algo/);
+ assert.equal((html.match(/data-material-id=/g)||[]).length,a.MISSION_DETAIL[m.id][0].length);
+}
+assert.match(a.viewCertificado('aventura'),/Seu certificado espera/);
+assert.match(a.viewCertificado('invalido'),/Seu certificado espera/);
+assert.match(a.quickResults(),/data-action="quick-adventure"/);
+console.log('PASS: 20 fichas, imagem ou ilustração temática, checklists, segurança antes de começar, certificados condicionados e atalho de aventura.');
