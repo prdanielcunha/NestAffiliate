@@ -34,3 +34,8 @@ Base preservada: 0db51411015ed85a116c144dc7e910c0ec133988. Não publicar nem com
 - 9 cenas narrativas, 3 pausas, capa separada; mesmo Miguel, mãe, pijama de luas, quarto e trem. Quadro 3 rejeitado por duplicação do personagem; quadro dos vagões usado no trecho narrativo correspondente. Não exibir quadro rejeitado na UI ou PDF.
 - 12 estados do leitor verificados; PDF avulso de 10 páginas criado, renderização real pendente.
 - 38/65 trechos e 50/86 partes de leitura sincronizados. Restam três histórias, atividades, aventuras, PDF integral e QA.
+
+## Checkpoint 05 — O aniversário da Sofia e o bolo que caiu
+- 9 cenas narrativas, 3 pausas, capa separada. Mesma Sofia, vestido, familiares, sala, caixa azul e bolo de chocolate com morangos, torto após queda. Quadro incorreto de seis velas rejeitado e substituído por uma nova cena independente com exatamente sete, conferida visualmente. Gerador integral e leitor compartilham a imagem específica.
+- Ajuste editorial pontual: caixa permanece fechada ao cair, bolo não toca o chão; servir em pratos; sete velas alinhadas. Sem mudar arco da história.
+- 12 estados do leitor verificados; PDF avulso de 10 páginas criado com os dois recursos. Renderização real pendente. 47/65 trechos, 62/86 partes de leitura. Restam duas histórias e demais revisões.
