@@ -510,15 +510,15 @@ const ATIVIDADES_NOVAS=[
    "energia",
    "chuva"
   ],
-  "materiais": "1 colher de plástico ou de pau, 6 palitos de picolé ou lápis, 2 elásticos de escritório, fita adesiva, bolinhas de papel amassado ou pompons de algodão, 1 tigela ou caixa para ser o alvo.",
+  "materiais": "1 colher de plástico ou de pau, 6 palitos de picolé (5 na base e 1 de reserva), 3 elásticos de escritório, fita adesiva, trena ou fita métrica, bolinhas de papel amassado ou pompons de algodão, 1 tigela ou caixa para ser o alvo.",
   "materialTipo": "casa",
   "local": "ambos",
   "energia": "gastar",
   "objetivo": "Montar uma catapulta de colher que lança bolinhas de papel macias para acertar um alvo, aprendendo como a força do elástico vira voo.",
   "fala": "Artilheiro da Estrela, nossa missão é lançar bolinhas de papel até a tigela da Lume. Só vale munição macia, e ninguém fica na frente da catapulta.",
   "passos": [
-   "Monte a base: empilhe 5 palitos de picolé um sobre o outro, bem alinhados, e amarre as duas pontas com elástico, formando um bloquinho firme.",
-   "Monte o braço: coloque a colher sobre o bloquinho, com o cabo para trás e a parte funda para a frente. Prenda a colher ao bloquinho com o segundo elástico, bem apertado, para ela funcionar como uma gangorra.",
+   "Monte a base: empilhe 5 palitos de picolé um sobre o outro, bem alinhados, e amarre cada ponta com um elástico (dois no total), formando um bloquinho firme.",
+   "Monte o braço: coloque a colher sobre o bloquinho, com o cabo para trás e a parte funda para a frente. Prenda a colher ao bloquinho com o terceiro elástico, deixando a parte funda livre para um movimento suave.",
    "Teste o lançamento: coloque uma bolinha de papel na parte funda da colher, segure a base com uma mão, puxe a ponta da colher para baixo com a outra e solte de uma vez. A bolinha voa!",
    "Prepare o alvo: coloque a tigela a 1 metro de distância e desenhe ou cole uma estrela nela: é a tigela da Lume. Cada acerto vale 10 pontos de estrela.",
    "Rodadas prontas: 5 lançamentos por rodada, contando os pontos em voz alta. Depois afaste a tigela meio passo e jogue outra rodada. Quem chegar a 50 pontos primeiro ganha o título de Artilheiro da Estrela.",
@@ -1173,8 +1173,9 @@ const MISSION_DETAIL = {
   "catapulta": [
     [
       "Colher plástica firme",
-      "6 palitos de picolé",
-      "2 elásticos",
+      "6 palitos de picolé (5 + 1 de reserva)",
+      "3 elásticos",
+      "Trena ou fita métrica",
       "Fita adesiva",
       "Bolinhas de papel",
       "Tigela ou caixa"

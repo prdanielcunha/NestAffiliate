@@ -79,3 +79,6 @@ As sete fases de construção foram conferidas: corpo, porta, cabeça, dois bra�
 
 ## Checkpoint 18 — Braço Robótico de Papelão
 Cinco dedos, cinco anéis, cinco barbantes, progressão da montagem e os três objetos leves conferidos. A garra é ilustrada, não foi prototipada fisicamente; fechamento e soltura devem ser testados antes de considerar a atividade validada. 7 etapas sincronizadas no leitor, ficha de impressão e gerador integral; PDF individual com 9 páginas, inspeção em renderizador ainda pendente. 
+
+## Checkpoint 19 — Catapulta Segura de Colher
+Cinco palitos (um extra de reserva), alvo de estrela, bolinha de papel macio e operação adulta. Texto e checklist corrigidos de dois para três elásticos; quadro de materiais rejeitado por mostrar dois elásticos em vez dos três usados. A montagem não foi prototipada fisicamente, e a validação de segurança exige teste prático. 6 etapas sincronizadas no leitor, ficha de impressão e gerador integral; PDF individual com 7 páginas, inspeção em renderizador ainda pendente. 
