@@ -85,3 +85,6 @@ Cinco palitos (um extra de reserva), alvo de estrela, bolinha de papel macio e o
 
 ## Checkpoint 20 — Cidade de Caixas da Lume
 Seis prédios com cores e posições mantidas, cruzamento central, árvores, rio e ponte apenas depois da etapa correspondente. Texto permite símbolos nas placas (visíveis na arte) e carrinhos opcionais no lugar de tampinhas. 6 etapas sincronizadas no leitor, ficha de impressão e gerador integral; PDF individual com 8 páginas, inspeção em renderizador ainda pendente. 
+
+## Checkpoint 21 — Vulcão que Erupciona de Verdade
+Quadro de dosagem original rejeitado e substituído por três colheres de bicarbonato e uma de detergente. Mesmo vulcão, bandeja azul e personagens com proteção ocular. Texto passa a atribuir o despejo ao adulto e exigir proteção ocular; quadro de materiais não utilizado porque não mostra os óculos. Não foi feito ensaio físico. 6 etapas sincronizadas no leitor, ficha de impressão e gerador integral; PDF individual com 7 páginas, inspeção em renderizador ainda pendente. 

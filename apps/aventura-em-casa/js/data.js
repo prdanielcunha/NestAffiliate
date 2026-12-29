@@ -607,7 +607,7 @@ const ATIVIDADES_NOVAS=[
    "chuva",
    "construir"
   ],
-  "materiais": "1 garrafa plástica pequena ou copo, bandeja grande ou bacia, argila, massa de modelar ou papel machê para a montanha (ou um monte de areia/terra num quintal), 3 colheres de bicarbonato de sódio, 1 copo de vinagre, corante vermelho ou suco de beterraba, 1 colher de detergente (opcional, faz mais espuma), pano para limpar.",
+  "materiais": "1 garrafa plástica pequena ou copo, bandeja grande ou bacia, argila, massa de modelar ou papel machê para a montanha (ou um monte de areia/terra num quintal), 3 colheres de bicarbonato de sódio, 1 copo de vinagre, corante vermelho ou suco de beterraba, 1 colher de detergente (opcional, faz mais espuma), pano para limpar, óculos de proteção para quem estiver perto.",
   "materialTipo": "cozinha",
   "local": "ambos",
   "energia": "neutra",
@@ -616,8 +616,8 @@ const ATIVIDADES_NOVAS=[
   "passos": [
    "Monte a montanha: coloque a garrafa ou o copo no meio da bandeja e cubra em volta com argila, massa de modelar ou papel machê, deixando a boca da garrafa aberta no topo, como a cratera do vulcão. Se não tiver massa, encha um monte de areia ou terra ao redor do copo numa bacia ou no quintal.",
    "Prepare a lava: dentro da garrafa, coloque 3 colheres de bicarbonato de sódio, algumas gotas de corante vermelho ou um pouco de suco de beterraba e 1 colher de detergente, se tiver. Mexa com uma colher.",
-   "Faça a contagem oficial: todos afastam um passo da bandeja, a criança levanta o copo de vinagre e vocês contam juntos: “3, 2, 1... erupção!”",
-   "Despeje o vinagre de uma vez dentro da cratera e observe: a espuma colorida sobe, borbulha e escorre pela montanha como lava de verdade. Fale: “O vulcão acordou, Cientista!”",
+   "Faça a contagem oficial: todos afastam um passo da bandeja, o adulto levanta o copo de vinagre e vocês contam juntos: “3, 2, 1... erupção!”",
+   "O adulto despeja o vinagre na cratera, sem aproximar o rosto; observem: a espuma colorida sobe, borbulha e escorre pela montanha como lava de verdade. Fale: “O vulcão acordou, Cientista!”",
    "Repita a erupção: para erupcionar de novo, basta acrescentar mais bicarbonato e despejar mais vinagre. Façam até três erupções, observando se a espuma sai igual ou diferente a cada vez.",
    "Explique o que aconteceu, com estas palavras: “O bicarbonato e o vinagre, quando se encontram, fazem um gás chamado gás carbônico, o mesmo das bolhinhas do refrigerante. O gás quer sair correndo, empurra a espuma para cima e o vulcão erupciona. Vulcão de verdade faz parecido, mas com pedra derretida de verdade, por isso a gente só brinca com o de mentirinha.”"
   ],
@@ -632,7 +632,7 @@ const ATIVIDADES_NOVAS=[
    ]
   },
   "dica": "Se a erupção for fraquinha, fale: “Cientista, o vulcão está com sono. Mais bicarbonato e vinagre morno para acordar ele.” Vinagre levemente morno, aquecido por você, faz a reação mais rápida.",
-  "seguranca": "Adulto presente o tempo todo. Vinagre e bicarbonato são seguros, mas não deixar a criança beber a mistura nem esfregar os olhos com as mãos sujas; lavar as mãos no final. Bandeja embaixo sempre, longe de tomadas. Nada de fogo: este vulcão não usa fósforo nem vela.",
+  "seguranca": "Adulto presente o tempo todo. Use óculos de proteção, mantenha os rostos afastados da cratera e não deixe a criança beber a mistura nem esfregar os olhos com as mãos sujas; lavar as mãos no final. Bandeja embaixo sempre, longe de tomadas. Nada de fogo: este vulcão não usa fósforo nem vela.",
   "variacao": "Mais novos (6–7 anos): você monta a montanha e despeja o vinagre junto, mão sobre mão. Mais velhos (9–10 anos): ela mede as colheres, anota na folha imprimível quantas colheres usou em cada erupção e compara qual espumou mais.",
   "fim": "Vulcão dominado, Cientista de Vulcões. Carimbe o passaporte.",
   "imprimivel": "RELATÓRIO DO CIENTISTA DE VULCÕES\nErupção 1: colheres de bicarbonato ___  A espuma foi: [ ] fraca  [ ] média  [ ] forte\nErupção 2: colheres de bicarbonato ___  A espuma foi: [ ] fraca  [ ] média  [ ] forte\nErupção 3: colheres de bicarbonato ___  A espuma foi: [ ] fraca  [ ] média  [ ] forte\nO segredo do vulcão: bicarbonato + vinagre fazem um gás que empurra a espuma para cima.\nAssinatura do Cientista: ______________________"
@@ -1211,7 +1211,8 @@ const MISSION_DETAIL = {
       "Vinagre",
       "Corante (opcional)",
       "Detergente (opcional)",
-      "Pano"
+      "Pano",
+      "Óculos de proteção"
     ],
     5,
     "Observação de reação e formulação de hipóteses",
