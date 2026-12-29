@@ -24,3 +24,8 @@ Base preservada: 0db51411015ed85a116c144dc7e910c0ec133988. Não publicar nem com
 - Verificados 12 estados do leitor e 9 cenas narrativas únicas, sem substituir por capa. Gerador PDF integral usa o manifesto único.
 - PDF avulso assets/historias/Theo_V3_checkpoint.pdf, 10 páginas; estrutura gerada, ainda não renderizada em leitor real.
 - 20/65 trechos narrativos implementados, 26/86 partes de leitura sincronizadas. Restam 5 histórias (45 trechos/15 pausas), 20 atividades, 2 aventuras e PDF integral final. Sem publicação.
+
+## Checkpoint 03 — A sopa da Dona Rosa
+- 9 cenas narrativas, 3 pausas contextualizadas, capa separada. Nina, mãe, Dona Rosa, portão azul, janela verde, sopa, desenho, roseiras, fita e rosa consistentes. Prancha inspecionada; alturas de recorte ajustadas para linhas assimétricas.
+- 12 estados do leitor verificados; vínculo com manifesto e gerador integral. PDF avulso de 10 páginas criado; estrutura verificada, renderização real pendente.
+- 29/65 trechos narrativos e 38/86 partes sincronizadas. Restam quatro histórias, depois atividades, aventuras e PDF integral final.
