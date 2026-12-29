@@ -20,3 +20,13 @@ Execução de funções de renderização e roteiro com DOM simulado em JavaScri
 - Validar atividades fisicamente com supervisão, 5 famílias e revisão responsável de conteúdo.
 - Separar amostra pública e conteúdo adquirido; implementar autorização comercial no servidor, nunca apenas esconder componentes via frontend. O material anterior continua público conforme autorização histórica.
 - Sem merge, publicação, pagamento, checkout, preço, assinatura ou publicidade. Não declarar o produto pronto para vender.
+
+
+## V2.3 — Passaporte e kit de exploração
+- Passaporte com capa ilustrada, progresso por mundo, selos com arte, datas novas, atalhos e personalização local de apelido e idade sem iniciar aventura.
+- Home oferece retomada de atividade ou leitura parcialmente concluída; checklist de materiais atualiza o contador sem recarregar.
+- Impressão seletiva: passaporte, cartões, mapa sem respostas/roteiro, fichas de atividade e certificados conquistados. A imagem é pré-carregada antes do diálogo de impressão, com timeout.
+- Certificado previamente conquistado permanece disponível durante nova tentativa da aventura.
+- Mantém chave local e dados existentes. Não envia nome, idade ou progresso a servidor.
+- Verificação por execução JS com DOM simulado: 80 saídas de renderização (20 atividades e fichas, 7 histórias, 8 categorias, aventuras, certificados bloqueados e conquistados, passaporte vazio/preenchido, escape de nome); retomada de história e atividade verificadas. **Não é teste visual real em navegador, nem impressão física**.
+- Pendências: validar layout e impressão física em iOS/Android/desktop, revisão do PDF antigo, completar ilustrações específicas que ainda usam arte temática, sessão com famílias, e decisão sobre acesso pago. Sem merge, publicação ou alterações de checkout.
