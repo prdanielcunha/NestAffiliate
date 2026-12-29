@@ -67,3 +67,6 @@ Materiais do teste visíveis e constantes. A primeira cena demonstra o primeiro 
 
 ## Checkpoint 14 — Correio Secreto
 Mesma caixa verde-azulada, estrela dourada, papéis, quarto e personagens; entrega escondida e leitura final claramente distintas. 4 etapas sincronizadas no leitor, ficha de impressão e gerador integral; PDF individual com 6 páginas, inspeção em renderizador ainda pendente. 
+
+## Checkpoint 15 — Torre que Não Cai
+Contagem de cinco copos e pirâmide 3–2–1 com bolinha conferidas visualmente; livros, caixas e copos repetidos na torre mista. Quadro de materiais mostra exemplos (uma caixa), não a quantidade completa de caixas. 4 etapas sincronizadas no leitor, ficha de impressão e gerador integral; PDF individual com 6 páginas, inspeção em renderizador ainda pendente. 
