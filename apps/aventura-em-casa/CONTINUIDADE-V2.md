@@ -46,3 +46,10 @@ Execução de funções de renderização e roteiro com DOM simulado em JavaScri
 - A arte da etapa aparece no guia progressivo, na lista de etapas e na impressão individual de atividades. A descrição alternativa identifica a cena.
 - Regressão do teste de impressão corrigida: cartões infantis não devem conter a rota-resposta. Teste Node local passou, incluindo 90 combinações de aventura e 55 referências de arte; não representa inspeção de layout em navegador.
 - Sem alteração de texto de atividades, preços, acesso comercial, PDF ou publicação.
+
+
+## V2.6 — continuidade das passagens ilustradas
+- Nova prancha familiar: 14 cenas mapeadas, mais cinco correspondências adicionais encontradas nas pranchas anteriores. Total de 74/100 etapas em 12 atividades completas; outras oito têm 26 cenas pendentes. As sete pranchas ficam em WebP.
+- Recortes corrigidos por coordenadas reais das pranchas, com margem interna para evitar divisórias; 74 miniaturas conferidas visualmente. Capas de Arco-Íris no Copo e Caça Magnética corrigidas para cenas que correspondem às experiências reais.
+- Node: 90 combinações de aventura e 74 referências únicas de arte, limites dos recortes e capas científicas passaram. Chromium local incompleto, sem teste real em navegador nesta revisão.
+- Limite do gerador bloqueou as duas pranchas adicionais. Ver `PENDENCIAS-IMAGENS.md` para os 26 painéis exatos e duas capas a revisar. Não publicar ou declarar o trabalho visual finalizado até concluir e validar esse inventário.

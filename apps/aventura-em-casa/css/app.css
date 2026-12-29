@@ -213,3 +213,10 @@ body{background:radial-gradient(ellipse at 80% 0,#f1e4c9 0,transparent 46%),#f8f
 .illustrated-step{padding:8px 0;break-inside:avoid}
 .illustrated-step>.step-art{width:min(100%,260px);margin:6px 0 12px}
 @media print{.illustrated-step>.step-art{float:left;width:76px;margin:0 12px 5px 0}.illustrated-step::after{content:"";display:block;clear:both}.step-art-cell{border-radius:6px;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+/* Source sheets have slightly irregular gutters; true crop geometry avoids image bleeding. */
+.step-art-cell{aspect-ratio:var(--cell-ratio,1)}
+.step-art-cell img{width:var(--sheet-w)!important;height:var(--sheet-h)!important;left:var(--sheet-left);top:var(--sheet-top)}
+.exact-cover-square{position:absolute;left:50%;top:50%;width:100%;transform:translate(-50%,-50%)}
+.exact-cover-square .step-art-cell{border:0;border-radius:0}
+.exact-cover-square .step-art-cell img{border-radius:0!important;object-fit:fill!important}

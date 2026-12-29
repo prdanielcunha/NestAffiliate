@@ -27,7 +27,7 @@ const dateLabel=id=>{const d=S.progress.earnedDates[id]||S.progress[AVS[id]?.fim
 const artwork=m=>m.img||categoryArt[m.cat]||'assets/casa.webp';
 const ART_TILES={cores:[0,0],restaurante:[1,0],teatro:[2,0],ponte:[0,1],sons:[1,1],correio:[2,1],torre:[0,2],quintal:[1,2],'espetinho-frutas':[2,2]};
 const hasArt=m=>!!(m.img||ART_TILES[m.id]);
-const activityArt=(m,lazy=true)=>{const tile=ART_TILES[m.id],alt=hasArt(m)?'Ilustração de '+m.titulo:'Ilustração temática da categoria';if(!tile)return '<img src="'+artwork(m)+'" alt="'+esc(alt)+'" loading="'+(lazy?'lazy':'eager')+'">';return '<span class="atlas-art" role="img" aria-label="'+esc(alt)+'" style="--tile-x:'+tile[0]+';--tile-y:'+tile[1]+'"><span class="atlas-square"><img src="assets/atividades-ilustradas.png" alt="" loading="'+(lazy?'lazy':'eager')+'"></span></span>'};
+const activityArt=(m,lazy=true)=>{const precise=preciseCover(m,lazy);if(precise)return precise;const tile=ART_TILES[m.id],alt=hasArt(m)?'Ilustração de '+m.titulo:'Ilustração temática da categoria';if(!tile)return '<img src="'+artwork(m)+'" alt="'+esc(alt)+'" loading="'+(lazy?'lazy':'eager')+'">';return '<span class="atlas-art" role="img" aria-label="'+esc(alt)+'" style="--tile-x:'+tile[0]+';--tile-y:'+tile[1]+'"><span class="atlas-square"><img src="assets/atividades-ilustradas.png" alt="" loading="'+(lazy?'lazy':'eager')+'"></span></span>'};
 // Per-step instructional art: each entry is sheet:row:column|accurate alt text. Missing cells are deliberately omitted.
 const STEP_SHEETS={"familia-quatro":[4,4],"ciencia-quatro":[4,4],"atividades-capas":[4,2],"casa-tres":[3,5],"ciencia-tres":[3,5],"criatividade-tres":[3,5],"construcao-novas":[3,5],"ciencia-novas":[3,5],"familia-novas":[3,5]};
 const STEP_ART={
@@ -35,15 +35,15 @@ const STEP_ART={
   "casa-tres:0:0|Adulto e criança posicionando cadeiras firmes",
   "casa-tres:0:1|Adulto estendendo um lençol leve sobre as cadeiras",
   "casa-tres:0:2|Leitura junto da criança dentro do forte",
-  null
+  "familia-novas:0:0|Adulto e criança retirando o lençol do forte"
  ],
  "cores": [
   "atividades-capas:0:0|Criança procurando objetos de diferentes cores na sala",
   "casa-tres:1:2|Adulto e criança observando grupos de objetos coloridos",
-  null
+  "familia-novas:0:1|Adulto e criança procurando um bloco turquesa e uma estrela dourada"
  ],
  "restaurante": [
-  null,
+  "familia-novas:0:2|Criança escrevendo o nome do restaurante no papel com adulto",
   "casa-tres:2:0|Criança desenhando pratos no cardápio de faz de conta",
   "casa-tres:2:1|Criança servindo o cliente de faz de conta",
   "casa-tres:2:2|Cliente e pequena cozinheira comemorando"
@@ -55,54 +55,54 @@ const STEP_ART={
  ],
  "ponte": [
   "casa-tres:4:0|Adulto organizando almofadas no chão",
-  null,
+  "casa-tres:4:1|Criança atravessando a ponte com adulto ao lado",
   "casa-tres:4:2|Criança levando um ursinho pela ponte"
  ],
  "sons": [
   "criatividade-tres:0:0|Adulto balançando chaves longe do ouvido da criança",
-  null,
+  "familia-novas:1:0|Adulto comemorando os cinco acertos do pequeno detetive",
   "criatividade-tres:0:2|Criança amassando papel para o adulto adivinhar"
  ],
  "correio": [
   "criatividade-tres:1:0|Criança decorando a caixa de correio",
   "criatividade-tres:1:1|Adulto e criança escrevendo bilhetes",
-  null,
+  "familia-novas:1:1|Criança entregando o bilhete na caixa de correio",
   "criatividade-tres:1:2|Família lendo os bilhetes"
  ],
  "torre": [
   "criatividade-tres:2:0|Criança equilibrando copos em coluna",
   "criatividade-tres:2:1|Criança montando uma pirâmide de copos",
   "criatividade-tres:2:2|Adulto e criança montando torre de caixas e copos",
-  null
+  "familia-novas:1:2|Criança e adulto sorrindo enquanto copos leves caem"
  ],
  "quintal": [
   "familia-quatro:0:0|Adulto e criança com uma cesta para procurar objetos",
   "familia-quatro:0:1|Adulto acompanhando a descoberta de folhas e gravetos",
   "familia-quatro:0:2|Folhas e gravetos separados em bandeja",
-  null
+  "familia-novas:4:1|Adulto e criança devolvendo folhas e gravetos ao jardim"
  ],
  "robo": [
   "criatividade-tres:4:0|Adulto e criança com caixas de papelão",
   null,
   "criatividade-tres:4:1|Adulto segurando a cabeça de papelão para a criança enfeitar",
   null,
-  null,
-  null,
+  "familia-novas:2:0|Criança colocando tampinhas coloridas no peito do robô",
+  "familia-novas:2:1|Criança apresentando o robô terminado ao adulto",
   "criatividade-tres:4:2|Criança colocando desenho no compartimento do robô"
  ],
  "cidade-caixas": [
-  null,
+  "familia-novas:2:2|Adulto e criança desenhando duas ruas cruzadas no papel",
   "familia-quatro:1:1|Adulto e criança decorando um prédio de papelão",
   "familia-quatro:1:2|Prédios organizados nas ruas da cidade",
   "familia-quatro:1:3|Crianças brincando na cidade montada",
-  null,
-  null
+  "familia-novas:3:0|Criança apresentando sua cidade de papelão",
+  "familia-novas:3:1|Adulto iluminando a torre central com uma lanterna"
  ],
  "arcoiris-copo": [
   "ciencia-quatro:0:0|Quatro soluções coloridas e açúcar",
   "ciencia-quatro:0:1|Adulto dissolvendo açúcar nas soluções coloridas",
+  "ciencia-quatro:0:2|Adulto despejando a primeira solução roxa no copo",
   null,
-  "ciencia-quatro:0:2|Adulto despejando líquido devagar sobre uma colher",
   "ciencia-quatro:0:3|Copo com camadas de cores separadas",
   null
  ],
@@ -117,18 +117,18 @@ const STEP_ART={
  "ima": [
   "ciencia-quatro:2:0|Ímã grande e objetos para teste",
   "ciencia-quatro:2:1|Adulto testando atração de um clipe",
-  null,
+  "ciencia-tres:1:1|Objetos testados separados em dois grupos",
   null,
   "ciencia-quatro:2:2|Adulto movendo ímã por baixo de papel",
-  null
+  "ciencia-quatro:2:3|Exemplos de objetos separados após o teste de magnetismo"
  ],
  "gelo-sal": [
   "ciencia-quatro:3:0|Cubo de gelo, copo e barbante",
   "ciencia-quatro:3:1|Barbante estendido sobre cubo de gelo",
   "ciencia-quatro:3:2|Adulto polvilhando sal sobre barbante e gelo",
-  null,
+  "ciencia-tres:2:0|Adulto e criança aguardando com o barbante sobre o gelo",
   "ciencia-quatro:3:3|Adulto erguendo o cubo pelo barbante",
-  null
+  "ciencia-tres:2:2|Criança observa o cubo de gelo suspenso pelo barbante"
  ],
  "espetinho-frutas": [
   "ciencia-tres:3:0|Adulto lavando morangos com a criança",
@@ -142,17 +142,25 @@ const STEP_ART={
   "familia-quatro:3:0|Objetos escolhidos para a exposição",
   "familia-quatro:3:1|Criança organizando objetos sobre uma mesa",
   "familia-quatro:3:2|Criança preparando plaquinhas para os objetos",
-  null,
+  "familia-novas:3:2|Criança recebendo a visitante na entrada do museu",
   "familia-quatro:3:3|Criança apresentando itens do museu para a família",
-  null
+  "familia-novas:4:0|Família aplaudindo enquanto a criança devolve os objetos do museu"
  ]
 };
-function stepArt(id,i,lazy=false){
- const entry=STEP_ART[id]?.[i];if(!entry)return '';
- const [coords,alt]=entry.split('|'),[sheet,row,col]=coords.split(':'),[cols,rows]=STEP_SHEETS[sheet];
- return '<figure class="step-art"><span class="step-art-cell" style="--sheet-cols:'+cols+';--sheet-rows:'+rows+';--step-row:'+row+';--step-col:'+col+'"><img src="assets/etapas/'+sheet+'.webp" alt="'+esc(alt)+'" loading="'+(lazy?'lazy':'eager')+'" decoding="async"></span></figure>';
+// Sheet-specific grid boundaries preserve panel proportions and avoid visible gutters.
+const STEP_BOUNDS={"familia-quatro":[[0,306,625,917,1249],[0,315,629,943,1259]],"ciencia-quatro":[[0,316,632,947,1262],[0,313,603,901,1246]],"atividades-capas":[[0,384,768,1152,1536],[0,384,768]],"casa-tres":[[0,307,614,921],[0,307,614,921,1228,1536]],"ciencia-tres":[[0,307,614,921],[0,307,614,921,1228,1536]],"criatividade-tres":[[0,307,614,921],[0,307,614,921,1228,1536]],"familia-novas":[[0,316,638,971],[0,325,649,972,1296,1620]]};
+function panelArt(entry,lazy=false,decorative=false){
+ if(!entry)return '';
+ const [coords,alt]=entry.split('|'),[sheet,row,col]=coords.split(':'),grid=STEP_BOUNDS[sheet];if(!grid)return '';
+ const [xs,ys]=grid,x=xs[+col]+3,y=ys[+row]+3,w=xs[+col+1]-x-3,h=ys[+row+1]-y-3;
+ if(!(w>0&&h>0))return '';
+ const fullW=xs[xs.length-1],fullH=ys[ys.length-1];
+ const style='--cell-ratio:'+w+'/'+h+';--sheet-w:'+100*fullW/w+'%;--sheet-h:'+100*fullH/h+'%;--sheet-left:'+(-100*x/w)+'%;--sheet-top:'+(-100*y/h)+'%';
+ return '<span class="step-art-cell" style="'+style+'"><img src="assets/etapas/'+sheet+'.webp" alt="'+(decorative?'':esc(alt))+'" loading="'+(lazy?'lazy':'eager')+'" decoding="async"></span>';
 }
-
+function stepArt(id,i,lazy=false){const entry=STEP_ART[id]?.[i];return entry?'<figure class="step-art">'+panelArt(entry,lazy)+'</figure>':'';}
+const EXACT_COVER={"arcoiris-copo":4,"ima":0};
+function preciseCover(m,lazy){const i=EXACT_COVER[m.id];if(i===undefined)return '';return '<span class="atlas-art exact-cover" role="img" aria-label="'+esc('Ilustração de '+m.titulo)+'"><span class="exact-cover-square">'+panelArt(STEP_ART[m.id][i],lazy,true)+'</span></span>';}
 const achievementVisual=id=>AVS[id]?'<img src="'+AVS[id].img+'" alt="" loading="eager">':activityArt(missao(id),false);
 const resumeExperience=()=>{const r=S.progress.lastExperience;if(!r)return null;if(r.type==='mission'){const m=missao(r.id);return m&&!feita(m.id)?{href:'#/missao/'+m.id,title:m.titulo,img:artwork(m),missionId:m.id,label:'Etapa '+((S.progress.missionSteps[m.id]||0)+1)+' de '+m.passos.length}:null}
 if(r.type==='story'){const h=HISTORIAS.find(x=>x.id===r.id);return h&&!S.progress.storiesRead.includes(h.id)?{href:'#/historia/'+h.id,title:h.titulo,img:h.img,label:'Parte '+((S.progress.storyPositions[h.id]||0)+1)+' de '+h.partes.length}:null}return null};
