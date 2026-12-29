@@ -58,3 +58,6 @@ Mesma menina, mãe, mesa, cardápio e utensílios. Cardápio ilustrado, refeiç�
 
 ## Checkpoint 11 — Teatro de Sombras
 Continuidade da lanterna, sala, personagens e troca de papéis verificada; sombras estilizadas para representar os personagens, não um diagrama óptico. Quadro 4 rejeitado como capa por mostrar sombras com as mãos abaixadas; selecionado o quadro 2. 3 etapas sincronizadas no leitor, ficha de impressão e gerador integral; PDF individual com 4 páginas, inspeção em renderizador ainda pendente. 
+
+## Checkpoint 12 — Ponte de Almofadas
+Cinco almofadas iniciais; retirada da mesma almofada vermelha; quatro restantes mantidas e ursinho na etapa final. Ambiente e personagens constantes. 3 etapas sincronizadas no leitor, ficha de impressão e gerador integral; PDF individual com 4 páginas, inspeção em renderizador ainda pendente. 
