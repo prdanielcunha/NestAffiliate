@@ -1,7 +1,7 @@
 const vm=require('vm'),fs=require('fs'),assert=require('node:assert/strict');
 const fake={querySelector:()=>null,querySelectorAll:()=>[],addEventListener:()=>{}};
 const c=vm.createContext({document:fake,window:{addEventListener(){}},localStorage:{getItem(){return null},setItem(){}},location:{hash:''},console});
-vm.runInContext(fs.readFileSync(__dirname+'/../js/data.js','utf8')+'\n'+fs.readFileSync(__dirname+'/../js/app.js','utf8').replace(/\nrender\(\);\s*$/,'')+';globalThis.api={makePlan,viewInicio,viewAgora,viewAventura,preparoHTML,adventureClues,viewMissao,viewHistoria,viewExplorar,quickResults,S,pistas,rotaTexto,LOCAIS,AVS,TODAS,HISTORIAS,MISSION_DETAIL,viewCertificado,STEP_ART,STEP_SHEETS,STEP_BOUNDS,STEP_ROW_X,stepArt,missionPrint,activityArt};',c);
+vm.runInContext(fs.readFileSync(__dirname+'/../js/data.js','utf8')+'\n'+fs.readFileSync(__dirname+'/../js/app.js','utf8').replace(/\nrender\(\);\s*$/,'')+';globalThis.api={makePlan,viewInicio,viewAgora,viewAventura,preparoHTML,adventureClues,viewMissao,viewHistoria,storyVisual,storyScene,viewExplorar,quickResults,S,pistas,rotaTexto,LOCAIS,AVS,TODAS,HISTORIAS,MISSION_DETAIL,viewCertificado,STEP_ART,STEP_SHEETS,STEP_BOUNDS,STEP_ROW_X,stepArt,missionPrint,activityArt};',c);
 const a=c.api;
 for(const id of ['aventura','aventura2'])for(const age of [6,7,8,9,10])for(const mins of [20,45,60])for(const hides of [[],['Sofá'],a.LOCAIS.map(x=>x[0])]){
 const plan=a.makePlan(id,{age,minutes:mins,hideouts:hides,materials:[]});assert.equal(plan.pistas.length,mins===20?3:mins===45?6:8);assert(plan.hideouts.every(x=>hides.includes(x)));assert.equal(new Set(plan.pistas.map(x=>x.titulo)).size,plan.pistas.length);assert.match(plan.rota,/Tesouro com o adulto/);assert(plan.pistas.every(p=>p.texto&&p.resposta&&p.dicas.length));
@@ -36,3 +36,5 @@ console.log('PASS: precise image bounds and accurate science covers.');
 assert.equal(a.TODAS.reduce((sum,m)=>sum+m.passos.length,0),100);
 assert.equal(Object.keys(a.STEP_SHEETS).length,10);
 console.log('PASS: all 20 activities, all 100 active steps, distinct panels, and print artwork references; zero missing.');
+
+const lumeBook=a.HISTORIAS.find(h=>h.id==='lume');const narrative=new Set();for(let i=0;i<lumeBook.partes.length;i++){const q=a.storyScene('lume',i);assert(q.alt&&q.w>0&&q.h>0);if(typeof lumeBook.partes[i]==='string'){assert(!narrative.has(q.number));narrative.add(q.number)}else assert.equal(q.number,a.storyScene('lume',i-1).number);assert.match(a.storyVisual(lumeBook,i),new RegExp('data-story-scene="'+q.number+'"'));}assert.equal(narrative.size,11);assert.equal(a.storyScene('lume','cover').number,11);console.log('PASS: Lume 11 narrative scenes, 3 contextual pauses, distinct cover.');

@@ -21,21 +21,27 @@ const ATALHOS=[
 const HISTORIA_LUME={
  titulo:'A noite em que a Estrela Lume pediu abrigo',
  partes:[
-  'Era uma noite de vento forte. Lume, a irmã mais nova da Estrela Perdida, desceu do céu para ver de perto as luzes da cidade.',
-  'Mas o vento soprou suas pontinhas, empurrou Lume para longe e uma nuvem escura fechou o caminho de volta. Lume tremia. Estrela também sente frio. Estrela também sente medo.',
-  'Então viu uma luzinha quente saindo de um forte de lençóis e almofadas, e bateu na entrada com a pontinha: toc, toc.',
-  {pausa:'Pergunte: “Quem você acha que está batendo no nosso forte?” Deixe a criança responder.'},
-  '— Sou a Lume — disse a estrelinha, com a voz bem baixinha. — Posso ficar aqui até o vento passar?',
-  'O explorador abriu a entrada do forte e fez lugar na almofada mais macia. Lume entrou, mas ficou de cabeça baixa.',
-  '— Estrela de verdade devia brilhar sozinha — ela sussurrou. — Tenho vergonha de pedir ajuda.',
-  'O explorador respondeu a frase mais importante da noite:',
-  {pausa:'Leia devagar e peça para repetir com você: “Aqui dentro, ninguém precisa ser corajoso sozinho.”'},
-  'Nessa hora, o vento sacudiu os lençóis: vuuu! Lume se encolheu. O explorador segurou a lanterna bem firme e contou até dez, devagar, junto com ela.',
-  {pausa:'Conte de 1 a 10 com a criança, bem devagar.'},
-  'A cada número, o medo de Lume ficou um pouquinho menor. Não porque o vento parou, mas porque ela não estava sozinha.',
-  'Quando o vento cansou, a nuvem se abriu e o caminho do céu apareceu de novo. Lume subiu, parou na entrada do forte e deixou uma faísca dourada sobre a almofada. — É para você lembrar — disse ela. — Forte de verdade não é o que ninguém derruba. É o lugar onde a gente pode ter medo e, mesmo assim, ficar.',
-  'Naquela noite, o explorador olhou para o céu antes de dormir. A estrela mais brilhante piscou duas vezes: toc, toc. Era a Lume, dizendo obrigado.'
- ]
+  "Era uma noite de vento forte. Lume, a irmã mais nova da Estrela Perdida, desceu do céu para ver de perto as luzes da cidade.",
+  "Mas o vento soprou suas pontinhas, empurrou Lume para longe e uma nuvem escura fechou o caminho de volta. Lume tremia. Estrela também sente frio. Estrela também sente medo.",
+  "Então viu uma luzinha quente saindo de um forte de lençóis e almofadas, e bateu na entrada com a pontinha: toc, toc.",
+  {
+    "pausa": "Pergunte: “Quem você acha que está batendo no nosso forte?” Deixe a criança responder."
+  },
+  "— Sou a Lume — disse a estrelinha, com a voz bem baixinha. — Posso ficar aqui até o vento passar?",
+  "A exploradora abriu a entrada do forte e fez lugar na almofada mais macia. Lume entrou, mas ficou de cabeça baixa.",
+  "— Estrela de verdade devia brilhar sozinha — ela sussurrou. — Tenho vergonha de pedir ajuda.",
+  "A exploradora respondeu a frase mais importante da noite:",
+  {
+    "pausa": "Leia devagar e peça para repetir com você: “Aqui dentro, ninguém precisa ser corajoso sozinho.”"
+  },
+  "Nessa hora, o vento sacudiu os lençóis: vuuu! Lume se encolheu. A exploradora segurou a lanterna bem firme e contou até dez, devagar, junto com ela.",
+  {
+    "pausa": "Conte de 1 a 10 com a criança, bem devagar."
+  },
+  "A cada número, o medo de Lume ficou um pouquinho menor. Não porque o vento parou, mas porque ela não estava sozinha.",
+  "Quando o vento cansou, a nuvem se abriu e o caminho do céu apareceu de novo. Lume subiu, parou na entrada do forte e deixou uma faísca dourada sobre a almofada. — É para você lembrar — disse ela. — Forte de verdade não é o que ninguém derruba. É o lugar onde a gente pode ter medo e, mesmo assim, ficar.",
+  "Naquela noite, a exploradora olhou para o céu antes de dormir. A estrela mais brilhante piscou duas vezes: toc, toc. Era a Lume, dizendo obrigado."
+]
 };
 const AVENTURA={
  titulo:'A Chave da Estrela Perdida',
@@ -1325,3 +1331,57 @@ launch.passos[4]='Façam até cinco tentativas com o adulto operando e a crianç
 launch.variacao='Se a montagem não estiver firme, substituam por lançar bolinhas de papel diretamente com a mão para uma caixa próxima. Sem elásticos ou peças soltas.';
 launch.dica='Se a montagem falhar, não force o elástico. Desmonte com o adulto e use a versão manual.';
 launch.passos[5]='Explique: quando uma peça flexível se deforma e retorna, ela pode mover um objeto leve. A criança compara com o lançamento manual.';
+
+// Canonical visual storyboard shared by the reader and PDF. Pause panels reuse the preceding narrative only.
+const STORY_VISUALS={
+  "lume": {
+    "src": "assets/historias/lume-cenas-v3.png",
+    "width": 1448,
+    "height": 1086,
+    "x": [
+      0,
+      362,
+      724,
+      1086,
+      1448
+    ],
+    "y": [
+      0,
+      361,
+      723,
+      1086
+    ],
+    "cover": 11,
+    "partMap": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4,
+      5,
+      6,
+      6,
+      7,
+      7,
+      8,
+      9,
+      10
+    ],
+    "alt": [
+      "Lume desce do céu noturno sobre a cidade iluminada",
+      "Lume treme de medo no vento sob nuvens escuras",
+      "Lume bate com a pontinha na entrada do forte de lençol verde-azulado",
+      "Lume pede abrigo e a menina olha pela abertura do forte",
+      "A menina abre a entrada e oferece uma almofada a Lume",
+      "Lume está envergonhada e a menina escuta com carinho",
+      "A menina conversa com Lume e a tranquiliza",
+      "O vento sacode o forte; a menina segura a lanterna e conta com Lume",
+      "Lume e a menina ficam juntas, mais calmas, apesar do vento",
+      "Lume volta ao céu e deixa uma faísca dourada na almofada",
+      "A menina observa Lume piscando da janela do quarto",
+      "Lume e a menina exploradora juntas no forte"
+    ]
+  }
+};
+function storyScene(id,index){const book=STORY_VISUALS[id];if(!book)return null;const n=index==='cover'?book.cover:book.partMap[index];if(!Number.isInteger(n))throw new Error('Cena ausente: '+id+' '+index);const c=n%4,r=Math.floor(n/4),x=book.x[c]+3,y=book.y[r]+3,w=book.x[c+1]-x-3,h=book.y[r+1]-y-3;return {src:book.src,fullW:book.width,fullH:book.height,x,y,w,h,number:n,alt:book.alt[n]};}

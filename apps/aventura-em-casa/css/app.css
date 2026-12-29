@@ -220,3 +220,6 @@ body{background:radial-gradient(ellipse at 80% 0,#f1e4c9 0,transparent 46%),#f8f
 .exact-cover-square{position:absolute;left:50%;top:50%;width:100%;transform:translate(-50%,-50%)}
 .exact-cover-square .step-art-cell{border:0;border-radius:0}
 .exact-cover-square .step-art-cell img{border-radius:0!important;object-fit:fill!important}
+
+/* V3: each narrative panel is shown in full, without cropping the atlas or hiding the text. */
+.story-hero{max-width:640px;margin-inline:auto}.story-hero .story-scene{border:0;border-radius:24px}.story-hero .story-scene img,.mission-card .story-scene img{aspect-ratio:auto!important;object-fit:fill!important}.mission-card>.story-scene{width:100%;border:0;border-radius:0}.experience-resume .story-scene{width:76px;flex:0 0 76px;border-radius:12px}.story .pause{line-height:1.55}
