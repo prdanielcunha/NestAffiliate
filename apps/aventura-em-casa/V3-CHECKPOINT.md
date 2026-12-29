@@ -55,3 +55,6 @@ Mesma mãe, menina, roupas e sala; conferidos quatro grupos de exatamente três 
 
 ## Checkpoint 10 — Restaurante Maluco
 Mesma menina, mãe, mesa, cardápio e utensílios. Cardápio ilustrado, refeição de faz de conta e pagamento por elogio e abraço. 4 etapas sincronizadas no leitor, ficha de impressão e gerador integral; PDF individual com 6 páginas, inspeção em renderizador ainda pendente. 
+
+## Checkpoint 11 — Teatro de Sombras
+Continuidade da lanterna, sala, personagens e troca de papéis verificada; sombras estilizadas para representar os personagens, não um diagrama óptico. Quadro 4 rejeitado como capa por mostrar sombras com as mãos abaixadas; selecionado o quadro 2. 3 etapas sincronizadas no leitor, ficha de impressão e gerador integral; PDF individual com 4 páginas, inspeção em renderizador ainda pendente. 
