@@ -64,3 +64,6 @@ Cinco almofadas iniciais; retirada da mesma almofada vermelha; quatro restantes 
 
 ## Checkpoint 13 — Detetive dos Sons
 Materiais do teste visíveis e constantes. A primeira cena demonstra o primeiro dos cinco sons; as demais ações desse trecho continuam orientadas pelo texto. Troca de papéis e distintivo ilustrados. 3 etapas sincronizadas no leitor, ficha de impressão e gerador integral; PDF individual com 4 páginas, inspeção em renderizador ainda pendente. 
+
+## Checkpoint 14 — Correio Secreto
+Mesma caixa verde-azulada, estrela dourada, papéis, quarto e personagens; entrega escondida e leitura final claramente distintas. 4 etapas sincronizadas no leitor, ficha de impressão e gerador integral; PDF individual com 6 páginas, inspeção em renderizador ainda pendente. 
