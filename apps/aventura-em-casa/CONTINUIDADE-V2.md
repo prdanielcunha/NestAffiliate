@@ -59,3 +59,7 @@ Execução de funções de renderização e roteiro com DOM simulado em JavaScri
 - Integrados 9 novos painéis conferidos visualmente: Braço Robótico (7 etapas) e Robô de Caixa (etapas 2 e 4).
 - Capa do Braço Robótico renovada com a mão de papelão realista, cinco fios e anéis, no lugar da máquina articulada anterior (preservada como arquivo). Mantidas todas as 74 imagens anteriores.
 - Cobertura: 83/100 etapas; 17 pendentes. Sem publicação ou mudança de conteúdo.
+
+
+## V2.8 — catapulta e ciência
+- Nove novas cenas: catapulta (seis etapas), densidade (duas) e planta colorida (uma). As ilustrações foram conferidas individualmente, com recortes por linha para divisórias assimétricas. Capa da catapulta substituída por cena da colher real sobre o bloco de palitos, com adulto operando. 92/100 etapas ilustradas; oito faltam.

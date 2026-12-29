@@ -1,7 +1,7 @@
 const vm=require('vm'),fs=require('fs'),assert=require('node:assert/strict');
 const fake={querySelector:()=>null,querySelectorAll:()=>[],addEventListener:()=>{}};
 const c=vm.createContext({document:fake,window:{addEventListener(){}},localStorage:{getItem(){return null},setItem(){}},location:{hash:''},console});
-vm.runInContext(fs.readFileSync(__dirname+'/../js/data.js','utf8')+'\n'+fs.readFileSync(__dirname+'/../js/app.js','utf8').replace(/\nrender\(\);\s*$/,'')+';globalThis.api={makePlan,viewInicio,viewAgora,viewAventura,preparoHTML,adventureClues,viewMissao,viewHistoria,viewExplorar,quickResults,S,pistas,rotaTexto,LOCAIS,AVS,TODAS,HISTORIAS,MISSION_DETAIL,viewCertificado,STEP_ART,STEP_SHEETS,STEP_BOUNDS,stepArt,missionPrint,activityArt};',c);
+vm.runInContext(fs.readFileSync(__dirname+'/../js/data.js','utf8')+'\n'+fs.readFileSync(__dirname+'/../js/app.js','utf8').replace(/\nrender\(\);\s*$/,'')+';globalThis.api={makePlan,viewInicio,viewAgora,viewAventura,preparoHTML,adventureClues,viewMissao,viewHistoria,viewExplorar,quickResults,S,pistas,rotaTexto,LOCAIS,AVS,TODAS,HISTORIAS,MISSION_DETAIL,viewCertificado,STEP_ART,STEP_SHEETS,STEP_BOUNDS,STEP_ROW_X,stepArt,missionPrint,activityArt};',c);
 const a=c.api;
 for(const id of ['aventura','aventura2'])for(const age of [6,7,8,9,10])for(const mins of [20,45,60])for(const hides of [[],['Sofá'],a.LOCAIS.map(x=>x[0])]){
 const plan=a.makePlan(id,{age,minutes:mins,hideouts:hides,materials:[]});assert.equal(plan.pistas.length,mins===20?3:mins===45?6:8);assert(plan.hideouts.every(x=>hides.includes(x)));assert.equal(new Set(plan.pistas.map(x=>x.titulo)).size,plan.pistas.length);assert.match(plan.rota,/Tesouro com o adulto/);assert(plan.pistas.every(p=>p.texto&&p.resposta&&p.dicas.length));
@@ -28,7 +28,7 @@ const used=new Set();
 for(const m of a.TODAS){const entries=a.STEP_ART[m.id]||[];assert(entries.length<=m.passos.length);for(let i=0;i<m.passos.length;i++){const entry=entries[i],art=a.stepArt(m.id,i);if(!entry){assert.equal(art,'');continue;}const [coordinates,alt]=entry.split('|'),[sheet,row,col]=coordinates.split(':'),[cols,rows]=a.STEP_SHEETS[sheet];assert(alt&&+row>=0&&+row<rows&&+col>=0&&+col<cols);assert.match(art,/assets\/etapas\//);assert(art.includes(sheet+'.webp'));assert(art.includes('alt="'));assert(a.missionPrint(m.id).includes(sheet+'.webp'));used.add(coordinates);}}
 console.log('PASS: '+used.size+' unique instructional panels mapped and validated; missing scenes never show a substitute.');
 
-assert.equal(used.size,83,'expected current verified art coverage');
-for(const coord of used){const [sheet,row,col]=coord.split(':'),[xs,ys]=a.STEP_BOUNDS[sheet];assert(xs[+col+1]-xs[+col]>6&&ys[+row+1]-ys[+row]>6,'panel bounds');}
-for(const id of ["arcoiris-copo","ima","braco-robotico"])assert.match(a.activityArt(a.TODAS.find(m=>m.id===id)),/exact-cover/);
+assert.equal(used.size,92,'expected current verified art coverage');
+for(const coord of used){const [sheet,row,col]=coord.split(':'),[defaultX,ys]=a.STEP_BOUNDS[sheet],xs=a.STEP_ROW_X[sheet]?.[+row]||defaultX;assert(xs[+col+1]-xs[+col]>6&&ys[+row+1]-ys[+row]>6,'panel bounds');}
+for(const id of ["arcoiris-copo","ima","braco-robotico","catapulta"])assert.match(a.activityArt(a.TODAS.find(m=>m.id===id)),/exact-cover/);
 console.log('PASS: precise image bounds and accurate science covers.');

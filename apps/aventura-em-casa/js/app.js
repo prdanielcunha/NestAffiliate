@@ -29,7 +29,7 @@ const ART_TILES={cores:[0,0],restaurante:[1,0],teatro:[2,0],ponte:[0,1],sons:[1,
 const hasArt=m=>!!(m.img||ART_TILES[m.id]);
 const activityArt=(m,lazy=true)=>{const precise=preciseCover(m,lazy);if(precise)return precise;const tile=ART_TILES[m.id],alt=hasArt(m)?'Ilustração de '+m.titulo:'Ilustração temática da categoria';if(!tile)return '<img src="'+artwork(m)+'" alt="'+esc(alt)+'" loading="'+(lazy?'lazy':'eager')+'">';return '<span class="atlas-art" role="img" aria-label="'+esc(alt)+'" style="--tile-x:'+tile[0]+';--tile-y:'+tile[1]+'"><span class="atlas-square"><img src="assets/atividades-ilustradas.png" alt="" loading="'+(lazy?'lazy':'eager')+'"></span></span>'};
 // Per-step instructional art: each entry is sheet:row:column|accurate alt text. Missing cells are deliberately omitted.
-const STEP_SHEETS={"familia-quatro":[4,4],"ciencia-quatro":[4,4],"atividades-capas":[4,2],"casa-tres":[3,5],"ciencia-tres":[3,5],"criatividade-tres":[3,5],"construcao-novas":[3,5],"ciencia-novas":[3,5],"familia-novas":[3,5],"engenharia-etapas":[3,3]};
+const STEP_SHEETS={"familia-quatro":[4,4],"ciencia-quatro":[4,4],"atividades-capas":[4,2],"casa-tres":[3,5],"ciencia-tres":[3,5],"criatividade-tres":[3,5],"construcao-novas":[3,5],"ciencia-novas":[3,5],"familia-novas":[3,5],"engenharia-etapas":[3,3],"construcao-ciencia-etapas":[3,3]};
 const STEP_ART={
  "forte": [
   "casa-tres:0:0|Adulto e criança posicionando cadeiras firmes",
@@ -102,15 +102,15 @@ const STEP_ART={
   "ciencia-quatro:0:0|Quatro soluções coloridas e açúcar",
   "ciencia-quatro:0:1|Adulto dissolvendo açúcar nas soluções coloridas",
   "ciencia-quatro:0:2|Adulto despejando a primeira solução roxa no copo",
-  null,
+  "construcao-ciencia-etapas:2:0|Adulto despeja a segunda solução alaranjada sobre uma colher acima da camada roxa",
   "ciencia-quatro:0:3|Copo com camadas de cores separadas",
-  null
+  "construcao-ciencia-etapas:2:1|Dois copos comparando camadas separadas e soluções que começam a se misturar"
  ],
  "planta-colorida": [
   "ciencia-quatro:1:0|Flor, talo de aipo e tesoura para uso do adulto",
   "ciencia-quatro:1:1|Copo transparente com água colorida",
   "ciencia-quatro:1:2|Talo de aipo em água colorida",
-  null,
+  "construcao-ciencia-etapas:2:2|Criança desenhando sua previsão para a folha de aipo ao lado do adulto",
   "ciencia-tres:0:2|Adulto e criança observando folhas coloridas e registrando o resultado",
   "ciencia-quatro:1:3|Corte do talo mostrando os canais coloridos"
  ],
@@ -154,21 +154,30 @@ const STEP_ART={
   "engenharia-etapas:1:1|Criança puxando os barbantes para dobrar os dedos de papelão",
   "engenharia-etapas:1:2|Garra de papelão recolhendo uma bola de papel macio",
   "engenharia-etapas:2:0|Adulto e criança comparam a mão de papelão à mão humana aberta"
+ ],
+ "catapulta": [
+  "construcao-ciencia-etapas:0:0|Adulto prendendo a pilha de cinco palitos com elásticos",
+  "construcao-ciencia-etapas:0:1|Colher presa ao bloco de palitos com a parte funda na frente",
+  "construcao-ciencia-etapas:0:2|Adulto verificando a catapulta com bola de papel e criança afastada",
+  "construcao-ciencia-etapas:1:0|Catapulta de colher e tigela com estrela separadas na mesa",
+  "construcao-ciencia-etapas:1:1|Adulto lançando papel macio para o alvo e criança registrando os pontos",
+  "construcao-ciencia-etapas:1:2|Adulto demonstra o lançamento manual de uma bola de papel"
  ]
 };
 // Sheet-specific grid boundaries preserve panel proportions and avoid visible gutters.
-const STEP_BOUNDS={"familia-quatro":[[0,306,625,917,1249],[0,315,629,943,1259]],"ciencia-quatro":[[0,316,632,947,1262],[0,313,603,901,1246]],"atividades-capas":[[0,384,768,1152,1536],[0,384,768]],"casa-tres":[[0,307,614,921],[0,307,614,921,1228,1536]],"ciencia-tres":[[0,307,614,921],[0,307,614,921,1228,1536]],"criatividade-tres":[[0,307,614,921],[0,307,614,921,1228,1536]],"familia-novas":[[0,316,638,971],[0,325,649,972,1296,1620]],"engenharia-etapas":[[0,420,840,1260],[0,416,818,1248]]};
+const STEP_BOUNDS={"familia-quatro":[[0,306,625,917,1249],[0,315,629,943,1259]],"ciencia-quatro":[[0,316,632,947,1262],[0,313,603,901,1246]],"atividades-capas":[[0,384,768,1152,1536],[0,384,768]],"casa-tres":[[0,307,614,921],[0,307,614,921,1228,1536]],"ciencia-tres":[[0,307,614,921],[0,307,614,921,1228,1536]],"criatividade-tres":[[0,307,614,921],[0,307,614,921,1228,1536]],"familia-novas":[[0,316,638,971],[0,325,649,972,1296,1620]],"engenharia-etapas":[[0,420,840,1260],[0,416,818,1248]],"construcao-ciencia-etapas":[[0,392,810,1249],[0,420,778,1259]]};
+const STEP_ROW_X={"construcao-ciencia-etapas":[[0,391,783,1249],[0,391,810,1249],[0,392,810,1249]]};
 function panelArt(entry,lazy=false,decorative=false){
  if(!entry)return '';
  const [coords,alt]=entry.split('|'),[sheet,row,col]=coords.split(':'),grid=STEP_BOUNDS[sheet];if(!grid)return '';
- const [xs,ys]=grid,x=xs[+col]+3,y=ys[+row]+3,w=xs[+col+1]-x-3,h=ys[+row+1]-y-3;
+ const [defaultX,ys]=grid,xs=STEP_ROW_X[sheet]?.[+row]||defaultX,x=xs[+col]+3,y=ys[+row]+3,w=xs[+col+1]-x-3,h=ys[+row+1]-y-3;
  if(!(w>0&&h>0))return '';
  const fullW=xs[xs.length-1],fullH=ys[ys.length-1];
  const style='--cell-ratio:'+w+'/'+h+';--sheet-w:'+100*fullW/w+'%;--sheet-h:'+100*fullH/h+'%;--sheet-left:'+(-100*x/w)+'%;--sheet-top:'+(-100*y/h)+'%';
  return '<span class="step-art-cell" style="'+style+'"><img src="assets/etapas/'+sheet+'.webp" alt="'+(decorative?'':esc(alt))+'" loading="'+(lazy?'lazy':'eager')+'" decoding="async"></span>';
 }
 function stepArt(id,i,lazy=false){const entry=STEP_ART[id]?.[i];return entry?'<figure class="step-art">'+panelArt(entry,lazy)+'</figure>':'';}
-const EXACT_COVER={"arcoiris-copo":4,"ima":0,"braco-robotico":4};
+const EXACT_COVER={"arcoiris-copo":4,"ima":0,"braco-robotico":4,"catapulta":2};
 function preciseCover(m,lazy){const i=EXACT_COVER[m.id];if(i===undefined)return '';return '<span class="atlas-art exact-cover" role="img" aria-label="'+esc('Ilustração de '+m.titulo)+'"><span class="exact-cover-square">'+panelArt(STEP_ART[m.id][i],lazy,true)+'</span></span>';}
 const achievementVisual=id=>AVS[id]?'<img src="'+AVS[id].img+'" alt="" loading="eager">':activityArt(missao(id),false);
 const resumeExperience=()=>{const r=S.progress.lastExperience;if(!r)return null;if(r.type==='mission'){const m=missao(r.id);return m&&!feita(m.id)?{href:'#/missao/'+m.id,title:m.titulo,img:artwork(m),missionId:m.id,label:'Etapa '+((S.progress.missionSteps[m.id]||0)+1)+' de '+m.passos.length}:null}
