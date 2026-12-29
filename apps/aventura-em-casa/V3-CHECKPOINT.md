@@ -73,3 +73,6 @@ Contagem de cinco copos e pirâmide 3–2–1 com bolinha conferidas visualmente
 
 ## Checkpoint 16 — Tesouro do Quintal
 Texto corrigido para não coletar itens de observação, incluir papel e lápis e devolver as folhas. Cesta, duas folhas, árvore, personagens e desenhos correspondem à narrativa; enquadramento final não mostra o adulto, que continua acompanhando conforme instrução. 4 etapas sincronizadas no leitor, ficha de impressão e gerador integral; PDF individual com 6 páginas, inspeção em renderizador ainda pendente. 
+
+## Checkpoint 17 — Robô de Caixa que Guarda Tesouros
+As sete fases de construção foram conferidas: corpo, porta, cabeça, dois braços, três botões, missão e três tesouros. O mesmo robô evolui sem antecipar peças, com estrela, portinha, olhos, proporções e cores constantes. 7 etapas sincronizadas no leitor, ficha de impressão e gerador integral; PDF individual com 9 páginas, inspeção em renderizador ainda pendente. 
