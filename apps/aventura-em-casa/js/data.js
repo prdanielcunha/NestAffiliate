@@ -745,7 +745,7 @@ const ATIVIDADES_NOVAS=[
    "chuva",
    "energia"
   ],
-  "materiais": "1 ímã de geladeira forte ou ímã de quadro, objetos seguros da casa da lista pronta abaixo, 1 folha de papel, 1 clipe de papel, 1 barbante fino.",
+  "materiais": "1 ímã grande com alça ou de quadro, sob controle do adulto, objetos seguros da casa da lista pronta abaixo, 1 folha de papel, 1 clipe de papel, 1 barbante fino, fita adesiva e, se tiver, uma bússola.",
   "materialTipo": "casa",
   "local": "dentro",
   "energia": "neutra",
@@ -757,7 +757,7 @@ const ATIVIDADES_NOVAS=[
    "Descubram o padrão juntos: olhem os dois grupos e pergunte a pergunta pronta: “O que os objetos que grudaram têm em comum?” Resposta pronta para revelar depois: muitos contêm ferro ou certos tipos de aço; nem todo metal é atraído.",
    "Faça o clipe flutuar: amarre o clipe num barbante, prenda a outra ponta do barbante na mesa com fita e aproxime o ímã por cima do clipe, sem encostar. O clipe levanta e fica flutuando no ar, preso pela força invisível. Afaste o ímã devagar e veja o clipe descer.",
    "Teste através do papel: coloque o clipe sobre a folha de papel e mova o ímã por baixo da folha. O clipe anda sozinho sobre o papel, seguindo o ímã escondido. Fale: “A força do ímã atravessa o papel, Explorador!”",
-   "Explique o que aconteceu, com estas palavras: “O ímã tem uma força invisível chamada magnetismo. Essa força atrai alguns materiais, como ferro e certos tipos de aço. Nem toda colher de metal será atraída. Madeira, plástico, papel e borracha ele ignora. É essa mesma força que faz a agulha da bússola apontar sempre para o mesmo lado.”"
+   "Explique o que aconteceu, com estas palavras: “O ímã tem uma força invisível chamada magnetismo. Essa força atrai alguns materiais, como ferro e certos tipos de aço. Nem toda colher de metal será atraída. Madeira, plástico, papel e borracha ele ignora. A agulha da bússola também é magnética: perto de um ímã ela pode mudar de direção; longe de ímãs, ela indica aproximadamente a direção norte-sul.”"
   ],
   "extra": {
    "tipo": "lista",
@@ -776,7 +776,7 @@ const ATIVIDADES_NOVAS=[
    ]
   },
   "dica": "Se a criança achar que o ímã está quebrado porque não grudou em algo, fale: “Explorador, ímã não gruda em tudo: ele atrai alguns materiais, como ferro e certos tipos de aço. Vamos testar mais um.”",
-  "seguranca": "Mantenha ímãs e peças pequenas sob controle do adulto, longe de irmãos menores. Ímã longe de celular, cartão de banco, computador e relógio. Nada de ímã na boca: ímãs pequenos são perigosos se engolidos, por isso use um ímã grande de geladeira e guarde depois. Tesoura só fechada e segurada pelo adulto durante o teste.",
+  "seguranca": "Mantenha ímãs e peças pequenas sob controle do adulto, longe de irmãos menores. Ímã longe de celular, cartão de banco, computador e relógio. Nada de ímã na boca: ímãs pequenos são perigosos se engolidos, por isso use apenas um ímã grande, sob controle do adulto, e guarde depois. Tesoura só fechada e segurada pelo adulto durante o teste.",
   "variacao": "Mais novos (6–7 anos): só o teste de gruda ou não gruda, com objetos grandes e seguros. Mais velhos (9–10 anos): ela anota as previsões na folha imprimível antes de testar e conta quantas acertou, além de fazer o clipe flutuar.",
   "fim": "Segredo do ímã desvendado, Explorador Magnético. Carimbe o passaporte.",
   "imprimivel": "FOLHA DO EXPLORADOR MAGNÉTICO\nObjeto | Minha previsão: gruda ou não gruda | Resultado\nClipe de papel | __________ | __________\nColher de metal | __________ | __________\nColher de plástico | __________ | __________\nLápis de madeira | __________ | __________\nTampinha de metal | __________ | __________\nMoeda | __________ | __________\nO segredo: ímãs atraem certos materiais, como ferro e alguns tipos de aço.\nAssinatura do Explorador Magnético: ______________________"
@@ -1250,11 +1250,13 @@ const MISSION_DETAIL = {
   ],
   "ima": [
     [
-      "Ímã grande de geladeira",
+      "Ímã grande com alça ou de quadro (adulto)",
       "Objetos seguros da lista",
       "Papel",
       "Clipe grande (adulto)",
-      "Barbante"
+      "Barbante",
+      "Fita adesiva",
+      "Bússola (opcional)"
     ],
     3,
     "Classificação de materiais e hipóteses",

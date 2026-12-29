@@ -94,3 +94,6 @@ Segunda versão corrigiu o fluxo para atingir a colher e cor do frasco. Quatro c
 
 ## Checkpoint 23 — A Planta que Bebe Água Colorida
 Mesmo cravo, copo, corante azul e personagens durante as seis etapas. Comparação de 1 h, 3 h e 24 h com evolução gradual; texto esclarece que resultado e tempo variam, e que ausência de mudança também deve ser registrada. 6 etapas sincronizadas no leitor, ficha de impressão e gerador integral; PDF individual com 8 páginas, inspeção em renderizador ainda pendente. 
+
+## Checkpoint 24 — Caça Magnética do Explorador
+Mesmo ímã azul grande, objetos classificados, clipe suspenso com espaço entre ele e o ímã, barbante preso, teste através do papel. Corrigida a explicação da bússola e adicionada fita adesiva; bússola opcional. A força real depende do ímã e deve ser testada com supervisão. 6 etapas sincronizadas no leitor, ficha de impressão e gerador integral; PDF individual com 8 páginas, inspeção em renderizador ainda pendente. 
