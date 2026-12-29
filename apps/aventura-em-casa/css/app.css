@@ -193,3 +193,15 @@ body{background:radial-gradient(ellipse at 80% 0,#f1e4c9 0,transparent 46%),#f8f
 @media(max-width:350px){.seal-art{width:74px;height:74px}.passport-seal strong{font-size:12px}.passport-cover-content{margin:10px;padding:18px 13px}}
 @media print{#print-only{font-family:Arial,sans-serif;font-size:11pt;color:#203b3e}.print-sheet{margin:0;padding:10px}.print-brand img{width:85px;height:65px}.clue-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.treasure-clue{padding:10px;break-inside:avoid}.treasure-clue p{font-size:12pt}.print-sheet .passport-seals{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.print-sheet .passport-seal{padding:6px 3px;break-inside:avoid}.print-sheet .seal-art{width:46px;height:46px}.print-sheet .seal-emblem{width:20px;height:20px;font-size:10px}.print-sheet .passport-seal strong{font-size:9pt}.print-sheet .seal-status{font-size:8pt}.certificate-paper{break-inside:avoid}.certificate-paper>img{height:140px}.certificate-inner{padding:20px}.print-sheet img{print-color-adjust:exact;-webkit-print-color-adjust:exact}.print-sheet li{margin:6px 0}}
 .passport-profile{margin:0 0 18px}.passport-profile summary{font-weight:750;color:var(--teal);cursor:pointer}.passport-profile form{margin-top:14px}.passport-profile form button{margin-top:14px}
+/* Activity illustration atlas: each cell is exactly 418 × 418, rendered without distortion. */
+.atlas-art{display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:1;background:#e5ddd0;flex:none}
+.atlas-square{position:absolute;left:50%;top:50%;width:100%;aspect-ratio:1;transform:translate(-50%,-50%)}
+.atlas-square img{position:absolute!important;max-width:none!important;width:300%!important;height:300%!important;aspect-ratio:auto!important;object-fit:fill!important;left:calc(-100% * var(--tile-x));top:calc(-100% * var(--tile-y));border-radius:0!important;filter:none!important;opacity:1!important}
+.mission-card>.atlas-art,.mission-visual>.atlas-art{aspect-ratio:16/9}
+.guide-header>.atlas-art{width:64px;height:64px;border-radius:12px}
+.experience-resume>.atlas-art,.latest-achievement>.atlas-art{width:80px;height:80px;border-radius:13px}
+.seal-art>.atlas-art{width:100%;height:100%;border-radius:50%}
+.unearned .seal-art>.atlas-art{filter:saturate(.25);opacity:.65}
+.print-brand>.atlas-art{width:110px;height:85px;border-radius:12px}
+.print-mission-item>.atlas-art{width:62px;height:62px;border-radius:10px}
+@media print{.print-brand>.atlas-art{width:85px;height:65px}.atlas-art{-webkit-print-color-adjust:exact;print-color-adjust:exact}}

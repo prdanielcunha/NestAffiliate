@@ -30,3 +30,11 @@ Execução de funções de renderização e roteiro com DOM simulado em JavaScri
 - Mantém chave local e dados existentes. Não envia nome, idade ou progresso a servidor.
 - Verificação por execução JS com DOM simulado: 80 saídas de renderização (20 atividades e fichas, 7 histórias, 8 categorias, aventuras, certificados bloqueados e conquistados, passaporte vazio/preenchido, escape de nome); retomada de história e atividade verificadas. **Não é teste visual real em navegador, nem impressão física**.
 - Pendências: validar layout e impressão física em iOS/Android/desktop, revisão do PDF antigo, completar ilustrações específicas que ainda usam arte temática, sessão com famílias, e decisão sobre acesso pago. Sem merge, publicação ou alterações de checkout.
+
+
+## V2.4 — Ilustrações originais para todas as atividades
+- Nova prancha editorial original, 1254 × 1254 px, 9 ilustrações individuais em células quadradas de 418 px: cores, restaurante, teatro, ponte, sons, correio, torre, quintal e prato de frutas sem espetos.
+- As células são recortadas visualmente em CSS sem esticar e são usadas em cards de atividades, abertura, guia, retomada, passaporte e impressão; 20/20 atividades agora têm arte correspondente.
+- PNG único (~3,5 MB); antes de lançamento, converter para WebP otimizado e testar consumo de dados/rede lenta. Não há imagem duplicada por arquivo.
+- Verificação de 102 saídas por execução JS com DOM simulado, inclusão de arte em 20/20 atividades, 9 novos recortes, retomada, proteção de certificado, escape de nome. Inspeção visual da prancha original realizada, mas recortes no layout, impressão e acessibilidade ainda precisam de teste real em navegador.
+- O passo anterior que indicava imagens temáticas pendentes foi parcialmente resolvido: capas de atividades completas; ilustrações específicas por etapa e revisão do PDF ainda pendentes.
