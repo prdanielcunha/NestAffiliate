@@ -806,9 +806,9 @@ const ATIVIDADES_NOVAS=[
    "Prepare o palco: coloque um cubo de gelo boiando no copo com água, ou sobre um pratinho. A criança tenta primeiro do jeito impossível: encostar o barbante seco sobre o gelo e levantar. Não funciona, e tudo bem: fale “Cientista de verdade testa antes de saber o truque.”",
    "Coloque o barbante: deite o barbante sobre o cubo de gelo, bem no meio dele, com as duas pontas para fora, penduradas.",
    "Polvilhe o sal: com a colher, a criança polvilha sal bem em cima do barbante, cobrindo o pedaço que está sobre o gelo. Só um pouquinho, como neve caindo.",
-   "Espere a mágica: contem juntos devagar até 30, sem encostar em nada. Nesse tempo, o sal derrete um pouquinho do gelo em volta do barbante, e a água derretida congela de novo, prendendo o barbante dentro do gelo.",
+   "Espere a mágica: contem juntos devagar até 30, sem encostar em nada. Nesse tempo, o sal pode derreter um pouquinho do gelo em volta do barbante; se o gelo estiver frio o suficiente, parte da água volta a congelar e prende o barbante. Se não prender, tentem outro cubo.",
    "Levante o gelo: a criança segura as duas pontas do barbante e levanta devagar. O cubo de gelo sobe pendurado, sem nó nenhum. Fale: “Impossível feito, Cientista do Gelo!”",
-   "Explique o que aconteceu, com estas palavras: “O sal faz o gelo derreter mais rápido, virando uma aguinha em volta do barbante. Mas o gelo em volta continua bem gelado e congela essa aguinha de novo, com o barbante preso dentro. É o mesmo truque que usam nas ruas com neve: jogam sal para o gelo derreter e ninguém escorregar.”"
+   "Explique o que aconteceu, com estas palavras: “O sal reduz a temperatura em que a água congela, derretendo um pouco do gelo ao redor do barbante. Se houver gelo frio o suficiente, parte da água pode voltar a congelar e prender o barbante. É o mesmo truque que usam nas ruas com neve: jogam sal para o gelo derreter e ninguém escorregar.”"
   ],
   "extra": {
    "tipo": "lista",

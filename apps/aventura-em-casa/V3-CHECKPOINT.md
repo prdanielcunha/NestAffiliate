@@ -97,3 +97,6 @@ Mesmo cravo, copo, corante azul e personagens durante as seis etapas. Comparaç�
 
 ## Checkpoint 24 — Caça Magnética do Explorador
 Mesmo ímã azul grande, objetos classificados, clipe suspenso com espaço entre ele e o ímã, barbante preso, teste através do papel. Corrigida a explicação da bússola e adicionada fita adesiva; bússola opcional. A força real depende do ímã e deve ser testada com supervisão. 6 etapas sincronizadas no leitor, ficha de impressão e gerador integral; PDF individual com 8 páginas, inspeção em renderizador ainda pendente. 
+
+## Checkpoint 25 — O Barbante que Levanta o Gelo
+Mesmo copo, cubo, sal e barbante, cronômetro de 30 segundos, levantamento pelas duas pontas sem nó. Explicação científica ajustada para não prometer recongelamento em qualquer condição. 6 etapas sincronizadas no leitor, ficha de impressão e gerador integral; PDF individual com 8 páginas, inspeção em renderizador ainda pendente. 
