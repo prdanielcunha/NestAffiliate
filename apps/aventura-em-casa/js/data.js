@@ -21,21 +21,27 @@ const ATALHOS=[
 const HISTORIA_LUME={
  titulo:'A noite em que a Estrela Lume pediu abrigo',
  partes:[
-  'Era uma noite de vento forte. Lume, a irmã mais nova da Estrela Perdida, desceu do céu para ver de perto as luzes da cidade.',
-  'Mas o vento soprou suas pontinhas, empurrou Lume para longe e uma nuvem escura fechou o caminho de volta. Lume tremia. Estrela também sente frio. Estrela também sente medo.',
-  'Então viu uma luzinha quente saindo de um forte de lençóis e almofadas, e bateu na entrada com a pontinha: toc, toc.',
-  {pausa:'Pergunte: “Quem você acha que está batendo no nosso forte?” Deixe a criança responder.'},
-  '— Sou a Lume — disse a estrelinha, com a voz bem baixinha. — Posso ficar aqui até o vento passar?',
-  'O explorador abriu a entrada do forte e fez lugar na almofada mais macia. Lume entrou, mas ficou de cabeça baixa.',
-  '— Estrela de verdade devia brilhar sozinha — ela sussurrou. — Tenho vergonha de pedir ajuda.',
-  'O explorador respondeu a frase mais importante da noite:',
-  {pausa:'Leia devagar e peça para repetir com você: “Aqui dentro, ninguém precisa ser corajoso sozinho.”'},
-  'Nessa hora, o vento sacudiu os lençóis: vuuu! Lume se encolheu. O explorador segurou a lanterna bem firme e contou até dez, devagar, junto com ela.',
-  {pausa:'Conte de 1 a 10 com a criança, bem devagar.'},
-  'A cada número, o medo de Lume ficou um pouquinho menor. Não porque o vento parou, mas porque ela não estava sozinha.',
-  'Quando o vento cansou, a nuvem se abriu e o caminho do céu apareceu de novo. Lume subiu, parou na entrada do forte e deixou uma faísca dourada sobre a almofada. — É para você lembrar — disse ela. — Forte de verdade não é o que ninguém derruba. É o lugar onde a gente pode ter medo e, mesmo assim, ficar.',
-  'Naquela noite, o explorador olhou para o céu antes de dormir. A estrela mais brilhante piscou duas vezes: toc, toc. Era a Lume, dizendo obrigado.'
- ]
+  "Era uma noite de vento forte. Lume, a irmã mais nova da Estrela Perdida, desceu do céu para ver de perto as luzes da cidade.",
+  "Mas o vento soprou suas pontinhas, empurrou Lume para longe e uma nuvem escura fechou o caminho de volta. Lume tremia. Estrela também sente frio. Estrela também sente medo.",
+  "Então viu uma luzinha quente saindo de um forte de lençóis e almofadas, e bateu na entrada com a pontinha: toc, toc.",
+  {
+    "pausa": "Pergunte: “Quem você acha que está batendo no nosso forte?” Deixe a criança responder."
+  },
+  "— Sou a Lume — disse a estrelinha, com a voz bem baixinha. — Posso ficar aqui até o vento passar?",
+  "A exploradora abriu a entrada do forte e fez lugar na almofada mais macia. Lume entrou, mas ficou de cabeça baixa.",
+  "— Estrela de verdade devia brilhar sozinha — ela sussurrou. — Tenho vergonha de pedir ajuda.",
+  "A exploradora respondeu a frase mais importante da noite:",
+  {
+    "pausa": "Leia devagar e peça para repetir com você: “Aqui dentro, ninguém precisa ser corajoso sozinho.”"
+  },
+  "Nessa hora, o vento sacudiu os lençóis: vuuu! Lume se encolheu. A exploradora segurou a lanterna bem firme e contou até dez, devagar, junto com ela.",
+  {
+    "pausa": "Conte de 1 a 10 com a criança, bem devagar."
+  },
+  "A cada número, o medo de Lume ficou um pouquinho menor. Não porque o vento parou, mas porque ela não estava sozinha.",
+  "Quando o vento cansou, a nuvem se abriu e o caminho do céu apareceu de novo. Lume subiu, parou na entrada do forte e deixou uma faísca dourada sobre a almofada. — É para você lembrar — disse ela. — Forte de verdade não é o que ninguém derruba. É o lugar onde a gente pode ter medo e, mesmo assim, ficar.",
+  "Naquela noite, a exploradora olhou para o céu antes de dormir. A estrela mais brilhante piscou duas vezes: toc, toc. Era a Lume, dizendo obrigado."
+]
 };
 const AVENTURA={
  titulo:'A Chave da Estrela Perdida',
@@ -66,7 +72,7 @@ const AVENTURA={
  ]
 };
 const MISSOES=[
-{id:'forte',titulo:'Forte Relâmpago',cat:'construir',min:20,idade:'6–10 anos',idadeMin:6,idadeMax:10,materialTipo:'casa',local:'dentro',energia:'acalmar',objetivo:"Construir um abrigo e ler a história da Lume juntinhos.",clima:'Construir juntos',bagunca:'Bagunça média',img:'assets/forte.webp',tags:['chuva','construir','historia','acalmar'],
+{id:'forte',titulo:'Forte Relâmpago',cat:'construir',min:20,idade:'6–10 anos',idadeMin:6,idadeMax:10,materialTipo:'casa',local:'dentro',energia:'acalmar',objetivo:"Monte um abrigo e leia a história da Lume em família.",clima:'Construir juntos',bagunca:'Bagunça média',img:'assets/forte.webp',tags:['chuva','construir','historia','acalmar'],
  materiais:'2 lençóis ou cobertores, 4 cadeiras, almofadas, lanterna.',
  fala:'Engenheira, temos 10 minutos para construir o forte mais seguro da casa. Por onde começamos?',
  passos:['Marque 10 minutos no relógio: o forte precisa ficar pronto antes. Ela é a engenheira-chefe; você segura, amarra e obedece.','Se travar, sugira: “Duas cadeiras de costas, lençol por cima?”','Dentro do forte, acenda a lanterna e leia a história pronta “A noite em que a Estrela Lume pediu abrigo”, do começo ao fim. Você não precisa inventar nada.','Quem desmonta é a equipe inteira, contando até 20.'],
@@ -148,9 +154,9 @@ const BONUS=[
  variacao:'Mais velhos: cronometre 2 minutos para a torre mais alta; depois tente bater o recorde.',
  fim:'Torre de pé, Mestre Construtor. Carimbe o passaporte.'},
 {id:'quintal',titulo:'Tesouro do Quintal',cat:'familia',min:20,idade:'6–10 anos',idadeMin:6,idadeMax:10,materialTipo:'sem-material',local:'fora',energia:'gastar',objetivo:"Caçar tesouros da natureza e montar um museu.",clima:'Natureza e procura',bagunca:'Sem bagunça',bonus:true,tags:['energia','sem-material'],
- materiais:'Uma sacola ou cesta para coletar. Quintal, varanda, praça ou calçada com árvores.',
+ materiais:'Uma sacola ou cesta, papel e lápis para desenhar. Quintal, varanda, praça ou calçada com árvores.',
  fala:'Explorador da Natureza, o museu da casa precisa de tesouros de verdade. Vamos caçar!',
- passos:['Leia a lista pronta abaixo, um tesouro por vez. Ela procura e coloca na cesta.','Para cada tesouro, ela diz onde encontrou usando a frase pronta: “Encontrei na natureza porque...” e completa.','De volta em casa, monte o Museu do Quintal numa bandeja ou caixa. Ela apresenta cada tesouro com a fala pronta do museu.','No final, devolvam os tesouros da natureza para o lugar deles, menos um, que fica de lembrança no passaporte desenhado.'],
+ passos:['Leia a lista pronta abaixo, um tesouro por vez. Ela procura e, com autorização do adulto, recolhe somente folhas caídas seguras. Os outros tesouros são observados sem tocar; ela pode desenhá-los.','Para cada tesouro, ela diz onde encontrou usando a frase pronta: “Encontrei na natureza porque...” e completa.','De volta em casa, monte o Museu do Quintal numa bandeja ou caixa, com as folhas seguras e desenhos dos demais tesouros observados. Ela apresenta cada tesouro com a fala pronta do museu.','No final, devolvam à natureza as folhas recolhidas. A criança desenha seu tesouro favorito no passaporte para guardar a lembrança.'],
  extra:{tipo:'lista',titulo:'Lista pronta da caça',itens:['Uma folha maior que a mão dela','Uma pedra lisinha, que caiba no bolso','Algo que cheira bem','Uma flor caída no chão (não arrancar)','Um graveto em forma de letra','Algo que um passarinho usaria','A folha mais colorida que encontrar']},
  dica:'Fala pronta do museu: “Senhoras e senhores, este tesouro foi encontrado pelo maior explorador da natureza desta rua.”',
  seguranca:'Adulto junto o tempo todo; não pegar nada de animal, espinho ou lixo; lavar as mãos ao voltar.',
@@ -275,13 +281,13 @@ const HISTORIAS_NOVAS=[
     "pausa": "Pergunte: “O que você acha que a Sofia sentiu quando o bolo caiu? O que você sentiria?” Deixe a criança responder sem corrigir."
    },
    "A sala ficou em silêncio. Sofia olhou para a caixa no chão e os olhos dela encheram de lágrimas. — Meu aniversário acabou — ela sussurrou. A mãe ajoelhou ao lado dela, segurou suas mãos e falou: — Filha, bolo a gente conserta. Aniversário de verdade é outra coisa.",
-   "A avó abriu a caixa devagar. O bolo estava torto, com os morangos escorregando para um lado, parecendo uma montanha de chocolate depois de um terremoto. O tio Rafael olhou e falou: — Gente, esse é o bolo mais engraçado que eu já vi. Parece que ele desceu o escorregador!",
+   "A avó conferiu que a caixa continuava fechada e o bolo não havia encostado no chão. Abriu a caixa devagar. O bolo estava torto, com os morangos escorregando para um lado, parecendo uma montanha de chocolate depois de um terremoto. O tio Rafael olhou e falou: — Gente, esse é o bolo mais engraçado que eu já vi. Parece que ele desceu o escorregador!",
    {
     "pausa": "Leia devagar e peça para repetir com você: “Festa de verdade... é feita de gente.”"
    },
    "Sofia olhou para o bolo torto, olhou para o tio, e uma risadinha escapou dela. Depois outra. E outra. Logo a sala inteira estava rindo, e o pai pegou uma colher e falou: — Quem quer um pedaço do Bolo Terremoto, o bolo oficial deste aniversário?",
-   "Todo mundo comeu o bolo torto de colher, direto da caixa, sentados no chão em volta dele, como um piquenique. Estava delicioso. Os amigos disseram que era o bolo mais gostoso e mais divertido de todos os aniversários, porque ninguém precisava ter medo de estragar.",
-   "Na hora de soprar as velinhas, colocaram as sete velas no bolo torto mesmo, cada uma para um lado. Sofia fechou os olhos, fez o desejo em segredo e soprou com toda a força. Todo mundo bateu palmas e cantou parabéns bem alto.",
+   "Todo mundo comeu o bolo torto de colher, em pequenos pratos, sentados no chão sobre uma toalha, como um piquenique. Estava delicioso. Os amigos disseram que era o bolo mais gostoso e mais divertido de todos os aniversários, porque ninguém precisava ter medo de estragar.",
+   "Na hora de soprar as velinhas, colocaram as sete velas no bolo torto mesmo, uma ao lado da outra. Sofia fechou os olhos, fez o desejo em segredo e soprou com toda a força. Todo mundo bateu palmas e cantou parabéns bem alto.",
    {
     "pausa": "Pergunte: “Se você fosse a Sofia, qual desejo você faria ao soprar as velinhas?” Se a criança quiser guardar segredo, respeite: desejo guardado também vale."
    },
@@ -339,11 +345,11 @@ const HISTORIAS_NOVAS=[
    },
    "No sexto dia, Luca chegou na janela e soltou um grito de alegria: uma sementinha tinha rachado, e dela saía uma raiz branquinha, fininha como um fio de cabelo, procurando água. No dia seguinte, apareceu um brotinho verde, curvado, empurrando a casquinha para cima.",
    "— Mãe! Ela acordou! — gritou Luca. A mãe veio correndo e os dois ficaram olhando o brotinho como quem olha um bebê. Luca pegou uma régua e mediu: dois centímetros de milagre.",
-   "Nas semanas seguintes, o feijãozinho cresceu, abriu duas folhinhas em forma de coração e depois mais duas. Luca transplantou a plantinha para um vaso com terra, com a ajuda da mãe, e colocou uma plaquinha escrita por ele: “Feijão do Luca — crescer devagar também é crescer.”",
+   "Nas semanas seguintes, o feijãozinho cresceu, abriu duas folhinhas em forma de coração e depois mais duas. Luca transplantou a plantinha para um vaso com terra, com a ajuda da mãe, e colocou uma plaquinha. — Feijão do Luca! Crescer devagar também é crescer — disse ele.",
    {
     "pausa": "Pergunte: “O que a sementinha precisou para crescer: água, sol e o quê mais?” Resposta pronta para ajudar: paciência e cuidado todo dia."
    },
-   "Um dia, a plantinha deu uma florzinha branca, e depois uma vagenzinha verde com sementinhas novas dentro. Luca guardou três sementinhas num envelope e escreveu: “Para plantar de novo, com paciência.”",
+   "Um dia, a plantinha deu uma florzinha branca, e depois uma vagenzinha verde com sementinhas novas dentro. Luca guardou três sementinhas num envelope. — Para plantar de novo, com paciência — disse ele.",
    "E Luca aprendeu com o feijãozinho a lição mais bonita da natureza: as coisas mais importantes da vida — uma planta, uma amizade, um explorador corajoso — crescem um pouquinho por dia, mesmo quando a gente ainda não consegue ver. Fim."
   ]
  }
@@ -504,15 +510,15 @@ const ATIVIDADES_NOVAS=[
    "energia",
    "chuva"
   ],
-  "materiais": "1 colher de plástico ou de pau, 6 palitos de picolé ou lápis, 2 elásticos de escritório, fita adesiva, bolinhas de papel amassado ou pompons de algodão, 1 tigela ou caixa para ser o alvo.",
+  "materiais": "1 colher de plástico ou de pau, 6 palitos de picolé (5 na base e 1 de reserva), 3 elásticos de escritório, fita adesiva, trena ou fita métrica, bolinhas de papel amassado ou pompons de algodão, 1 tigela ou caixa para ser o alvo.",
   "materialTipo": "casa",
   "local": "ambos",
   "energia": "gastar",
   "objetivo": "Montar uma catapulta de colher que lança bolinhas de papel macias para acertar um alvo, aprendendo como a força do elástico vira voo.",
   "fala": "Artilheiro da Estrela, nossa missão é lançar bolinhas de papel até a tigela da Lume. Só vale munição macia, e ninguém fica na frente da catapulta.",
   "passos": [
-   "Monte a base: empilhe 5 palitos de picolé um sobre o outro, bem alinhados, e amarre as duas pontas com elástico, formando um bloquinho firme.",
-   "Monte o braço: coloque a colher sobre o bloquinho, com o cabo para trás e a parte funda para a frente. Prenda a colher ao bloquinho com o segundo elástico, bem apertado, para ela funcionar como uma gangorra.",
+   "Monte a base: empilhe 5 palitos de picolé um sobre o outro, bem alinhados, e amarre cada ponta com um elástico (dois no total), formando um bloquinho firme.",
+   "Monte o braço: coloque a colher sobre o bloquinho, com o cabo para trás e a parte funda para a frente. Prenda a colher ao bloquinho com o terceiro elástico, deixando a parte funda livre para um movimento suave.",
    "Teste o lançamento: coloque uma bolinha de papel na parte funda da colher, segure a base com uma mão, puxe a ponta da colher para baixo com a outra e solte de uma vez. A bolinha voa!",
    "Prepare o alvo: coloque a tigela a 1 metro de distância e desenhe ou cole uma estrela nela: é a tigela da Lume. Cada acerto vale 10 pontos de estrela.",
    "Rodadas prontas: 5 lançamentos por rodada, contando os pontos em voz alta. Depois afaste a tigela meio passo e jogue outra rodada. Quem chegar a 50 pontos primeiro ganha o título de Artilheiro da Estrela.",
@@ -559,9 +565,9 @@ const ATIVIDADES_NOVAS=[
   "fala": "Prefeito da Cidade da Lume, hoje a gente constrói a cidade inteira: casas, escola, padaria e até a torre da estrela. Você decide onde fica cada prédio.",
   "passos": [
    "Prepare o chão da cidade: estenda o lençol ou o papel grande no chão. Com fita adesiva ou lápis de cor, desenhem juntos duas ruas que se cruzam no meio, formando uma cruz. É o mapa da cidade.",
-   "Construam os prédios prontos da lista abaixo: cada caixa vira um lugar da cidade, com porta e janela desenhadas e uma plaquinha com o nome escrito. Você recorta as portas; a criança desenha, pinta e escreve as placas.",
+   "Construam os prédios prontos da lista abaixo: cada caixa vira um lugar da cidade, com porta e janela desenhadas e uma plaquinha com o nome ou um símbolo do lugar. Você recorta as portas; a criança desenha, pinta e faz as placas.",
    "Posicionem a cidade: a criança, como prefeita, decide onde cada prédio fica, um de cada lado das ruas. A Torre da Lume fica no cruzamento central, no lugar mais importante.",
-   "Acrescentem os detalhes prontos: rolos de papel viram árvores com copa de papel verde, tampinhas viram carros estacionados, e uma caixa deitada vira a ponte sobre o rio desenhado com papel azul ou lápis.",
+   "Acrescentem os detalhes prontos: rolos de papel viram árvores com copa de papel verde, tampinhas ou carrinhos de brinquedo viram os veículos da cidade, e uma caixa deitada vira a ponte sobre o rio desenhado com papel azul ou lápis.",
    "Inaugurem a cidade com o roteiro pronto de guia abaixo: a criança é a guia oficial e apresenta cada lugar com as falas prontas; você é o visitante que faz as perguntas prontas.",
    "Fechem com a cerimônia pronta: apaguem a luz, acendam a lanterna sobre a Torre da Lume e falem juntos: “Cidade da Lume inaugurada. Que aqui todo mundo seja bem-vindo.”"
   ],
@@ -601,7 +607,7 @@ const ATIVIDADES_NOVAS=[
    "chuva",
    "construir"
   ],
-  "materiais": "1 garrafa plástica pequena ou copo, bandeja grande ou bacia, argila, massa de modelar ou papel machê para a montanha (ou um monte de areia/terra num quintal), 3 colheres de bicarbonato de sódio, 1 copo de vinagre, corante vermelho ou suco de beterraba, 1 colher de detergente (opcional, faz mais espuma), pano para limpar.",
+  "materiais": "1 garrafa plástica pequena ou copo, bandeja grande ou bacia, argila, massa de modelar ou papel machê para a montanha (ou um monte de areia/terra num quintal), 3 colheres de bicarbonato de sódio, 1 copo de vinagre, corante vermelho ou suco de beterraba, 1 colher de detergente (opcional, faz mais espuma), pano para limpar, óculos de proteção para quem estiver perto.",
   "materialTipo": "cozinha",
   "local": "ambos",
   "energia": "neutra",
@@ -610,8 +616,8 @@ const ATIVIDADES_NOVAS=[
   "passos": [
    "Monte a montanha: coloque a garrafa ou o copo no meio da bandeja e cubra em volta com argila, massa de modelar ou papel machê, deixando a boca da garrafa aberta no topo, como a cratera do vulcão. Se não tiver massa, encha um monte de areia ou terra ao redor do copo numa bacia ou no quintal.",
    "Prepare a lava: dentro da garrafa, coloque 3 colheres de bicarbonato de sódio, algumas gotas de corante vermelho ou um pouco de suco de beterraba e 1 colher de detergente, se tiver. Mexa com uma colher.",
-   "Faça a contagem oficial: todos afastam um passo da bandeja, a criança levanta o copo de vinagre e vocês contam juntos: “3, 2, 1... erupção!”",
-   "Despeje o vinagre de uma vez dentro da cratera e observe: a espuma colorida sobe, borbulha e escorre pela montanha como lava de verdade. Fale: “O vulcão acordou, Cientista!”",
+   "Faça a contagem oficial: todos afastam um passo da bandeja, o adulto levanta o copo de vinagre e vocês contam juntos: “3, 2, 1... erupção!”",
+   "O adulto despeja o vinagre na cratera, sem aproximar o rosto; observem: a espuma colorida sobe, borbulha e escorre pela montanha como lava de verdade. Fale: “O vulcão acordou, Cientista!”",
    "Repita a erupção: para erupcionar de novo, basta acrescentar mais bicarbonato e despejar mais vinagre. Façam até três erupções, observando se a espuma sai igual ou diferente a cada vez.",
    "Explique o que aconteceu, com estas palavras: “O bicarbonato e o vinagre, quando se encontram, fazem um gás chamado gás carbônico, o mesmo das bolhinhas do refrigerante. O gás quer sair correndo, empurra a espuma para cima e o vulcão erupciona. Vulcão de verdade faz parecido, mas com pedra derretida de verdade, por isso a gente só brinca com o de mentirinha.”"
   ],
@@ -626,7 +632,7 @@ const ATIVIDADES_NOVAS=[
    ]
   },
   "dica": "Se a erupção for fraquinha, fale: “Cientista, o vulcão está com sono. Mais bicarbonato e vinagre morno para acordar ele.” Vinagre levemente morno, aquecido por você, faz a reação mais rápida.",
-  "seguranca": "Adulto presente o tempo todo. Vinagre e bicarbonato são seguros, mas não deixar a criança beber a mistura nem esfregar os olhos com as mãos sujas; lavar as mãos no final. Bandeja embaixo sempre, longe de tomadas. Nada de fogo: este vulcão não usa fósforo nem vela.",
+  "seguranca": "Adulto presente o tempo todo. Use óculos de proteção, mantenha os rostos afastados da cratera e não deixe a criança beber a mistura nem esfregar os olhos com as mãos sujas; lavar as mãos no final. Bandeja embaixo sempre, longe de tomadas. Nada de fogo: este vulcão não usa fósforo nem vela.",
   "variacao": "Mais novos (6–7 anos): você monta a montanha e despeja o vinagre junto, mão sobre mão. Mais velhos (9–10 anos): ela mede as colheres, anota na folha imprimível quantas colheres usou em cada erupção e compara qual espumou mais.",
   "fim": "Vulcão dominado, Cientista de Vulcões. Carimbe o passaporte.",
   "imprimivel": "RELATÓRIO DO CIENTISTA DE VULCÕES\nErupção 1: colheres de bicarbonato ___  A espuma foi: [ ] fraca  [ ] média  [ ] forte\nErupção 2: colheres de bicarbonato ___  A espuma foi: [ ] fraca  [ ] média  [ ] forte\nErupção 3: colheres de bicarbonato ___  A espuma foi: [ ] fraca  [ ] média  [ ] forte\nO segredo do vulcão: bicarbonato + vinagre fazem um gás que empurra a espuma para cima.\nAssinatura do Cientista: ______________________"
@@ -653,8 +659,8 @@ const ATIVIDADES_NOVAS=[
   "objetivo": "Montar camadas coloridas que ficam separadas dentro do copo, como um arco-íris líquido, aprendendo que líquidos de maior densidade tendem a ficar embaixo.",
   "fala": "Cientista das Cores, hoje a gente aprisiona um arco-íris dentro de um copo. Devagar e com paciência, que arco-íris é tímido.",
   "passos": [
-   "Prepare as cores: em cada copinho, coloque meio copo de água morna e uma cor diferente de corante, ou use os sucos coloridos puros. Sem corante, os sucos concentrados fazem o mesmo papel: uva roxo, morango vermelho, laranja alaranjado.",
-   "Adoce em escadinha: no copinho da cor que vai ficar embaixo, coloque 4 colheres de açúcar e mexa até dissolver. Na segunda cor, 3 colheres. Na terceira, 2 colheres. Na quarta, 1 colher ou nenhuma. Quanto mais açúcar dissolvido, maior a densidade da solução para um mesmo volume. Com mel, a camada de baixo pode ser só mel colorido.",
+   "Prepare as cores: em cada um dos quatro copinhos, coloque meio copo de água morna e uma cor diferente de corante. Para seguir as ilustrações, use roxo, azul, verde e amarelo, nessa ordem. Ou use sucos coloridos puros. Sem corante, os sucos concentrados fazem o mesmo papel: uva roxo, morango vermelho, laranja alaranjado.",
+   "Adoce em escadinha: no copinho da cor que vai ficar embaixo, coloque 4 colheres de açúcar e mexa até dissolver. Na segunda cor, 3 colheres. Na terceira, 2 colheres. Na quarta, 1 colher. Para seguir as ilustrações: roxo 4, azul 3, verde 2 e amarelo 1. Quanto mais açúcar dissolvido, maior a densidade da solução para um mesmo volume. Com mel, a camada de baixo pode ser só mel colorido.",
    "Monte a primeira camada: despeje a cor mais doce e pesada no copo alto, com cuidado, até um quarto da altura.",
    "Despeje as próximas bem devagar: encoste a colher na parede interna do copo, com a parte funda virada para cima, e despeje a segunda cor sobre a colher, fiozinho por fiozinho. A colher segura a força da água e a camada nova pousa sobre a outra sem misturar. Com seringa sem agulha ou conta-gotas, pingue devagar encostado na parede do copo.",
    "Repita com as outras cores, sempre da mais doce para a menos doce, até o copo ficar com as faixas do arco-íris separadas. Levantem o copo contra a luz da janela para ver as cores brilhando.",
@@ -704,7 +710,7 @@ const ATIVIDADES_NOVAS=[
    "Prepare a água colorida: encha o copo com água e coloque bastante corante azul ou vermelho, ou suco de beterraba concentrado, até a água ficar bem escura. Quanto mais forte a cor, mais fácil de ver subindo.",
    "Coloque a planta para beber: mergulhe o talo cortado na água colorida, com as folhas ou a flor para fora do copo, e deixem o copo num lugar claro, sem sol direto forte.",
    "Façam a previsão pronta: antes de esperar, a criança escolhe uma das frases prontas e completa em voz alta: “Eu acho que a cor vai aparecer primeiro nas folhas porque...” ou “Eu acho que a flor vai ficar colorida porque...”. Anotem a previsão na folha imprimível.",
-   "Observem em três momentos prontos: depois de 1 hora, depois de 3 horas e no dia seguinte. A cada observação, comparem as folhas ou pétalas com o desenho anterior e marquem na folha o que mudou. A cor aparece nas bordas das folhas e nas veias do talo.",
+   "Observem em três momentos prontos: depois de 1 hora, depois de 3 horas e no dia seguinte. A cada observação, comparem as folhas ou pétalas com o desenho anterior e marquem na folha o que mudou. A cor pode aparecer nas bordas das folhas ou pétalas e nas veias do talo. O tempo e a intensidade variam; registrem também quando nada mudou. As ilustrações mostram um exemplo com cravo branco e corante azul.",
    "Explique o que aconteceu, com estas palavras: “Dentro do talo da planta tem canudinhos bem fininhos que levam água da raiz até as folhas, igual a veias. A planta bebeu a água colorida por esses canudinhos, e a cor viajou junto, até pintar as folhinhas. É assim que a planta de verdade bebe água da terra.”"
   ],
   "extra": {
@@ -739,7 +745,7 @@ const ATIVIDADES_NOVAS=[
    "chuva",
    "energia"
   ],
-  "materiais": "1 ímã de geladeira forte ou ímã de quadro, objetos seguros da casa da lista pronta abaixo, 1 folha de papel, 1 clipe de papel, 1 barbante fino.",
+  "materiais": "1 ímã grande com alça ou de quadro, sob controle do adulto, objetos seguros da casa da lista pronta abaixo, 1 folha de papel, 1 clipe de papel, 1 barbante fino, fita adesiva e, se tiver, uma bússola.",
   "materialTipo": "casa",
   "local": "dentro",
   "energia": "neutra",
@@ -751,7 +757,7 @@ const ATIVIDADES_NOVAS=[
    "Descubram o padrão juntos: olhem os dois grupos e pergunte a pergunta pronta: “O que os objetos que grudaram têm em comum?” Resposta pronta para revelar depois: muitos contêm ferro ou certos tipos de aço; nem todo metal é atraído.",
    "Faça o clipe flutuar: amarre o clipe num barbante, prenda a outra ponta do barbante na mesa com fita e aproxime o ímã por cima do clipe, sem encostar. O clipe levanta e fica flutuando no ar, preso pela força invisível. Afaste o ímã devagar e veja o clipe descer.",
    "Teste através do papel: coloque o clipe sobre a folha de papel e mova o ímã por baixo da folha. O clipe anda sozinho sobre o papel, seguindo o ímã escondido. Fale: “A força do ímã atravessa o papel, Explorador!”",
-   "Explique o que aconteceu, com estas palavras: “O ímã tem uma força invisível chamada magnetismo. Essa força atrai alguns materiais, como ferro e certos tipos de aço. Nem toda colher de metal será atraída. Madeira, plástico, papel e borracha ele ignora. É essa mesma força que faz a agulha da bússola apontar sempre para o mesmo lado.”"
+   "Explique o que aconteceu, com estas palavras: “O ímã tem uma força invisível chamada magnetismo. Essa força atrai alguns materiais, como ferro e certos tipos de aço. Nem toda colher de metal será atraída. Madeira, plástico, papel e borracha ele ignora. A agulha da bússola também é magnética: perto de um ímã ela pode mudar de direção; longe de ímãs, ela indica aproximadamente a direção norte-sul.”"
   ],
   "extra": {
    "tipo": "lista",
@@ -770,7 +776,7 @@ const ATIVIDADES_NOVAS=[
    ]
   },
   "dica": "Se a criança achar que o ímã está quebrado porque não grudou em algo, fale: “Explorador, ímã não gruda em tudo: ele atrai alguns materiais, como ferro e certos tipos de aço. Vamos testar mais um.”",
-  "seguranca": "Mantenha ímãs e peças pequenas sob controle do adulto, longe de irmãos menores. Ímã longe de celular, cartão de banco, computador e relógio. Nada de ímã na boca: ímãs pequenos são perigosos se engolidos, por isso use um ímã grande de geladeira e guarde depois. Tesoura só fechada e segurada pelo adulto durante o teste.",
+  "seguranca": "Mantenha ímãs e peças pequenas sob controle do adulto, longe de irmãos menores. Ímã longe de celular, cartão de banco, computador e relógio. Nada de ímã na boca: ímãs pequenos são perigosos se engolidos, por isso use apenas um ímã grande, sob controle do adulto, e guarde depois. Tesoura só fechada e segurada pelo adulto durante o teste.",
   "variacao": "Mais novos (6–7 anos): só o teste de gruda ou não gruda, com objetos grandes e seguros. Mais velhos (9–10 anos): ela anota as previsões na folha imprimível antes de testar e conta quantas acertou, além de fazer o clipe flutuar.",
   "fim": "Segredo do ímã desvendado, Explorador Magnético. Carimbe o passaporte.",
   "imprimivel": "FOLHA DO EXPLORADOR MAGNÉTICO\nObjeto | Minha previsão: gruda ou não gruda | Resultado\nClipe de papel | __________ | __________\nColher de metal | __________ | __________\nColher de plástico | __________ | __________\nLápis de madeira | __________ | __________\nTampinha de metal | __________ | __________\nMoeda | __________ | __________\nO segredo: ímãs atraem certos materiais, como ferro e alguns tipos de aço.\nAssinatura do Explorador Magnético: ______________________"
@@ -800,9 +806,9 @@ const ATIVIDADES_NOVAS=[
    "Prepare o palco: coloque um cubo de gelo boiando no copo com água, ou sobre um pratinho. A criança tenta primeiro do jeito impossível: encostar o barbante seco sobre o gelo e levantar. Não funciona, e tudo bem: fale “Cientista de verdade testa antes de saber o truque.”",
    "Coloque o barbante: deite o barbante sobre o cubo de gelo, bem no meio dele, com as duas pontas para fora, penduradas.",
    "Polvilhe o sal: com a colher, a criança polvilha sal bem em cima do barbante, cobrindo o pedaço que está sobre o gelo. Só um pouquinho, como neve caindo.",
-   "Espere a mágica: contem juntos devagar até 30, sem encostar em nada. Nesse tempo, o sal derrete um pouquinho do gelo em volta do barbante, e a água derretida congela de novo, prendendo o barbante dentro do gelo.",
+   "Espere a mágica: contem juntos devagar até 30, sem encostar em nada. Nesse tempo, o sal pode derreter um pouquinho do gelo em volta do barbante; se o gelo estiver frio o suficiente, parte da água volta a congelar e prende o barbante. Se não prender, tentem outro cubo.",
    "Levante o gelo: a criança segura as duas pontas do barbante e levanta devagar. O cubo de gelo sobe pendurado, sem nó nenhum. Fale: “Impossível feito, Cientista do Gelo!”",
-   "Explique o que aconteceu, com estas palavras: “O sal faz o gelo derreter mais rápido, virando uma aguinha em volta do barbante. Mas o gelo em volta continua bem gelado e congela essa aguinha de novo, com o barbante preso dentro. É o mesmo truque que usam nas ruas com neve: jogam sal para o gelo derreter e ninguém escorregar.”"
+   "Explique o que aconteceu, com estas palavras: “O sal reduz a temperatura em que a água congela, derretendo um pouco do gelo ao redor do barbante. Se houver gelo frio o suficiente, parte da água pode voltar a congelar e prender o barbante. É o mesmo truque que usam nas ruas com neve: jogam sal para o gelo derreter e ninguém escorregar.”"
   ],
   "extra": {
    "tipo": "lista",
@@ -892,7 +898,7 @@ const ATIVIDADES_NOVAS=[
   "passos": [
    "Escolham os tesouros da lista pronta abaixo: a criança, como curadora, passeia pela casa com você e recolhe de 5 a 7 objetos da lista, um de cada tipo. Nada de objeto que quebra fácil, de valor ou perigoso.",
    "Monte a mesa de exposição: estenda a toalha ou o lençol sobre a mesa ou no chão e arrumem os objetos em fila, com espaço entre eles, como num museu de verdade.",
-   "Façam as placas prontas: para cada objeto, a criança copia ou completa a placa modelo da lista abaixo, com o nome engraçado e oficial do objeto e uma frase sobre ele. Você escreve se ela ainda não souber, ditado por ela palavra por palavra.",
+   "Façam as placas prontas: para cada objeto, a criança copia ou completa a placa modelo da lista abaixo, com o nome engraçado e oficial do objeto e uma frase sobre ele. Pode desenhar um símbolo na placa e usar a frase oralmente, como nas ilustrações. Você escreve se ela ainda não souber, ditado por ela palavra por palavra.",
    "Prepare a abertura: apague uma luz, acenda a lanterna sobre a mesa de exposição e a criança recebe o visitante na porta com a fala pronta de abertura da lista abaixo. A entrada custa um abraço, pago na hora.",
    "Façam a visita guiada com o roteiro pronto abaixo: a criança apresenta cada objeto com as falas prontas das placas, e você, visitante, faz as perguntas prontas e reage com espanto de verdade: “Incrível! Nunca vi nada igual!”",
    "Fechem o museu com a cerimônia pronta: a curadora fala a frase de encerramento da lista, todos aplaudem e os objetos voltam para os lugares deles, com a criança devolvendo um por um."
@@ -1128,7 +1134,7 @@ const MISSION_DETAIL = {
     [
       "Sacola ou cesta (opcional)",
       "Área externa segura"
-    ],
+    , "Papel e lápis"],
     2,
     "Observação da natureza e vocabulário",
     "Sem área externa: observe cores e formas pela janela fechada com um adulto.",
@@ -1167,8 +1173,9 @@ const MISSION_DETAIL = {
   "catapulta": [
     [
       "Colher plástica firme",
-      "6 palitos de picolé",
-      "2 elásticos",
+      "6 palitos de picolé (5 + 1 de reserva)",
+      "3 elásticos",
+      "Trena ou fita métrica",
       "Fita adesiva",
       "Bolinhas de papel",
       "Tigela ou caixa"
@@ -1204,7 +1211,8 @@ const MISSION_DETAIL = {
       "Vinagre",
       "Corante (opcional)",
       "Detergente (opcional)",
-      "Pano"
+      "Pano",
+      "Óculos de proteção"
     ],
     5,
     "Observação de reação e formulação de hipóteses",
@@ -1242,11 +1250,13 @@ const MISSION_DETAIL = {
   ],
   "ima": [
     [
-      "Ímã grande de geladeira",
+      "Ímã grande com alça ou de quadro (adulto)",
       "Objetos seguros da lista",
       "Papel",
       "Clipe grande (adulto)",
-      "Barbante"
+      "Barbante",
+      "Fita adesiva",
+      "Bússola (opcional)"
     ],
     3,
     "Classificação de materiais e hipóteses",
@@ -1307,7 +1317,7 @@ Object.assign(missionById('espetinho-frutas'),{
  titulo:'Prato de Frutas do Arco-Íris', objetivo:'Montar sequências coloridas de frutas em um prato, com participação do adulto.',
  materiais:'Frutas adequadas à criança, tigelinhas, prato, tábua e faca usadas apenas pelo adulto, guardanapos.',
  fala:'Chef do Arco-Íris, vamos montar um prato colorido de frutas!',
- passos:['Lavem as mãos e as frutas. O adulto prepara a mesa.','O adulto corta as frutas em pedaços adequados à idade e habilidade de mastigação da criança. Não use uvas inteiras, palitos ou espetos.','Disponha as frutas em tigelinhas e escolham três cores.','A criança organiza as frutas no prato em linhas ou em um arco, sem usar espetos.','Sentem juntos para apreciar as frutas.','Organizem a mesa e guardem os utensílios.'],
+ passos:['Lavem primeiro as mãos com água e sabonete. Depois, higienizem as frutas conforme orientação do adulto, sem usar sabonete nas frutas. O adulto prepara a mesa. Exemplo das ilustrações: morango, banana e kiwi, se adequados à criança.','O adulto corta as frutas em pedaços adequados à idade e habilidade de mastigação da criança. Não use uvas inteiras, palitos ou espetos.','Disponha as frutas em tigelinhas e escolham três cores.','A criança organiza as frutas no prato em linhas ou em um arco, sem usar espetos.','Sentem juntos para apreciar as frutas.','Organizem a mesa e guardem os utensílios.'],
  extra:{tipo:'lista',titulo:'Cardápio de cores',itens:['Arco-íris da Lume: três cores em sequência.','Sol da manhã: frutas amarelas e vermelhas.','Jardim da vovó: frutas de cores alternadas.']},
  dica:'Se faltar uma fruta, troque pela cor mais parecida que esteja disponível e seja adequada à criança.',
  seguranca:'O adulto faz todo o corte, verifica alergias e adequação dos alimentos e acompanha a criança sentada durante a refeição. Sem palitos, sem espetos e sem correr enquanto come.',
@@ -1325,3 +1335,99 @@ launch.passos[4]='Façam até cinco tentativas com o adulto operando e a crianç
 launch.variacao='Se a montagem não estiver firme, substituam por lançar bolinhas de papel diretamente com a mão para uma caixa próxima. Sem elásticos ou peças soltas.';
 launch.dica='Se a montagem falhar, não force o elástico. Desmonte com o adulto e use a versão manual.';
 launch.passos[5]='Explique: quando uma peça flexível se deforma e retorna, ela pode mover um objeto leve. A criança compara com o lançamento manual.';
+
+// Canonical visual storyboard shared by the reader and PDF. Pause panels reuse the preceding narrative only.
+const STORY_VISUALS={
+  "lume": {
+    "src": "assets/historias/lume-cenas-v3.png",
+    "width": 1448,
+    "height": 1086,
+    "x": [
+      0,
+      362,
+      724,
+      1086,
+      1448
+    ],
+    "y": [
+      0,
+      361,
+      723,
+      1086
+    ],
+    "cover": 11,
+    "partMap": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4,
+      5,
+      6,
+      6,
+      7,
+      7,
+      8,
+      9,
+      10
+    ],
+    "alt": [
+      "Lume desce do céu noturno sobre a cidade iluminada",
+      "Lume treme de medo no vento sob nuvens escuras",
+      "Lume bate com a pontinha na entrada do forte de lençol verde-azulado",
+      "Lume pede abrigo e a menina olha pela abertura do forte",
+      "A menina abre a entrada e oferece uma almofada a Lume",
+      "Lume está envergonhada e a menina escuta com carinho",
+      "A menina conversa com Lume e a tranquiliza",
+      "O vento sacode o forte; a menina segura a lanterna e conta com Lume",
+      "Lume e a menina ficam juntas, mais calmas, apesar do vento",
+      "Lume volta ao céu e deixa uma faísca dourada na almofada",
+      "A menina observa Lume piscando da janela do quarto",
+      "Lume e a menina exploradora juntas no forte"
+    ]
+  }
+};
+function storyScene(id,index){const book=STORY_VISUALS[id];if(!book)return null;const n=index==='cover'?book.cover:book.partMap[index];if(!Number.isInteger(n))throw new Error('Cena ausente: '+id+' '+index);const separate=book.extra?.[n];if(separate)return {src:separate.src,fullW:separate.width,fullH:separate.height,x:0,y:0,w:separate.width,h:separate.height,number:n,alt:book.alt[n]};const adjusted=book.crop?.[n];if(adjusted){const [x,y,w,h]=adjusted;return {src:book.src,fullW:book.width,fullH:book.height,x,y,w,h,number:n,alt:book.alt[n]};}const c=n%4,r=Math.floor(n/4),x=book.x[c]+3,y=book.y[r]+3,w=book.x[c+1]-x-3,h=book.y[r+1]-y-3;return {src:book.src,fullW:book.width,fullH:book.height,x,y,w,h,number:n,alt:book.alt[n]};}
+
+STORY_VISUALS.coragem={"src":"assets/historias/theo-cenas-v3.png","width":1448,"height":1086,"x":[0,362,724,1086,1448],"y":[0,361,723,1086],"cover":9,"partMap":[0,1,1,2,3,3,4,5,6,6,7,8],"alt":["Theo observa o escorregador amarelo alto no parquinho","Theo tem medo da escada e olha as formigas na areia","O pai conversa com Theo no banco do parquinho","Theo para no terceiro degrau e olha para o pai","Theo respira fundo e continua a subir","Theo se senta no alto do escorregador e segura as laterais enquanto o pai espera","Theo chega à areia rindo enquanto seu pai aplaude","Theo olha Lume brilhando pela janela do quarto","Theo dorme tranquilo após vencer o medo","Theo e o pai diante do escorregador no parquinho"]};
+
+STORY_VISUALS.gentileza={"src":"assets/historias/dona-rosa-cenas-v3.png","width":1448,"height":1086,"x":[0,362,724,1086,1448],"y":[0,330,694,1086],"cover":9,"partMap":[0,1,1,2,3,3,4,5,6,6,7,8],"alt":["Nina acena para Dona Rosa na janela entre roseiras","Nina observa a janela fechada e as roseiras murchas","Nina conversa com sua mãe enquanto ela prepara sopa de legumes","A mãe embrulha a vasilha de sopa e Nina desenha rosas e um sol","Nina e sua mãe batem na porta de Dona Rosa","Nina entrega sopa e desenho a Dona Rosa emocionada","Nina e a mãe regam roseiras enquanto Dona Rosa toma sopa","Nina encontra uma rosa com bilhete no portão azul e Dona Rosa acena","Nina põe a rosa vermelha num copo junto da cama","Nina, Dona Rosa e a mãe com sopa e desenho"]};
+
+STORY_VISUALS.dormir={"src":"assets/historias/miguel-cenas-v3.png","width":1448,"height":1086,"x":[0,362,724,1086,1448],"y":[0,361,724,1086],"cover":9,"partMap":[0,1,1,11,3,3,4,5,6,6,7,8],"alt":["Miguel abraça o travesseiro e reclama da hora de dormir","A mãe conta um segredo baixinho a Miguel","Quadro rejeitado: duplicação indevida do personagem","Miguel fecha os olhos e ouve o relógio da casa","Miguel boceja e imagina Lume maquinista","Miguel respira devagar e adormece na cama","Miguel sonha que voa, nada com golfinho e come bolo de chocolate","Miguel conta seu sonho à mãe no café da manhã","Miguel chama a mãe para apagar a luz na noite seguinte","Miguel dorme enquanto imagina o trem dos sonhos","Lume maquinista no trem","Os vagões dos sonhos: voo, golfinhos e bolo de chocolate"]};
+
+STORY_VISUALS.aniversario={"src":"assets/historias/sofia-cenas-v3.png","width":1448,"height":1086,"x":[0,362,724,1086,1448],"y":[0,361,724,1086],"cover":9,"partMap":[0,1,1,2,3,3,4,12,12,5,7,8],"extra":{"12":{"src":"assets/historias/sofia-sete-velas-v3.png","width":1254,"height":1254}},"alt":["Sofia comemora seu aniversário diante da caixa fechada do bolo","Sofia tropeça no tapete e a caixa fechada voa","A mãe acolhe Sofia chorando ao lado da caixa","A avó abre a caixa e o tio observa o bolo torto","Sofia e família riem com o Bolo Terremoto","A família come pedaços do bolo em pratos sobre a toalha","Quadro rejeitado: número incorreto de velas","Sofia conversa com a mãe e guarda um morango","Sofia e a família riem juntas","Sofia e a família diante do bolo torto de chocolate","Detalhe do bolo torto na caixa","Detalhe de sete velas","Sofia sopra exatamente sete velas sobre o mesmo bolo torto, enquanto a família aplaude"]};
+
+STORY_VISUALS.familia={"src":"assets/historias/davi-piquenique-cenas-v3.png","width":1448,"height":1086,"x":[0,362,724,1086,1448],"y":[0,361,724,1086],"cover":9,"crop":{"1":[365,3,356,286],"2":[727,3,356,286]},"partMap":[0,1,1,2,3,3,4,5,6,6,7,8],"alt":["Davi marca o calendário enquanto a família prepara o piquenique","Davi triste com a chuva e a cesta pronta","O pai conversa com Davi sobre fazer o piquenique na sala","A avó estende a toalha xadrez, Alice põe uma almofada e a mãe abre a cesta","O pai toca violão, Alice dança e a família ri","Davi come sanduíche enquanto a família conversa e a chuva cai","A chuva para, Alice dorme e a avó ensina Davi a fazer um barquinho de papel","Davi marca o calendário e desenha casa e coração","A família reunida recorda o piquenique e ri junta","A família no piquenique na sala enquanto chove"]};
+
+STORY_VISUALS.natureza={"src":"assets/historias/luca-cenas-v3.png","width":1448,"height":1086,"x":[0,362,724,1086,1448],"y":[0,361,724,1086],"cover":9,"partMap":[0,1,1,2,3,3,4,5,6,6,7,8],"alt":["A professora entrega a Luca um copinho com algodão e três feijões","Luca observa o copinho na janela da cozinha","Luca conversa preocupado com a mãe sobre os feijões","Luca molha o algodão com uma colher de água","Uma das três sementes germina e mostra raiz branca e broto verde","Luca e a mãe observam o brotinho junto a uma régua","Luca e a mãe transplantam o feijão para um vaso de terracota","O feijoeiro tem flor branca e vagem verde; Luca guarda sementes em um envelope","Luca contempla o feijoeiro que cuidou","Luca sorrindo com o copinho de feijão","Três feijões em algodão úmido","Detalhe de um feijão germinando"]};
+
+
+// V3 consolidation: align supplemental cards with the approved illustrated sequence.
+missionById('arcoiris-copo').extra.itens=[
+ 'Camada 1 (embaixo): água roxa + 4 colheres de açúcar.',
+ 'Camada 2: água azul + 3 colheres de açúcar.',
+ 'Camada 3: água verde + 2 colheres de açúcar.',
+ 'Camada 4 (em cima): água amarela + 1 colher de açúcar.',
+ 'Use o mesmo volume inicial de água em cada copinho; despeje devagar sobre a colher.'
+];
+missionById('ponte').variacao='Mais novos: almofadas bem próximas. Mais velhos: planejem um caminho diferente, sempre de frente, com apoio do adulto e sem equilibrar objetos na cabeça.';
+missionById('robo').variacao='6–7 anos: adulto entrega o robô montado para decorar. 8–10 anos: criança planeja no papel e acrescenta uma antena de papelão com estrela de papel.';
+missionById('vulcao').dica='Se a espuma for pouca, observem e registrem o que aconteceu; com o adulto, repitam as quantidades da receita em temperatura ambiente, sem aproximar o rosto.';
+missionById('vulcao').variacao='6–7 anos: adulto monta e despeja; criança conta e observa de longe. 9–10 anos: criança registra as quantidades usadas pelo adulto e compara as erupções.';
+missionById('gelo-sal').extra.itens[2]='Desafio 3: levante o gelo sobre uma bandeja, sem caminhar com ele.';
+missionById('gelo-sal').extra.itens[3]='Pergunta: o que acontece com sal demais? Compare sobre a bandeja e registre o resultado, sem garantir que o gelo levantará.';
+missionById('gelo-sal').imprimivel=missionById('gelo-sal').imprimivel.replace('o sal derrete o gelo em volta do barbante, e a água congela de novo prendendo o barbante.','o sal pode derreter um pouco do gelo; em certas condições parte da água recongela e prende o barbante.');
+missionById('ima').extra.itens[2]='Tesoura fechada, segurada pelo adulto — a lâmina pode grudar, dependendo do metal.';
+missionById('ima').extra.itens[7]='Tampinha de metal — pode grudar se contiver ferro ou aço magnético.';
+missionById('ima').extra.itens[8]='Moeda — algumas grudam, outras não: teste e descubra.';
+missionById('braco-robotico').fim='Experiência de engenharia concluída! Carimbe o passaporte e registre o que funcionou e o que precisa de ajuste.';
+missionById('catapulta').imprimivel='PLACAR DA ESTRELA\nTentativa 1 ___  2 ___  3 ___  4 ___  5 ___  Total: ___\nDentro = 10 · Borda = 5 · Perto = 2\nO adulto opera ou usem a alternativa manual.\nAssinatura: ______________________';
+
+// V3 visual continuity: candles precede serving the cake; final image is a memory.
+const sofiaBook=HISTORIAS.find(h=>h.id==='aniversario');
+const [sofiaServed,sofiaCandles,sofiaPause]=sofiaBook.partes.slice(7,10);
+sofiaBook.partes.splice(7,3,sofiaCandles,sofiaPause,sofiaServed);
+sofiaBook.partes[11]='Ao lembrar da festa, de todos reunidos em torno do bolo antes de repartirem, Sofia aprendeu a verdade dos aniversários: o bolo pode cair, o balão pode estourar, mas se a família e os amigos estão juntos rindo, a festa é perfeita do jeito que é. Fim.';
+const daviBook=HISTORIAS.find(h=>h.id==='familia');
+daviBook.partes[10]='Naquela noite, Davi fez outro círculo vermelho no calendário e desenhou uma casinha com um coração dentro. Disse: "Piquenique - no parque ou na sala, tanto faz."';
