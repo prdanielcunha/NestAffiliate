@@ -97,3 +97,6 @@ for(const m of a.TODAS){const q=a.PDF31.activities[m.id];assert.equal(q.steps.le
 for(const h of a.HISTORIAS){const q=a.PDF31.stories[h.id];assert.equal(q.parts.length,h.partes.length);for(let i=0;i<h.partes.length;i++)assert(a.storyVisual(h,i).includes('data-pdf-page="'+q.parts[i].page+'"'));}
 for(const age of [6,8]){const ui=a.viewDesafios(age),print=a.bankPrint(age);assert.equal(a.challengeBank(age).length,8);assert.equal((ui.match(/data-adventure-art=/g)||[]).length,8);assert.equal((print.match(/data-adventure-art=/g)||[]).length,8);for(const p of a.challengeBank(age)){assert(ui.includes(p.texto));assert(print.includes(p.texto));}}
 console.log('PASS: PDF V3.1 artwork coordinates for all 20 activity covers, 100 steps, 7 stories and the 16-card bank.');
+
+for(const m of a.TODAS.filter(x=>x.imprimivel)){assert(a.viewMissao(m.id).includes('class="worksheet-text"'));assert(a.missionPrint(m.id).includes('class="worksheet-text"'));for(const line of m.imprimivel.split('\n'))if(line)assert(a.missionPrint(m.id).includes(line.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')));}
+console.log('PASS: printable worksheets retain line breaks and all fields.');

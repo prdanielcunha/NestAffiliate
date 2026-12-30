@@ -238,3 +238,6 @@ body{background:radial-gradient(ellipse at 80% 0,#f1e4c9 0,transparent 46%),#f8f
 .bank-tabs a{text-align:center}.challenge-bank{display:grid;gap:12px}.bank-card{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:center;text-align:left}.bank-card h3{margin:0 0 6px}.bank-card p{margin:0}.bank-card .adventure-cell{width:100%;border-radius:12px}
 @media(max-width:350px){.bank-card{grid-template-columns:86px minmax(0,1fr);gap:9px}}
 @media print{.print-bank{gap:8mm}.print-bank .bank-card{grid-template-columns:33mm 1fr;break-inside:avoid;page-break-inside:avoid;border:1px dashed #9ca9a4;padding:3mm}.print-bank .bank-card:nth-child(5){break-before:page}.print-bank .bank-card h3{font-size:14pt}.print-bank .bank-card p{font-size:11pt}.print-bank .bank-card .adventure-cell{border-radius:4px}}
+
+.worksheet-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
+@media print{.worksheet-text{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11pt}}
