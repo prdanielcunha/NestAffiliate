@@ -126,3 +126,13 @@ Sete objetos, cores, posições e toalha mantidos em todas as cenas; teste de co
 - Corrigidos complementos: quatro cores da receita (roxo/azul/verde/amarelo, 4/3/2/1), orientação da ponte, montagem e variações de robô/vulcão, comportamento do gelo e materiais magnéticos; placar da catapulta contém cinco tentativas; encerramento da garra não presume sucesso. Cartões de exemplo têm a imagem original de Lume como identidade, sem mostrar respostas ou esconderijos, e cores explícitas quando a pista já as indica. Não são ilustrações narrativas distintas de todos os desafios dinâmicos.
 - Arquivo privado: Aventura_em_Casa_Guia_dos_Pais_V3_Consolidado.pdf, 94.246.745 bytes, SHA-256 2aef5d1267e62ffd28e44ce8c2c01bfa99dd18dc1210b333b1b812f71e720296. Não publicar PDF integral em endereço público. O download do WebApp continua sendo o gerador local anterior (com os textos complementares corrigidos); ainda precisa servir o arquivo consolidado após a integração de entrega protegida.
 - Testes node tests/logic.cjs aprovados, incluindo novas regressões; comparação original-versus-consolidado e renderização real do PDF integral aprovadas. Pendentes: ilustrações exclusivas da lógica dinâmica das aventuras sem revelar pistas, prototipagem física, validação em celular e impressão, integração comercial segura e produção. Sem merge ou publicação.
+
+## V3.1 — Continuidade visual (2026-12-30)
+
+- 7 histórias e 100 etapas ilustradas revisadas visualmente; Sofia apaga as velas antes de servir o bolo, e a última cena do bolo representa uma lembrança. Davi fala e desenha no calendário em vez de exibir uma frase que não consta na arte.
+- 14 painéis de ação novos, duas capas, uma arte de certificado e uma cena neutra para as nove adivinhas de localização. Mesma menina, roupa e estrela Lume; sem resposta ou esconderijo revelado.
+- Tela de jogo, cartões impressos e gerador do guia partilham o mesmo mapeamento visual.
+- Guia consolidado privado: 251 páginas, 32 links internos, 207 páginas dos livretos atuais preservadas integralmente após as correções de Sofia/Davi. Banco de 16 cartões de desafios por faixa etária.
+- SHA256 do consolidado: 7a93e27c69865172e734b96581362bd0d4288188930c6264b75f0d447961fc45.
+- Testes locais: 90 combinações de aventura, 100 etapas e 14 painéis de ação aprovados. PDF renderizado integralmente; navegador interativo não validado neste ambiente, pois falta o executável Chromium. Nenhuma publicação de produção ou teste físico efetuado.
+- Gerador do WebApp executado com Canvas real: 179 páginas e todas as 100 etapas; é a versão compacta gerada localmente, distinta do consolidado de 251 páginas que preserva os livretos originais.

@@ -1,7 +1,7 @@
 const vm=require('vm'),fs=require('fs'),assert=require('node:assert/strict');
 const fake={querySelector:()=>null,querySelectorAll:()=>[],addEventListener:()=>{}};
 const c=vm.createContext({document:fake,window:{addEventListener(){}},localStorage:{getItem(){return null},setItem(){}},location:{hash:''},console});
-vm.runInContext(fs.readFileSync(__dirname+'/../js/data.js','utf8')+'\n'+fs.readFileSync(__dirname+'/../js/app.js','utf8').replace(/\nrender\(\);\s*$/,'')+';globalThis.api={makePlan,viewInicio,viewAgora,viewAventura,preparoHTML,adventureClues,viewMissao,viewHistoria,storyVisual,storyScene,viewExplorar,quickResults,S,pistas,rotaTexto,LOCAIS,AVS,TODAS,HISTORIAS,MISSION_DETAIL,viewCertificado,STEP_ART,STEP_SHEETS,STEP_BOUNDS,STEP_ROW_X,stepSource,stepArt,missionPrint,activityArt,examplePlan,adventureOpening};',c);
+vm.runInContext(fs.readFileSync(__dirname+'/../js/data.js','utf8')+'\n'+fs.readFileSync(__dirname+'/../js/app.js','utf8').replace(/\nrender\(\);\s*$/,'')+';globalThis.api={makePlan,viewInicio,viewAgora,viewAventura,preparoHTML,adventureClues,viewMissao,viewHistoria,storyVisual,storyScene,viewExplorar,quickResults,S,pistas,rotaTexto,LOCAIS,AVS,TODAS,HISTORIAS,MISSION_DETAIL,viewCertificado,STEP_ART,STEP_SHEETS,STEP_BOUNDS,STEP_ROW_X,stepSource,stepArt,missionPrint,activityArt,examplePlan,adventureOpening,adventureScene,ADVENTURE_ART};',c);
 const a=c.api;
 for(const id of ['aventura','aventura2'])for(const age of [6,7,8,9,10])for(const mins of [20,45,60])for(const hides of [[],['Sofá'],a.LOCAIS.map(x=>x[0])]){
 const plan=a.makePlan(id,{age,minutes:mins,hideouts:hides,materials:[]});assert.equal(plan.pistas.length,mins===20?3:mins===45?6:8);assert(plan.hideouts.every(x=>hides.includes(x)));assert.equal(new Set(plan.pistas.map(x=>x.titulo)).size,plan.pistas.length);assert.match(plan.rota,/Tesouro com o adulto/);assert(plan.pistas.every(p=>p.texto&&p.resposta&&p.dicas.length));
@@ -45,7 +45,7 @@ const rosa=a.HISTORIAS.find(h=>h.id==='gentileza');const rosaPanels=new Set();fo
 
 const miguel=a.HISTORIAS.find(h=>h.id==='dormir');const miguelPanels=new Set();for(let i=0;i<miguel.partes.length;i++){const q=a.storyScene(miguel.id,i);assert.match(a.storyVisual(miguel,i),new RegExp('data-story-scene="'+q.number+'"'));assert.notEqual(q.number,2,'rejected duplicate character panel');if(typeof miguel.partes[i]==='string'){assert(!miguelPanels.has(q.number));miguelPanels.add(q.number)}else assert.equal(q.number,a.storyScene(miguel.id,i-1).number);}assert.equal(miguelPanels.size,9);assert.equal(a.storyScene('dormir','cover').number,9);
 
-const sofia=a.HISTORIAS.find(h=>h.id==='aniversario');const sofiaPanels=new Set();for(let i=0;i<sofia.partes.length;i++){const q=a.storyScene(sofia.id,i);assert.match(a.storyVisual(sofia,i),new RegExp('data-story-scene="'+q.number+'"'));assert.notEqual(q.number,6,'rejected six candles');if(typeof sofia.partes[i]==='string'){assert(!sofiaPanels.has(q.number));sofiaPanels.add(q.number)}else assert.equal(q.number,a.storyScene(sofia.id,i-1).number);}assert.equal(sofiaPanels.size,9);assert.equal(a.storyScene('aniversario',8).src,'assets/historias/sofia-sete-velas-v3.png');
+const sofia=a.HISTORIAS.find(h=>h.id==='aniversario');const sofiaPanels=new Set();for(let i=0;i<sofia.partes.length;i++){const q=a.storyScene(sofia.id,i);assert.match(a.storyVisual(sofia,i),new RegExp('data-story-scene="'+q.number+'"'));assert.notEqual(q.number,6,'rejected six candles');if(typeof sofia.partes[i]==='string'){assert(!sofiaPanels.has(q.number));sofiaPanels.add(q.number)}else assert.equal(q.number,a.storyScene(sofia.id,i-1).number);}assert.equal(sofiaPanels.size,9);assert.equal(a.storyScene('aniversario',7).src,'assets/historias/sofia-sete-velas-v3.png');
 
 const davi=a.HISTORIAS.find(h=>h.id==='familia');const daviPanels=new Set();for(let i=0;i<davi.partes.length;i++){const q=a.storyScene(davi.id,i);assert.match(a.storyVisual(davi,i),new RegExp('data-story-scene="'+q.number+'"'));if(typeof davi.partes[i]==='string'){assert(!daviPanels.has(q.number));daviPanels.add(q.number)}else assert.equal(q.number,a.storyScene(davi.id,i-1).number);}assert.equal(daviPanels.size,9);assert.equal(a.storyScene('familia',1).h,286);
 
@@ -73,3 +73,22 @@ const volcano=a.TODAS.find(x=>x.id==='vulcao');assert.match(volcano.variacao,/ad
 assert.doesNotMatch(a.TODAS.find(x=>x.id==='ponte').variacao,/de costas/);
 assert.match(a.TODAS.find(x=>x.id==='gelo-sal').imprimivel,/em certas condições/);
 console.log('PASS: additional illustrated recipe and safety guidance synchronized.');
+
+const visualKeys=new Set();
+for(const id of ['aventura','aventura2'])for(const age of [6,8])for(const hides of [[],a.LOCAIS.map(l=>l[0])]){
+ const plan=a.makePlan(id,{age,minutes:60,hideouts:hides,materials:[]});
+ a.S.progress.plans[id]=plan;a.S.progress[a.AVS[id].status]='playing';
+ for(const [i,p] of plan.pistas.entries()){
+  a.S.progress[a.AVS[id].step]=i;
+  const v=a.adventureScene(p);assert(v.w>0&&v.h>0&&v.x+v.w<=v.fullW&&v.y+v.h<=v.fullH);
+  assert(fs.existsSync(__dirname+'/../'+v.src));
+  assert(a.viewAventura(id).includes('data-adventure-art="'+v.set+'-'+v.i+'"'));
+  assert(a.adventureClues(id).includes('data-adventure-art="'+v.set+'-'+v.i+'"'));
+  if(hides.includes(p.titulo)){assert.equal(v.i,0);assert.equal(v.set,'jovens');assert(!v.alt.includes(p.titulo));}
+  else visualKeys.add(v.set+'-'+v.i);
+ }
+}
+assert.equal(visualKeys.size,14);
+assert.match(a.HISTORIAS.find(h=>h.id==='aniversario').partes[7],/velinhas/);
+assert.match(a.HISTORIAS.find(h=>h.id==='aniversario').partes[9],/comeu/);
+console.log('PASS: all 14 non-spoiler action panels, all nine location riddles use neutral art, print and live scene parity; cake sequence corrected.');

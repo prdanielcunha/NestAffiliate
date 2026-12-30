@@ -223,3 +223,6 @@ body{background:radial-gradient(ellipse at 80% 0,#f1e4c9 0,transparent 46%),#f8f
 
 /* V3: each narrative panel is shown in full, without cropping the atlas or hiding the text. */
 .story-hero{max-width:640px;margin-inline:auto}.story-hero .story-scene{border:0;border-radius:24px}.story-hero .story-scene img,.mission-card .story-scene img{aspect-ratio:auto!important;object-fit:fill!important}.mission-card>.story-scene{width:100%;border:0;border-radius:0}.experience-resume .story-scene{width:76px;flex:0 0 76px;border-radius:12px}.story .pause{line-height:1.55}
+
+/* The same action panel in play and printable clues. */
+.adventure-illustration{width:min(100%,300px);margin:16px auto}.adventure-cell{border-radius:14px}.certificate-art{display:block;width:min(100%,230px);height:auto;border-radius:14px;margin:0 auto 14px}.treasure-clue .adventure-cell{float:left;width:88px;margin:0 12px 6px 0;border-radius:8px}.treasure-clue::after{content:"";display:block;clear:both}@media print{.treasure-clue .adventure-cell{width:62px;margin:0 8px 6px 0}.certificate-art{width:110px}}

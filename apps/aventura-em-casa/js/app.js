@@ -204,11 +204,11 @@ function storyVisual(h,index,lazy=false){const q=storyScene(h.id,index);if(!q)re
 const cardHistoria=h=>`<a class="card mission-card" href="#/historia/${h.id}">${storyVisual(h,"cover",true)}<div class="mission-body"><span class="badge">${esc(h.tema)} · ${h.min} min</span><h3 style="margin-top:8px">${esc(h.titulo)}</h3><p>${esc(h.resumo)}</p>${S.progress.storiesRead.includes(h.id)?'<p class="small">★ Já lida juntinhos</p>':''}</div></a>`;
 const lume=txt=>`<div class="lume"><div class="star" aria-hidden="true">⭐</div><p style="margin:0"><strong>Lume:</strong> ${txt}</p></div>`;
 const AVS={
- aventura:{dados:AVENTURA,img:'assets/casa.webp',rota:'Sofá → livro → cozinha → cama → planta → baú',
+ aventura:{dados:AVENTURA,img:'assets/aventuras/chave-capa.webp',rota:'Sofá → livro → cozinha → cama → planta → baú',
   esconderijos:['Sofá · atrás da almofada','Livro · entre as páginas','Cozinha · fruteira ou mesa','Cama · debaixo do travesseiro','Planta · pertinho do vaso','Baú · debaixo da mesa'],
   certTitulo:'Explorador da Estrela Perdida',certTexto:'seguiu todas as pistas da sua aventura e encontrou a Chave da Estrela.',
   status:'adventureStatus',step:'adventureStep',fim:'adventureFinishedAt',stamp:'aventura'},
- aventura2:{dados:AVENTURA2,img:'assets/aventura2.webp',rota:'Porta → janela → espelho → guarda-roupa → mesa de estudo → cortina → baú',
+ aventura2:{dados:AVENTURA2,img:'assets/aventuras/mapa-capa.webp',rota:'Porta → janela → espelho → guarda-roupa → mesa de estudo → cortina → baú',
   esconderijos:['Porta de entrada · lado de dentro','Janela · pertinho do vidro','Banheiro · só no espelho','Guarda-roupa · lado de fora','Cadeira ou mesa de estudo','Cortina ou varanda · com adulto'],
   certTitulo:AVENTURA2.certificado?.titulo||'Guardião das Sete Portas',
   certTexto:'concluiu os desafios do mapa e encontrou o Baú das Sete Luzes.',
@@ -226,6 +226,35 @@ const LOCAIS=[
  ['Almofada','ao lado de uma almofada no chão','Sou fofa e posso abraçar o seu descanso.','Procure uma almofada no chão.'],
  ['Estante baixa','sobre uma prateleira ao alcance','Guardo objetos lado a lado, sem precisar subir.','Olhe somente a prateleira baixa indicada.']
 ];
+const ADVENTURE_BOUNDS={jovens:[[0,420,840,1261],[0,414,829,1247]],maiores:[[0,418,836,1254],[0,418,836,1254]]};
+// Every live clue, including a previously saved route, resolves to a spoiler-free action illustration.
+const ADVENTURE_ART={
+ 'As três cores':['jovens',1,'A exploradora observa ao redor com Lume'],
+ 'O código das cores':['jovens',1,'A exploradora procura as cores indicadas somente com os olhos'],
+ 'O eco':['jovens',2,'A exploradora imita palmas enquanto Lume escuta'],
+ 'O nome secreto':['jovens',3,'A exploradora imita um som, sem mostrar o animal'],
+ 'A estátua':['jovens',4,'A exploradora faz uma pose firme no chão'],
+ 'O barco imaginário':['jovens',5,'A exploradora imagina uma viagem sem revelar objetos'],
+ 'O dia feliz':['jovens',6,'A exploradora conta algo feliz a Lume'],
+ 'O detetive de formas':['jovens',7,'A exploradora olha ao redor, sem mostrar as formas procuradas'],
+ 'O último segredo':['jovens',8,'A exploradora e Lume celebram juntas'],
+ 'O enigma dos números':['maiores',0,'A exploradora pensa no próximo número, sem revelar a resposta'],
+ 'A memória do guardião':['maiores',1,'A exploradora ouve atentamente Lume, sem mostrar as palavras'],
+ 'A palavra secreta':['maiores',2,'A exploradora fala e Lume escuta'],
+ 'O enigma da luz':['maiores',3,'A exploradora segura uma lanterna desligada e pensa'],
+ 'O mapa mental':['maiores',4,'A exploradora imagina lugares sem mostrar mapa ou respostas'],
+ 'O guardião gentil':['maiores',5,'A exploradora oferece ajuda a Lume']
+};
+const CERTIFICATE_ART='assets/aventuras/certificado.webp';
+function adventureScene(p){
+ const [set,i,alt]=ADVENTURE_ART[p.titulo]||['jovens',0,'A exploradora lê uma pista em branco junto de Lume, sem revelar o esconderijo'];
+ const [xs,ys]=ADVENTURE_BOUNDS[set],col=i%3,row=Math.floor(i/3),x=xs[col]+3,y=ys[row]+3,w=xs[col+1]-x-3,h=ys[row+1]-y-3;
+ return {src:'assets/aventuras/'+set+'.webp',fullW:xs[3],fullH:ys[3],x,y,w,h,alt,set,i};
+}
+function adventureVisual(p){
+ const q=adventureScene(p),style='--cell-ratio:'+q.w+'/'+q.h+';--sheet-w:'+100*q.fullW/q.w+'%;--sheet-h:'+100*q.fullH/q.h+'%;--sheet-left:'+(-100*q.x/q.w)+'%;--sheet-top:'+(-100*q.y/q.h)+'%';
+ return '<span class="step-art-cell adventure-cell" data-adventure-art="'+q.set+'-'+q.i+'" style="'+style+'"><img src="'+q.src+'" alt="'+esc(q.alt)+'" decoding="async"></span>';
+}
 const activePlan=id=>S.progress.plans[id];
 // Before personalization, print and adult answers use the same safe example.
 const examplePlan=id=>makePlan(id,{age:8,minutes:45,hideouts:['Sofá','Livro','Mesa'],materials:[]});
@@ -414,6 +443,7 @@ function viewAventura(id){
   <div class="eyebrow">${esc(d.titulo)}</div><h1>Pista ${i+1} de ${total}</h1>
   <div class="progress"><i style="width:${((i+1)/total)*100}%"></i></div>
   <div class="card"><p>${esc(comNome(p.entrega))}</p></div>
+  <figure class="adventure-illustration">${adventureVisual(p)}</figure>
   <div class="pista">“${esc(comNome(p.texto))}”</div>
   ${p.extra?`<div class="card"><p>${esc(comNome(p.extra))}</p></div>`:''}
   <div id="dicas"></div><div id="resposta"></div>
@@ -460,7 +490,7 @@ function viewCertificado(id){
  const data=dateLabel(id);
  return `<div class="eyebrow" style="text-align:center">${esc(d.titulo)} · concluída</div>
  <h1 style="text-align:center">Parabéns, ${esc(nome())}! 🎉</h1>
- <div class="cert"><div style="font-size:44px">⭐⭐⭐</div>
+ <div class="cert"><img class="certificate-art" src="${CERTIFICATE_ART}" alt="Lume e a exploradora celebram a conquista">
  <div class="eyebrow">Certificado oficial</div><h2 style="margin:8px 0">${esc(comNome(a.certTitulo))}</h2>
  ${/^Certificamos/.test(a.certTexto)?`<div class="name">${esc(nome())}</div><p>${esc(comNome(a.certTexto).replace('Certificamos que '+nome(),'').trim().replace(/\s*Data:.*$/,''))}</p>`:`<p>Este certificado prova que</p><div class="name">${esc(nome())}</div><p>${esc(comNome(a.certTexto))}</p>`}
  ${data?`<p class="small">Data da aventura: ${data}</p>`:''}
@@ -481,7 +511,7 @@ function viewPassaporte(){
  <h2>Certificados das grandes aventuras</h2><div class="feature-grid">${Object.entries(AVS).map(([id,v])=>`<a class="card certificate-link" href="#/certificado/${id}"><img src="${v.img}" alt=""><div><h3>${esc(v.certTitulo)}</h3><p>${earned(id)?'Conquistado · abrir certificado':'Conclua a aventura para liberar'}</p></div></a>`).join('')}</div>`;
 }
 function passportPrint(){return `<section class="print-sheet explorer-print"><header class="print-brand"><img src="assets/casa.webp" alt=""><div><p>Aventura em Casa</p><h2>Meu Passaporte de Explorador</h2><p>Nome: ${esc(nome())} · Idade: ${S.profile.age}</p></div></header><p>Em cada conquista, pinte a estrela, desenhe o seu símbolo ou peça ao guardião para assinar.</p><div class="passport-seals">${CARIMBOS.map(c=>passportStamp(c,true)).join('')}</div><div class="memory-line"><strong>Minha lembrança favorita:</strong> ________________________________________</div></section>`}
-function certificatePrint(id){if(!earned(id))return '';const v=AVS[id];return `<section class="print-sheet"><article class="certificate-paper"><img src="${v.img}" alt=""><div class="certificate-inner"><p class="eyebrow">Aventura em Casa · Certificado de conquista</p><h2>${esc(comNome(v.certTitulo))}</h2><p>Com alegria, celebramos</p><div class="certificate-name">${esc(nome())}</div><p>${esc(comNome(v.certTexto))}</p><p>${dateLabel(id)?'Data: '+dateLabel(id):'Data: __________________'}</p><div class="signature">________________________________<br>Guardião da aventura</div></div></article></section>`}
+function certificatePrint(id){if(!earned(id))return '';const v=AVS[id];return `<section class="print-sheet"><article class="certificate-paper"><img src="${CERTIFICATE_ART}" alt="Lume e a exploradora celebram a conquista"><div class="certificate-inner"><p class="eyebrow">Aventura em Casa · Certificado de conquista</p><h2>${esc(comNome(v.certTitulo))}</h2><p>Com alegria, celebramos</p><div class="certificate-name">${esc(nome())}</div><p>${esc(comNome(v.certTexto))}</p><p>${dateLabel(id)?'Data: '+dateLabel(id):'Data: __________________'}</p><div class="signature">________________________________<br>Guardião da aventura</div></div></article></section>`}
 
 function viewPais(){
  const n=S.progress.stamps.length;
@@ -502,7 +532,7 @@ function viewPais(){
  <p class="small">O progresso fica salvo neste aparelho, no navegador. Sem conta, sem senha.</p></div>
  <h2>Recomeçar</h2><div id="resetArea"><button class="cta ghost" data-action="reset1">Recomeçar do zero</button></div>`;
 }
-function adventureClues(id){const v=AVS[id];return `<section class="print-sheet"><header class="print-brand"><div><p>Aventura em Casa</p><h2>${esc(v.dados.titulo)}</h2><p>Cartões de pistas para recortar. ${activePlan(id)?'Roteiro personalizado.':'Roteiro de exemplo: prepare os locais ou crie sua própria rota antes de jogar.'}</p></div></header><div class="clue-grid">${pistas(id).map((p,i)=>`<div class="clue treasure-clue"><span class="clue-number">${i+1}</span><strong>Pista ${i+1}</strong><p>${esc(comNome(p.texto))}</p><small>Recorte na linha pontilhada.</small></div>`).join('')}</div></section>`}
+function adventureClues(id){const v=AVS[id];return `<section class="print-sheet"><header class="print-brand"><div><p>Aventura em Casa</p><h2>${esc(v.dados.titulo)}</h2><p>Cartões de pistas para recortar. ${activePlan(id)?'Roteiro personalizado.':'Roteiro de exemplo: prepare os locais ou crie sua própria rota antes de jogar.'}</p></div></header><div class="clue-grid">${pistas(id).map((p,i)=>`<div class="clue treasure-clue">${adventureVisual(p)}<span class="clue-number">${i+1}</span><strong>Pista ${i+1}</strong><p>${esc(comNome(p.texto))}</p><small>Recorte na linha pontilhada.</small></div>`).join('')}</div></section>`}
 function adventureMap(id){const v=AVS[id];return `<section class="print-sheet"><header class="print-brand"><img src="${v.img}" alt=""><div><p>Aventura em Casa</p><h2>Meu mapa de explorador</h2><p>${esc(v.dados.titulo)} · ${esc(nome())}${activePlan(id)?'':' · Roteiro de exemplo'}</p></div></header><p>Desenhe os lugares que você encontrou, trace seu caminho e marque o tesouro com um X.</p><div class="map-drawing"><span>★</span><span>✦</span><span>✦</span><span>Desenhe aqui o caminho da sua aventura</span></div><h3>Meu registro de pistas</h3><div class="map-checks">${pistas(id).map((p,i)=>`<span>☐ Pista ${i+1}</span>`).join('')}</div><p>O que mais gostei: __________________________________________________</p></section>`}
 function missionPrint(id){const m=missao(id);if(!m)return '';const [items,prep,learning,sub]=MISSION_DETAIL[id];return `<section class="print-sheet"><header class="print-brand">${activityArt(m,false)}<div><p>Aventura em Casa · Guia do adulto</p><h2>${esc(m.titulo)}</h2><p>${prep} min de preparo · ${m.min} min de atividade</p></div></header><p><strong>Objetivo:</strong> ${esc(m.objetivo)} · ${esc(learning)}</p><h3>Separe os materiais</h3>${activityDetailArt(m.id,"materials")}<p>${items.length?items.map(x=>'☐ '+esc(x)).join(' · '):'Nenhum obrigatório'}</p><p>Alternativa: ${esc(sub)}</p><h3>Como conduzir</h3><p>“${esc(comNome(m.fala))}”</p><ol>${m.passos.map((x,i)=>'<li class="illustrated-step">'+stepArt(m.id,i,true)+'<div>'+esc(comNome(x))+'</div></li>').join('')}</ol><p><strong>Segurança:</strong> ${esc(m.seguranca)}</p><p><strong>Encerramento:</strong> ${esc(comNome(m.fim))}</p>${m.imprimivel?'<p><strong>Folha da criança:</strong> '+esc(comNome(m.imprimivel))+'</p>':''}</section>`}
 function viewImprimir(){
