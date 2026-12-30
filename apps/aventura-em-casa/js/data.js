@@ -1401,3 +1401,25 @@ STORY_VISUALS.aniversario={"src":"assets/historias/sofia-cenas-v3.png","width":1
 STORY_VISUALS.familia={"src":"assets/historias/davi-piquenique-cenas-v3.png","width":1448,"height":1086,"x":[0,362,724,1086,1448],"y":[0,361,724,1086],"cover":9,"crop":{"1":[365,3,356,286],"2":[727,3,356,286]},"partMap":[0,1,1,2,3,3,4,5,6,6,7,8],"alt":["Davi marca o calendário enquanto a família prepara o piquenique","Davi triste com a chuva e a cesta pronta","O pai conversa com Davi sobre fazer o piquenique na sala","A avó estende a toalha xadrez, Alice põe uma almofada e a mãe abre a cesta","O pai toca violão, Alice dança e a família ri","Davi come sanduíche enquanto a família conversa e a chuva cai","A chuva para, Alice dorme e a avó ensina Davi a fazer um barquinho de papel","Davi marca o calendário e desenha casa e coração","A família reunida recorda o piquenique e ri junta","A família no piquenique na sala enquanto chove"]};
 
 STORY_VISUALS.natureza={"src":"assets/historias/luca-cenas-v3.png","width":1448,"height":1086,"x":[0,362,724,1086,1448],"y":[0,361,724,1086],"cover":9,"partMap":[0,1,1,2,3,3,4,5,6,6,7,8],"alt":["A professora entrega a Luca um copinho com algodão e três feijões","Luca observa o copinho na janela da cozinha","Luca conversa preocupado com a mãe sobre os feijões","Luca molha o algodão com uma colher de água","Uma das três sementes germina e mostra raiz branca e broto verde","Luca e a mãe observam o brotinho junto a uma régua","Luca e a mãe transplantam o feijão para um vaso de terracota","O feijoeiro tem flor branca e vagem verde; Luca guarda sementes em um envelope","Luca contempla o feijoeiro que cuidou","Luca sorrindo com o copinho de feijão","Três feijões em algodão úmido","Detalhe de um feijão germinando"]};
+
+
+// V3 consolidation: align supplemental cards with the approved illustrated sequence.
+missionById('arcoiris-copo').extra.itens=[
+ 'Camada 1 (embaixo): água roxa + 4 colheres de açúcar.',
+ 'Camada 2: água azul + 3 colheres de açúcar.',
+ 'Camada 3: água verde + 2 colheres de açúcar.',
+ 'Camada 4 (em cima): água amarela + 1 colher de açúcar.',
+ 'Use o mesmo volume inicial de água em cada copinho; despeje devagar sobre a colher.'
+];
+missionById('ponte').variacao='Mais novos: almofadas bem próximas. Mais velhos: planejem um caminho diferente, sempre de frente, com apoio do adulto e sem equilibrar objetos na cabeça.';
+missionById('robo').variacao='6–7 anos: adulto entrega o robô montado para decorar. 8–10 anos: criança planeja no papel e acrescenta uma antena de papelão com estrela de papel.';
+missionById('vulcao').dica='Se a espuma for pouca, observem e registrem o que aconteceu; com o adulto, repitam as quantidades da receita em temperatura ambiente, sem aproximar o rosto.';
+missionById('vulcao').variacao='6–7 anos: adulto monta e despeja; criança conta e observa de longe. 9–10 anos: criança registra as quantidades usadas pelo adulto e compara as erupções.';
+missionById('gelo-sal').extra.itens[2]='Desafio 3: levante o gelo sobre uma bandeja, sem caminhar com ele.';
+missionById('gelo-sal').extra.itens[3]='Pergunta: o que acontece com sal demais? Compare sobre a bandeja e registre o resultado, sem garantir que o gelo levantará.';
+missionById('gelo-sal').imprimivel=missionById('gelo-sal').imprimivel.replace('o sal derrete o gelo em volta do barbante, e a água congela de novo prendendo o barbante.','o sal pode derreter um pouco do gelo; em certas condições parte da água recongela e prende o barbante.');
+missionById('ima').extra.itens[2]='Tesoura fechada, segurada pelo adulto — a lâmina pode grudar, dependendo do metal.';
+missionById('ima').extra.itens[7]='Tampinha de metal — pode grudar se contiver ferro ou aço magnético.';
+missionById('ima').extra.itens[8]='Moeda — algumas grudam, outras não: teste e descubra.';
+missionById('braco-robotico').fim='Experiência de engenharia concluída! Carimbe o passaporte e registre o que funcionou e o que precisa de ajuste.';
+missionById('catapulta').imprimivel='PLACAR DA ESTRELA\nTentativa 1 ___  2 ___  3 ___  4 ___  5 ___  Total: ___\nDentro = 10 · Borda = 5 · Perto = 2\nO adulto opera ou usem a alternativa manual.\nAssinatura: ______________________';

@@ -66,3 +66,10 @@ console.log('PASS: 90 plans, every clue screen, no route/title/answer leak, safe
 
 for(const id of ["aventura","aventura2"]){a.S.progress.plans[id]=a.examplePlan(id);a.S.progress[a.AVS[id].status]="preparing";assert(a.preparoHTML(id).includes("esconderijos-seguros-v3.webp"));a.S.progress[a.AVS[id].status]="playing";assert(!a.viewAventura(id).includes("esconderijos-seguros-v3.webp"));assert(!a.adventureClues(id).includes("esconderijos-seguros-v3.webp"));}
 console.log("PASS: hiding guide only in adult preparation; not in gameplay or child cards.");
+
+const layers=a.TODAS.find(x=>x.id==='arcoiris-copo');
+assert.deepEqual(Array.from(layers.extra.itens.slice(0,4),x=>x.match(/água (\w+) \+ (\d)/).slice(1).join(':')),['roxa:4','azul:3','verde:2','amarela:1']);
+const volcano=a.TODAS.find(x=>x.id==='vulcao');assert.match(volcano.variacao,/adulto monta e despeja/);assert.doesNotMatch(volcano.dica,/morno/);
+assert.doesNotMatch(a.TODAS.find(x=>x.id==='ponte').variacao,/de costas/);
+assert.match(a.TODAS.find(x=>x.id==='gelo-sal').imprimivel,/em certas condições/);
+console.log('PASS: additional illustrated recipe and safety guidance synchronized.');
