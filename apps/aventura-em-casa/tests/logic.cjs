@@ -1,7 +1,7 @@
 const vm=require('vm'),fs=require('fs'),assert=require('node:assert/strict');
 const fake={querySelector:()=>null,querySelectorAll:()=>[],addEventListener:()=>{}};
 const c=vm.createContext({document:fake,window:{addEventListener(){}},localStorage:{getItem(){return null},setItem(){}},location:{hash:''},console});
-vm.runInContext(fs.readFileSync(__dirname+'/../js/data.js','utf8')+'\n'+fs.readFileSync(__dirname+'/../js/app.js','utf8').replace(/\nrender\(\);\s*$/,'')+';globalThis.api={makePlan,viewInicio,viewAgora,viewAventura,preparoHTML,adventureClues,viewMissao,viewHistoria,storyVisual,storyScene,viewExplorar,quickResults,S,pistas,rotaTexto,LOCAIS,AVS,TODAS,HISTORIAS,MISSION_DETAIL,viewCertificado,STEP_ART,STEP_SHEETS,STEP_BOUNDS,STEP_ROW_X,stepSource,stepArt,missionPrint,activityArt,examplePlan,adventureOpening,adventureScene,ADVENTURE_ART};',c);
+vm.runInContext(fs.readFileSync(__dirname+'/../js/data.js','utf8')+'\n'+fs.readFileSync(__dirname+'/../js/guide-v31-data.js','utf8')+'\n'+fs.readFileSync(__dirname+'/../js/app.js','utf8').replace(/\nrender\(\);\s*$/,'')+';globalThis.api={makePlan,viewInicio,viewAgora,viewAventura,preparoHTML,adventureClues,viewMissao,viewHistoria,storyVisual,storyScene,viewExplorar,quickResults,S,pistas,rotaTexto,LOCAIS,AVS,TODAS,HISTORIAS,MISSION_DETAIL,viewCertificado,STEP_ART,STEP_SHEETS,STEP_BOUNDS,STEP_ROW_X,stepSource,stepArt,missionPrint,activityArt,examplePlan,adventureOpening,adventureScene,ADVENTURE_ART,PDF31,viewDesafios,challengeBank,bankPrint};',c);
 const a=c.api;
 for(const id of ['aventura','aventura2'])for(const age of [6,7,8,9,10])for(const mins of [20,45,60])for(const hides of [[],['Sofá'],a.LOCAIS.map(x=>x[0])]){
 const plan=a.makePlan(id,{age,minutes:mins,hideouts:hides,materials:[]});assert.equal(plan.pistas.length,mins===20?3:mins===45?6:8);assert(plan.hideouts.every(x=>hides.includes(x)));assert.equal(new Set(plan.pistas.map(x=>x.titulo)).size,plan.pistas.length);assert.match(plan.rota,/Tesouro com o adulto/);assert(plan.pistas.every(p=>p.texto&&p.resposta&&p.dicas.length));
@@ -92,3 +92,8 @@ assert.equal(visualKeys.size,14);
 assert.match(a.HISTORIAS.find(h=>h.id==='aniversario').partes[7],/velinhas/);
 assert.match(a.HISTORIAS.find(h=>h.id==='aniversario').partes[9],/comeu/);
 console.log('PASS: all 14 non-spoiler action panels, all nine location riddles use neutral art, print and live scene parity; cake sequence corrected.');
+
+for(const m of a.TODAS){const q=a.PDF31.activities[m.id];assert.equal(q.steps.length,m.passos.length);assert(a.activityArt(m).includes('data-pdf-page="'+q.cover.page+'"'));for(let i=0;i<m.passos.length;i++)assert(a.stepArt(m.id,i).includes('data-pdf-page="'+q.steps[i].page+'"'));}
+for(const h of a.HISTORIAS){const q=a.PDF31.stories[h.id];assert.equal(q.parts.length,h.partes.length);for(let i=0;i<h.partes.length;i++)assert(a.storyVisual(h,i).includes('data-pdf-page="'+q.parts[i].page+'"'));}
+for(const age of [6,8]){const ui=a.viewDesafios(age),print=a.bankPrint(age);assert.equal(a.challengeBank(age).length,8);assert.equal((ui.match(/data-adventure-art=/g)||[]).length,8);assert.equal((print.match(/data-adventure-art=/g)||[]).length,8);for(const p of a.challengeBank(age)){assert(ui.includes(p.texto));assert(print.includes(p.texto));}}
+console.log('PASS: PDF V3.1 artwork coordinates for all 20 activity covers, 100 steps, 7 stories and the 16-card bank.');

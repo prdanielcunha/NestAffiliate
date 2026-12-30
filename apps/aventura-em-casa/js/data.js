@@ -72,7 +72,7 @@ const AVENTURA={
  ]
 };
 const MISSOES=[
-{id:'forte',titulo:'Forte Relâmpago',cat:'construir',min:20,idade:'6–10 anos',idadeMin:6,idadeMax:10,materialTipo:'casa',local:'dentro',energia:'acalmar',objetivo:"Construir um abrigo e ler a história da Lume juntinhos.",clima:'Construir juntos',bagunca:'Bagunça média',img:'assets/forte.webp',tags:['chuva','construir','historia','acalmar'],
+{id:'forte',titulo:'Forte Relâmpago',cat:'construir',min:20,idade:'6–10 anos',idadeMin:6,idadeMax:10,materialTipo:'casa',local:'dentro',energia:'acalmar',objetivo:"Monte um abrigo e leia a história da Lume em família.",clima:'Construir juntos',bagunca:'Bagunça média',img:'assets/forte.webp',tags:['chuva','construir','historia','acalmar'],
  materiais:'2 lençóis ou cobertores, 4 cadeiras, almofadas, lanterna.',
  fala:'Engenheira, temos 10 minutos para construir o forte mais seguro da casa. Por onde começamos?',
  passos:['Marque 10 minutos no relógio: o forte precisa ficar pronto antes. Ela é a engenheira-chefe; você segura, amarra e obedece.','Se travar, sugira: “Duas cadeiras de costas, lençol por cima?”','Dentro do forte, acenda a lanterna e leia a história pronta “A noite em que a Estrela Lume pediu abrigo”, do começo ao fim. Você não precisa inventar nada.','Quem desmonta é a equipe inteira, contando até 20.'],

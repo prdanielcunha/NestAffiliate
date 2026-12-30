@@ -136,3 +136,12 @@ Sete objetos, cores, posições e toalha mantidos em todas as cenas; teste de co
 - SHA256 do consolidado: 7a93e27c69865172e734b96581362bd0d4288188930c6264b75f0d447961fc45.
 - Testes locais: 90 combinações de aventura, 100 etapas e 14 painéis de ação aprovados. PDF renderizado integralmente; navegador interativo não validado neste ambiente, pois falta o executável Chromium. Nenhuma publicação de produção ou teste físico efetuado.
 - Gerador do WebApp executado com Canvas real: 179 páginas e todas as 100 etapas; é a versão compacta gerada localmente, distinta do consolidado de 251 páginas que preserva os livretos originais.
+
+## V3.1 — Paridade completa do guia no WebApp
+
+- Referência canônica: PDF consolidado de 251 páginas, SHA256 7a93e27c69865172e734b96581362bd0d4288188930c6264b75f0d447961fc45.
+- O manifesto `js/guide-v31-data.js` deriva do próprio PDF: fontes raster idênticas (hash RGB), coordenadas exatas de 20 capas de atividades, 100 passos, 7 capas de histórias, 65 cenas e 21 pausas que reutilizam a cena pertinente; páginas de materiais e segurança quando presentes.
+- Banco de 16 cartões com Lume por idade, acessível na área dos pais e impressão; pistas coloridas com os três marcadores do PDF. Fichas de impressão incluem orientações extras, variantes e dicas.
+- `guia.html` deixa de oferecer o gerador reduzido de 179 páginas ou a V2.9 como download principal. Junta o conteúdo original de 27 livretos e 44 páginas complementares usando pdf-lib local com licenças. Os 32 destinos clicáveis e marcadores são recriados com os mesmos títulos e destinos.
+- Validação local: todos os 251 pares de páginas tiveram igualdade de renderização (0,8x) e texto extraído; 32 links, 32 marcadores, destinos idênticos. Testes das 90 combinações e das 100 etapas aprovados.
+- O arquivo recomposto tem 104.463.117 bytes; não é binariamente idêntico ao original (estrutura PDF diferente), mas mantém as páginas. A entrega comercial e a liberação em produção não foram executadas; a execução no navegador real ainda requer homologação. Nenhum material anterior foi apagado.
