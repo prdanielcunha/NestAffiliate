@@ -63,3 +63,6 @@ for(const id of ['aventura','aventura2']){
  }
 }
 console.log('PASS: 90 plans, every clue screen, no route/title/answer leak, safe default example and printable cards.');
+
+for(const id of ["aventura","aventura2"]){a.S.progress.plans[id]=a.examplePlan(id);a.S.progress[a.AVS[id].status]="preparing";assert(a.preparoHTML(id).includes("esconderijos-seguros-v3.webp"));a.S.progress[a.AVS[id].status]="playing";assert(!a.viewAventura(id).includes("esconderijos-seguros-v3.webp"));assert(!a.adventureClues(id).includes("esconderijos-seguros-v3.webp"));}
+console.log("PASS: hiding guide only in adult preparation; not in gameplay or child cards.");
