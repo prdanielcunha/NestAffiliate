@@ -300,14 +300,14 @@ const cardAventura=id=>{const a=AVS[id];const st=S.progress[a.status];
 function viewInicio(){
  const current=['aventura','aventura2'].find(id=>['playing','preparing'].includes(S.progress[AVS[id].status]));const resume=resumeExperience();
  return `<section class="welcome"><div class="welcome-copy"><p class="eyebrow">Brincadeiras longe da tela</p><h1>Mais tempo juntos.<br>Menos tempo nas telas.</h1><p class="lead">Encontre uma atividade para hoje, com o tempo e o espaço que você tem.</p><a class="cta" href="#/agora">Encontrar uma brincadeira <span aria-hidden="true">→</span></a><p class="small">Para famílias com crianças de 6 a 10 anos.</p></div><img src="assets/casa.webp" alt="Família explorando a casa com um baú de tesouro"></section>
- <div class="home-counts"><span><b>2</b> aventuras</span><span><b>${TODAS.length}</b> atividades</span><span><b>${HISTORIAS.length}</b> histórias</span></div>
+ <nav class="home-counts" aria-label="Acesso rápido"><a href="#/categoria/aventuras"><b>2</b> aventuras <span aria-hidden="true">↗</span></a><a href="#/explorar"><b>${TODAS.length}</b> atividades <span aria-hidden="true">↗</span></a><a href="#/categoria/historias"><b>${HISTORIAS.length}</b> histórias <span aria-hidden="true">↗</span></a></nav>
  ${current?`<a class="resume card" href="#/${current}"><div><strong>Continuar sua aventura</strong><p>${esc(AVS[current].dados.titulo)} · ${S.progress[AVS[current].status]==='playing'?'pista '+(S.progress[AVS[current].step]+1)+' de '+pistas(current).length:'preparo'}</p></div><span>→</span></a>`:''}
  ${resume?'<a class="resume experience-resume card" href="'+resume.href+'">'+(resume.missionId?activityArt(missao(resume.missionId)):resume.storyId?storyVisual(HISTORIAS.find(h=>h.id===resume.storyId),resume.storyIndex,true):'<img src="'+resume.img+'" alt="">')+'<div><strong>Continuem de onde pararam</strong><p>'+esc(resume.title)+' · '+esc(resume.label)+'</p></div><span>→</span></a>':''}
  <div class="section-head"><h2>O que vocês querem fazer?</h2></div>
  <div class="world-grid">${CATEGORIAS.map(c=>{const img=categoryArt[c.id];return `<a class="world card" href="#/categoria/${c.id}">${img?`<img src="${img}" alt="" loading="lazy">`:`<div class="world-symbol" aria-hidden="true">${c.icon}</div>`}<div><h3>${esc(c.nome)}</h3><p>${esc(c.desc)}</p></div></a>`}).join('')}</div>
  <div class="section-head"><h2>Grandes aventuras</h2><a href="#/categoria/aventuras">Ver todas →</a></div><div class="feature-grid">${cardAventura('aventura')}${cardAventura('aventura2')}</div>
  <div class="section-head"><h2>Um momento de leitura</h2><a href="#/categoria/historias">Ver histórias →</a></div><div class="feature-grid">${HISTORIAS.slice(0,2).map(cardHistoria).join('')}</div>
- <a class="resume card" href="#/passaporte"><div><strong>Seu passaporte</strong><p>${S.progress.stamps.length} de ${TOTAL_CARIMBOS} conquistas</p></div><span>→</span></a>
+ <div class="home-tools"><a class="card tool-tile" href="#/desafios"><img src="assets/aventuras/chave-capa.webp" alt="" loading="lazy"><div><h3>Desafios com Lume</h3><p>16 cartões prontos para brincar</p></div><span aria-hidden="true">→</span></a><a class="card tool-tile" href="guia.html"><div class="tool-symbol" aria-hidden="true">▤</div><div><h3>Guia dos Pais V3.1</h3><p>251 páginas para consultar ou imprimir</p></div><span aria-hidden="true">→</span></a></div><a class="resume card" href="#/passaporte"><div><strong>Seu passaporte</strong><p>${S.progress.stamps.length} de ${TOTAL_CARIMBOS} conquistas</p></div><span>→</span></a>
  <p class="small">A tela fica com o adulto. A brincadeira acontece no mundo real. <a href="#/pais"><strong>Orientações aos pais →</strong></a></p>`;
 }
 let quick={age:S.profile.age,minutes:20,local:'dentro',materials:'none'};
@@ -319,13 +319,14 @@ function viewAgora(){
  <label for="qloc">Onde vocês vão brincar?</label><select id="qloc">${opts([['dentro','Dentro de casa'],['fora','Ao ar livre']],quick.local)}</select>
  <label for="qmat">Materiais disponíveis</label><select id="qmat">${opts([['none','Sem materiais'],['paper','Papel e lápis'],['house','Materiais variados de casa'],['sucata','Papelão e sucata'],['cozinha','Ingredientes de cozinha']],quick.materials)}</select>
  <button class="cta" type="submit">Encontrar opções →</button></form><div id="quick-result" aria-live="polite"></div>
- <h2>Outras formas de explorar</h2><div class="grid">${ATALHOS.map(a=>`<a class="card" href="#/atalho/${a.id}"><div class="icon">${a.icon}</div><h3>${a.nome}</h3><p>${a.desc}</p></a>`).join('')}</div><p><a class="cta ghost" href="#/explorar">Buscar no catálogo completo</a></p>`;
+ <h2>Outras formas de explorar</h2><div class="grid">${ATALHOS.map(a=>`<a class="card" href="#/atalho/${a.id}"><div class="tool-symbol" aria-hidden="true">✦</div><h3>${a.nome}</h3><p>${a.desc}</p></a>`).join('')}</div><p><a class="cta ghost" href="#/explorar">Buscar no catálogo completo</a></p>`;
 }
 function quickResults(){
  const q=quick;
+ const score=m=>(S.progress.completedMissions.includes(m.id)?100:0)-(S.progress.favorites.includes(m.id)?20:0)+Math.abs(q.minutes-m.min);
  const list=TODAS.filter(m=>q.age>=m.idadeMin&&q.age<=m.idadeMax&&m.min<=q.minutes&&(m.local===q.local||m.local==='ambos')&&
- (['none','paper'].includes(q.materials)?['cores','quintal'].includes(m.id):['cores','quintal'].includes(m.id)||m.materialTipo===(q.materials==='house'?'casa':q.materials)));
- return `<h2>${list.length?'Ideias para vocês':'Outras opções para hoje'}</h2><p class="small">${['none','paper'].includes(q.materials)?'Opções sem materiais obrigatórios.':'Confira a lista completa de materiais antes de começar.'}</p><div class="feature-grid">${list.slice(0,3).map(cardMissao).join('')}</div>
+ (['none','paper'].includes(q.materials)?['cores','quintal'].includes(m.id):['cores','quintal'].includes(m.id)||m.materialTipo===(q.materials==='house'?'casa':q.materials))).sort((a,b)=>score(a)-score(b));
+ return `<h2>${list.length?list.length+' '+(list.length===1?'ideia':'ideias')+' para vocês':'Outras opções para hoje'}</h2><p class="small">${q.age} anos · até ${q.minutes} min · ${q.local==='dentro'?'dentro de casa':'ao ar livre'}</p><p class="small">${['none','paper'].includes(q.materials)?'Opções sem materiais obrigatórios.':'Confira a lista completa de materiais antes de começar.'}</p><div class="feature-grid">${list.map(cardMissao).join('')}</div>
  ${q.local==='dentro'&&q.minutes>=20?`<button class="resume card quick-adventure" data-action="quick-adventure"><div><strong>Uma caça ao tesouro adaptada</strong><p>Partindo de 20 minutos; pode ser só com as falas do adulto.</p></div><span>→</span></button>`:''}
  ${q.local==='dentro'?`<a class="resume card" href="#/categoria/historias"><div><strong>Um momento de história</strong><p>Leia em voz alta, sem preparar materiais.</p></div><span>→</span></a>`:''}
  <p><a class="cta ghost" href="#/explorar">Ver todas as atividades</a></p>`;
@@ -341,7 +342,7 @@ function listaAtalho(id){
 }
 function viewAtalho(id){
  const a=ATALHOS.find(x=>x.id===id)||ATALHOS[0];const lista=listaAtalho(id);
- return `<a class="back" href="#/agora">← Voltar</a><h1>${a.icon} ${a.nome}</h1>
+ return `<a class="back" href="#/agora">← Voltar</a><h1>${esc(a.nome)}</h1>
  ${id==='historia'?`<div style="display:grid;gap:14px">${HISTORIAS.map(cardHistoria).join('')}</div><h2>Missões com história e roteiro</h2>`:''}
  <div style="display:grid;gap:14px">${lista.map(cardMissao).join('')||'<p>Nada aqui ainda.</p>'}</div>`;
 }
@@ -361,34 +362,29 @@ const sel=(id,label,opts)=>`<div><label for="f-${id}">${label}</label>
  <select id="f-${id}" data-filtro="${id}"><option value="">Todas</option>
  ${opts.map(([v,t])=>`<option value="${v}" ${filtros[id]===String(v)?'selected':''}>${t}</option>`).join('')}</select></div>`;
 function viewExplorar(){
- const lista=aplicarFiltros();
- return `<h1>Explorar</h1><p class="lead">2 aventuras, 7 histórias e 20 atividades. Busque ou filtre pelo seu dia.</p>
- <div class="grid">${CATEGORIAS.map(c=>`<a class="card" href="#/categoria/${c.id}"><div class="icon">${c.icon}</div><h3>${c.nome}</h3><p>${c.desc}</p></a>`).join('')}</div>
- ${S.progress.favorites.length?`<h2>Favoritos</h2><div class="feature-grid">${TODAS.filter(m=>S.progress.favorites.includes(m.id)).map(cardMissao).join('')}</div>`:''}<h2>Buscar atividades</h2>
- <label for="busca">Buscar por nome, material ou clima</label>
- <input id="busca" type="search" placeholder="Ex.: robô, vulcão, almofada…" value="${esc(filtros.q)}" autocomplete="off">
- <div class="filtros">
+ const lista=aplicarFiltros(),active=Object.values(filtros).filter(Boolean).length;
+ return `<header class="page-head"><h1>Explorar</h1><p class="lead">Escolha uma experiência que combine com seu dia.</p></header>
+ <div class="explore-fast"><a class="cta" href="#/agora">Encontrar uma brincadeira →</a><a class="cta ghost" href="#/categoria/aventuras">Aventuras</a><a class="cta ghost" href="#/categoria/historias">Histórias</a></div>
+ <section class="search-panel card"><h2>Buscar atividades</h2><label for="busca">Nome, material ou tema</label><input id="busca" type="search" placeholder="Ex.: robô, vulcão, almofada…" value="${esc(filtros.q)}" autocomplete="off">
+ <details class="filter-details" ${active?'open':''}><summary>Filtros <span id="filter-count">${active?active+' ativos':'Escolher'}</span></summary><div class="filtros">
  ${sel('cat','Categoria',CATEGORIAS.filter(c=>!['aventuras','historias'].includes(c.id)).map(c=>[c.id,c.nome]))}
  ${sel('idade','Idade da criança',[6,7,8,9,10].map(a=>[a,a+' anos']))}
- ${sel('tempo','Tempo que tenho',[[10,'Até 10 min'],[15,'Até 15 min'],[20,'Até 20 min'],[45,'Até 45 min']])}
+ ${sel('tempo','Tempo que tenho',[[10,'Até 10 min'],[15,'Até 15 min'],[20,'Até 20 min'],[45,'Até 45 min'],[60,'Até 60 min']])}
  ${sel('material','Material',[['sem-material','Sem material'],['casa','Coisas de casa'],['sucata','Sucata e papelão'],['cozinha','Cozinha']])}
  ${sel('local','Onde',[['dentro','Dentro de casa'],['fora','Fora de casa']])}
  ${sel('energia','Energia',[['gastar','Gastar energia'],['acalmar','Acalmar'],['neutra','Neutro']])}
- </div>
- <p class="small" id="resultado">${lista.length} ${lista.length===1?'atividade encontrada':'atividades encontradas'}</p>
- <div style="display:grid;gap:14px" id="listaAtividades">${lista.map(cardMissao).join('')||'<div class="card"><p>Nada com esses filtros. Tire um filtro e tente de novo.</p></div>'}</div>
- <p><button class="cta ghost" data-action="limpar-filtros">Limpar busca e filtros</button></p>`;
+ </div><button class="cta ghost mini" data-action="limpar-filtros">Limpar busca e filtros</button></details></section>
+ <div class="category-links" aria-label="Categorias de atividades">${CATEGORIAS.filter(c=>!['aventuras','historias'].includes(c.id)).map(c=>`<a href="#/categoria/${c.id}">${esc(c.nome)}</a>`).join('')}</div>
+ ${S.progress.favorites.length?`<h2>Favoritos</h2><div class="catalog-grid">${TODAS.filter(m=>S.progress.favorites.includes(m.id)).map(cardMissao).join('')}</div>`:''}
+ <h2 class="catalog-heading">Atividades</h2><p class="small" id="resultado" role="status">${lista.length} ${lista.length===1?'atividade encontrada':'atividades encontradas'}</p>
+ <div class="catalog-grid" id="listaAtividades">${lista.map(cardMissao).join('')||'<div class="card"><p>Nada com esses filtros. Tire um filtro e tente de novo.</p><button class="cta ghost mini" data-action="limpar-filtros">Limpar filtros</button></div>'}</div>`;
 }
 function viewCategoria(id){
  const c=CATEGORIAS.find(x=>x.id===id)||CATEGORIAS[0];
- if(id==='aventuras')return `<a class="back" href="#/explorar">← Explorar</a><h1>🗺️ Aventuras</h1>
-  <div style="display:grid;gap:14px">${cardAventura('aventura')}${cardAventura('aventura2')}</div>`;
- if(id==='historias')return `<a class="back" href="#/explorar">← Explorar</a><h1>📖 Histórias</h1>
-  <p class="lead">7 histórias completas, com pausas e perguntas prontas. Você só lê.</p>
-  <div style="display:grid;gap:14px">${HISTORIAS.map(cardHistoria).join('')}</div>`;
+ if(id==='aventuras')return `<a class="back" href="#/explorar">← Explorar</a><header class="page-head"><h1>Grandes aventuras</h1><p class="lead">Monte uma rota de acordo com sua casa. Lume acompanha cada pista.</p></header><div class="catalog-grid adventures-grid">${cardAventura('aventura')}${cardAventura('aventura2')}</div><a class="card tool-tile" href="#/desafios"><img src="assets/aventuras/certificado.webp" alt=""><div><h3>Desafios com Lume</h3><p>16 cartões para brincar a qualquer hora</p></div><span aria-hidden="true">→</span></a>`;
+ if(id==='historias')return `<a class="back" href="#/explorar">← Explorar</a><header class="page-head"><h1>Biblioteca de histórias</h1><p class="lead">7 histórias completas, com pausas e perguntas prontas. Escolha a próxima leitura.</p></header><div class="catalog-grid story-library">${HISTORIAS.map(cardHistoria).join('')}</div>`;
  const lista=TODAS.filter(m=>m.cat===id);
- return `<a class="back" href="#/explorar">← Explorar</a><h1>${c.icon} ${c.nome}</h1><p class="lead">${c.desc} · ${lista.length} ${lista.length===1?'atividade':'atividades'}</p>
- <div style="display:grid;gap:14px">${lista.map(cardMissao).join('')}</div>`;
+ return `<a class="back" href="#/explorar">← Explorar</a><header class="page-head"><h1>${esc(c.nome)}</h1><p class="lead">${esc(c.desc)} · ${lista.length} ${lista.length===1?'atividade':'atividades'}</p></header><div class="catalog-grid">${lista.map(cardMissao).join('')}</div>`;
 }
 function extraHTML(m){
  if(!m.extra)return '';
@@ -403,42 +399,35 @@ function viewMissao(id){
  const carimbo=CARIMBOS.find(c=>c.id===m.id);
  const detail=MISSION_DETAIL[m.id],items=detail[0],checked=S.progress.materialChecks[m.id]||[];
  const [_,prep,learning,sub,adult]=detail;
+ const step=Math.max(0,Math.min(m.passos.length-1,Number(S.progress.missionSteps[m.id])||0));
  const adultLabel={junto:'Adulto participa',preparo:'Adulto prepara e acompanha',supervisão:'Supervisão próxima'}[adult];
 
 
  return `<a class="back" href="#/explorar">← Explorar</a>
- <section class="hero mission-visual">${activityArt(m,false)}${hasArt(m)?'':'<p class="small image-note">Ilustração temática da categoria</p>'}</section>
- <h1>${esc(m.titulo)}</h1>${chips(m)}<div class="row"><button class="cta ghost mini" data-action="favorite" data-id="${m.id}">${S.progress.favorites.includes(m.id)?'♥ Salvo':'♡ Favoritar'}</button><button class="cta ghost mini" data-action="print-mission" data-id="${m.id}">Imprimir ficha</button></div>
- <div class="activity-facts"><div><strong>${prep} min</strong><span>preparo estimado</span></div><div><strong>${m.min} min</strong><span>atividade estimada</span></div><div><strong>${esc(adultLabel)}</strong><span>participação</span></div></div><div class="card"><h3>O que vamos descobrir</h3><p>${esc(m.objetivo)}</p><p><strong>Habilidades exploradas:</strong> ${esc(learning)}.</p></div><div class="safety-first"><strong>Antes de começar</strong>${activityDetailArt(m.id,"safety")}<p>${esc(m.seguranca)}</p></div>
+ <div class="mission-intro"><section class="hero mission-visual">${activityArt(m,false)}${hasArt(m)?'':'<p class="small image-note">Ilustração temática da categoria</p>'}</section>
+ <div class="mission-intro-copy"><h1>${esc(m.titulo)}</h1>${chips(m)}<p class="lead">${esc(m.objetivo)}</p><div class="row"><button class="cta ghost mini" data-action="favorite" data-id="${m.id}">${S.progress.favorites.includes(m.id)?'♥ Salvo':'♡ Favoritar'}</button><button class="cta ghost mini" data-action="print-mission" data-id="${m.id}">Imprimir ficha</button></div><button class="cta mission-start" data-action="jump-section" data-target="mission-prep">${step>0?'Rever preparo':'Preparar a atividade'} →</button>${step>0?'<button class="cta ghost mini" data-action="jump-section" data-target="mission-guide">Retomar etapa '+(step+1)+' </button>':''}</div></div>
+ <nav class="section-nav" aria-label="Etapas da atividade"><button data-action="jump-section" data-target="mission-prep">Preparar</button><button data-action="jump-section" data-target="mission-guide">Brincar</button><button data-action="jump-section" data-target="mission-extras">Dicas e fichas</button></nav>
+ <section id="mission-prep" class="guided-section"><h2>Prepare o momento</h2><div class="activity-facts"><div><strong>${prep} min</strong><span>preparo estimado</span></div><div><strong>${m.min} min</strong><span>atividade estimada</span></div><div><strong>${esc(adultLabel)}</strong><span>participação</span></div></div><div class="card learning-card"><h3>O que vamos descobrir</h3><p><strong>Habilidades exploradas:</strong> ${esc(learning)}.</p></div><div class="safety-first"><strong>Antes de começar</strong>${activityDetailArt(m.id,"safety")}<p>${esc(m.seguranca)}</p></div>
  <div class="card" style="margin-top:12px"><h3>Materiais</h3>${activityDetailArt(m.id,"materials")}<p>${esc(m.materiais)}</p>${items.length?`<p class="small" id="material-status" role="status">${items.filter((_,i)=>checked.includes(i)).length} de ${items.length} materiais conferidos. Marque os que separou.</p><div class="material-list">${items.map((item,i)=>`<label><input type="checkbox" data-material-id="${m.id}" data-index="${i}" ${checked.includes(i)?'checked':''}>${esc(item)}</label>`).join('')}</div>`:'<p>Nenhum material obrigatório.</p>'}<p><strong>Se faltar algo:</strong> ${esc(sub)}</p></div>
- <h2>Fale assim para começar</h2><div class="fala">“${esc(comNome(m.fala))}”</div>
- <h2>Como conduzir</h2><div class="card guided" id="mission-guide"><div class="guide-header">${activityArt(m,false)}<div><span class="eyebrow">Guia do adulto</span><h3>${esc(m.titulo)}</h3></div></div><p class="small">Etapa ${(S.progress.missionSteps[m.id]||0)+1} de ${m.passos.length}</p><div class="progress"><i style="width:${((S.progress.missionSteps[m.id]||0)+1)/m.passos.length*100}%"></i></div>${stepArt(m.id,S.progress.missionSteps[m.id]||0)}<p class="guide-text">${esc(comNome(m.passos[S.progress.missionSteps[m.id]||0]))}</p><div class="row"><button class="cta ghost mini" data-action="mission-step" data-id="${m.id}" data-delta="-1" ${!(S.progress.missionSteps[m.id]||0)?'disabled':''}>Anterior</button><button class="cta mini" data-action="mission-step" data-id="${m.id}" data-delta="1" ${(S.progress.missionSteps[m.id]||0)>=m.passos.length-1?'disabled':''}>Próxima etapa</button></div><details><summary>Ver todas as etapas</summary><ol class="steps">${m.passos.map((p,i)=>`<li class="illustrated-step">${stepArt(m.id,i,true)}<div>${esc(comNome(p))}</div></li>`).join('')}</ol></details></div>
+ <h2>Fale assim para começar</h2><div class="fala">“${esc(comNome(m.fala))}”</div><button class="cta" data-action="jump-section" data-target="mission-guide">${step>0?'Retomar etapa '+(step+1):'Vamos brincar'} →</button></section>
+ <section class="guided-section" id="mission-guide"><div class="section-head"><h2>Como conduzir</h2><span class="step-counter">Etapa ${step+1} de ${m.passos.length}</span></div><div class="card guided"><div class="progress" role="progressbar" aria-label="Etapas da atividade" aria-valuenow="${step+1}" aria-valuemin="0" aria-valuemax="${m.passos.length}"><i style="width:${(step+1)/m.passos.length*100}%"></i></div><div class="guided-spread">${stepArt(m.id,step)}<div class="guide-content"><p class="guide-text">${esc(comNome(m.passos[step]))}</p><div class="row guide-controls"><button class="cta ghost mini" data-action="mission-step" data-id="${m.id}" data-delta="-1" ${step===0?'disabled':''}>← Anterior</button>${step===m.passos.length-1?`<button class="cta mini" data-action="jump-section" data-target="mission-extras">Encerrar →</button>`:`<button class="cta mini" data-action="mission-step" data-id="${m.id}" data-delta="1">Próxima etapa →</button>`}</div></div></div><details class="all-steps"><summary>Ver todas as etapas</summary><ol class="steps">${m.passos.map((p,i)=>`<li class="illustrated-step">${stepArt(m.id,i,true)}<div>${esc(comNome(p))}</div></li>`).join('')}</ol></details></div></section>
+ <section id="mission-extras" class="guided-section">
  ${extraHTML(m)}
  <h2>Se travar</h2><div class="card"><p>${esc(comNome(m.dica))}</p></div>
- <h2>Segurança</h2><div class="card"><p>🛡️ ${esc(m.seguranca)}</p><p><strong>Variação:</strong> ${esc(m.variacao)}</p></div>
+ <h2>Segurança</h2><div class="card"><p>${esc(m.seguranca)}</p><p><strong>Variação:</strong> ${esc(m.variacao)}</p></div>
  ${m.imprimivel?`<h2>Folha para imprimir</h2><div class="card"><p class="worksheet-text">${esc(comNome(m.imprimivel))}</p><p><button class="cta ghost mini" data-action="print-mission" data-id="${m.id}">Imprimir somente esta ficha</button></p></div>`:''}
  <h2>Para encerrar</h2><div class="fala">${esc(comNome(m.fim))}</div>
- <button class="cta" data-action="carimbar" data-id="${m.id}">${feita(m.id)?'★ Carimbo já conquistado':'🎖 Carimbar passaporte'}${carimbo?' · '+esc(carimbo.nome):''}</button>`;
+ <button class="cta" data-action="carimbar" data-id="${m.id}">${feita(m.id)?'★ Carimbo já conquistado':'Carimbar passaporte'}${carimbo?' · '+esc(carimbo.nome):''}</button></section>`;
 }
 function viewHistoria(id){
  const h=HISTORIAS.find(x=>x.id===id)||HISTORIAS[0];
  if(storyId!==h.id){storyId=h.id;storyIdx=S.progress.storyPositions[h.id]||0}
- const total=h.partes.length;storyIdx=Math.min(storyIdx,total-1);const parte=h.partes[Math.min(storyIdx,total-1)];
- const fim=storyIdx>=total-1;
- return `<a class="back" href="#/categoria/historias">← Histórias</a>
- <section class="hero story-hero">${storyVisual(h,storyIdx)}</section>
- <div class="eyebrow" style="margin-top:14px">História pronta · ${esc(h.tema)} · você só lê</div>
- <h1>${esc(h.titulo)}</h1>
- <p class="small">Parte ${Math.min(storyIdx+1,total)} de ${total}</p>
- <div class="progress" aria-hidden="true"><i style="width:${((storyIdx+1)/total)*100}%"></i></div>
- <div class="story" style="margin-top:16px">${typeof parte==='string'?`<p>${esc(comNome(parte))}</p>`:`<div class="pause">⏸️ <strong>Pausa:</strong> ${esc(comNome(parte.pausa))}</div>`}
- ${fim?'<p style="text-align:center;font-size:28px">⭐ fim ⭐</p>':''}</div>
- <div class="row" style="margin-top:16px">
- <button class="cta ghost" data-action="story-prev" ${storyIdx===0?'disabled':''}>← Anterior</button>
- ${fim?`<button class="cta" data-action="story-restart">Ler de novo</button>`:`<button class="cta" data-action="story-next">Continuar →</button>`}
- </div>
- ${fim?`<p><button class="cta secondary" data-action="story-done" data-id="${h.id}">★ Marcar como lida juntinhos</button></p>
- <p><a class="cta ghost" href="#/categoria/historias">Escolher outra história</a></p>`:''}`;
+ const total=h.partes.length;storyIdx=Math.max(0,Math.min(storyIdx,total-1));const parte=h.partes[storyIdx];
+ const fim=storyIdx>=total-1,large=!!S.profile.largeReading;
+ return `<a class="back" href="#/categoria/historias">← Biblioteca</a><header class="reader-head"><div><p class="eyebrow">${esc(h.tema)} · ${h.min} min</p><h1>${esc(h.titulo)}</h1></div><button class="text-size" data-action="story-size" aria-pressed="${large}" aria-label="Alternar texto maior">Aa ${large?'−':'+'}</button></header>
+ <div class="reader-progress"><span>Parte ${storyIdx+1} de ${total}</span><div class="progress" role="progressbar" aria-label="Progresso da leitura" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${storyIdx+1}"><i style="width:${(storyIdx+1)/total*100}%"></i></div></div>
+ <div class="reader-spread"><section class="hero story-hero">${storyVisual(h,storyIdx)}</section><div class="reader-content"><div class="story ${large?'large-reading':''}" aria-live="polite">${typeof parte==='string'?`<p>${esc(comNome(parte))}</p>`:`<div class="pause"><strong>Pausa para conversar</strong><p>${esc(comNome(parte.pausa))}</p></div>`}${fim?'<p class="reader-end">Fim</p>':''}</div>
+ <div class="row reader-controls"><button class="cta ghost" data-action="story-prev" ${storyIdx===0?'disabled':''}>← Anterior</button>${fim?`<button class="cta" data-action="story-done" data-id="${h.id}">Concluir leitura</button>`:`<button class="cta" data-action="story-next">Continuar →</button>`}</div>${fim?`<div class="row"><button class="cta ghost mini" data-action="story-restart">Ler de novo</button><a class="cta ghost mini" href="#/categoria/historias">Outra história</a></div>`:''}</div></div>`;
 }
 function viewAventura(id){
  const a=AVS[id],d=a.dados,st=S.progress[a.status];
@@ -446,41 +435,37 @@ function viewAventura(id){
  if(st==='playing'){
   const list=pistas(id),total=list.length,i=Math.min(S.progress[a.step],total-1);const p=list[i];
   return `<a class="back" href="#/inicio">← Pausar e voltar</a>
-  <div class="eyebrow">${esc(d.titulo)}</div><h1>Pista ${i+1} de ${total}</h1>
+  <header class="page-head game-heading"><p class="eyebrow">${esc(d.titulo)}</p><h1>Pista ${i+1} de ${total}</h1></header>
   <div class="progress"><i style="width:${((i+1)/total)*100}%"></i></div>
-  <div class="card"><p>${esc(comNome(p.entrega))}</p></div>
-  <figure class="adventure-illustration">${adventureVisual(p)}</figure>
-  <div class="pista">“${esc(comNome(p.texto))}”${challengeColors(p)}</div>
+  <p class="small guardian-instruction">${esc(comNome(p.entrega))}</p><div class="game-spread"><figure class="adventure-illustration">${adventureVisual(p)}</figure><div class="game-copy"><div class="pista">“${esc(comNome(p.texto))}”${challengeColors(p)}</div>
   ${p.extra?`<div class="card"><p>${esc(comNome(p.extra))}</p></div>`:''}
-  <div id="dicas"></div><div id="resposta"></div>
-  <p><button class="cta ghost" data-action="dica" data-av="${id}" data-i="${i}">💡 Preciso de uma dica</button></p>
-  <p><button class="cta ghost" data-action="resposta" data-av="${id}" data-i="${i}">🔒 Ver resposta (só adulto)</button></p>
+  <div class="help-actions"><button class="cta ghost mini" data-action="dica" data-av="${id}" data-i="${i}">Preciso de uma dica</button><button class="cta ghost mini" data-action="resposta" data-av="${id}" data-i="${i}">Resposta só do adulto</button></div><div id="dicas" aria-live="polite"></div><div id="resposta" aria-live="polite"></div>
   ${p.fala?`<div class="fala">Fale assim: “${esc(comNome(p.fala))}”</div>`:''}
-  <button class="cta" data-action="achou" data-av="${id}">${i<total-1?'Conseguiu! Próxima pista →':'Abriu o baú! 🎉'}</button>`;
+  <button class="cta" data-action="achou" data-av="${id}">${i<total-1?'Conseguiu! Próxima pista →':'Abriu o baú!'}</button></div></div>`;
  }
  const p=S.profile;
  return `<a class="back" href="#/inicio">← Voltar</a>
- <section class="hero"><img src="${a.img}" alt="Ilustração de ${esc(d.titulo)}">
+ <section class="hero adventure-intro"><img src="${a.img}" alt="Ilustração de ${esc(d.titulo)}">
  <div class="hero-body"><span class="badge">3, 6 ou 8 pistas · 20 a 60 min estimados</span>
  <h1>${esc(d.titulo)}</h1><p class="lead">${esc(id==='aventura2'?'Lume deixou um mapa de portas imaginárias. Cada desafio abre uma parte do mapa. As portas são de faz de conta; não abra portas ou janelas reais.':comNome(d.abertura))}</p></div></section>
- <h2>Personalize para a sua casa</h2>
+ <nav class="adventure-stages" aria-label="Etapas da aventura"><span class="${st==='preparing'?'':'current'}">1. Personalizar</span><span class="${st==='preparing'?'current':''}">2. Preparar</span><span>3. Brincar</span></nav><details class="card adventure-config" ${st==='preparing'&&activePlan(id)?'':'open'}><summary>${st==='preparing'?'Alterar opções da aventura':'Personalize para a sua casa'}</summary>
  <form id="perfil" data-av="${id}">
  <label for="nome">Nome da criança (opcional)</label>
  <input id="nome" maxlength="40" value="${esc(p.childName)}" placeholder="Ex.: Miguel" autocomplete="off">
- <label for="idade">Idade</label>
+ <div class="form-columns"><div><label for="idade">Idade</label>
  <select id="idade">${[6,7,8,9,10].map(x=>`<option ${p.age===x?'selected':''}>${x}</option>`).join('')}</select>
- <label for="tempo">Tempo da aventura</label>
+ </div><div><label for="tempo">Tempo da aventura</label>
  <select id="tempo"><option value="20" ${p.minutes===20?'selected':''}>20 min · Rapidinha</option>
  <option value="45" ${p.minutes===45?'selected':''}>45 min · Completa</option>
  <option value="60" ${p.minutes===60?'selected':''}>60 min · Sem pressa</option></select>
- <label>O que você tem em casa</label>
+ </div></div><fieldset><legend>O que você tem em casa</legend>
  <div class="checks">${['Papel e lápis','Almofadas','Copos','Caixa de papelão','Lanterna','Fita adesiva','Bolinha'].map(m=>
   `<label><input type="checkbox" name="material" value="${m}" ${p.materials.includes(m)?'checked':''}>${m}</label>`).join('')}</div>
- <label>Quais lugares seguros estão disponíveis?</label>
+ </fieldset><fieldset><legend>Quais lugares seguros estão disponíveis?</legend>
  <div class="checks">${LOCAIS.map(l=>l[0]).map(m=>
   `<label><input type="checkbox" name="hideout" value="${esc(m)}" ${p.hideouts.includes(m)?'checked':''}>${esc(m)}</label>`).join('')}</div>
  <p class="small">Marque apenas locais ao alcance da criança, sem subir ou abrir portas. Na aventura da Lume, as portas são imaginárias. Se marcar poucos ou nenhum, completamos a rota com desafios ao lado do adulto.</p>
- <button class="cta" type="submit">Montar minha aventura →</button></form>
+ </fieldset><button class="cta" type="submit">Montar minha aventura →</button></form></details>
  <div id="preparo">${st==='preparing'&&activePlan(id)?preparoHTML(id):''}</div>`;
 }
 function preparoHTML(id){
@@ -495,7 +480,7 @@ function viewCertificado(id){
  if(!earned(id))return `<a class="back" href="#/passaporte">← Passaporte</a><h1>Seu certificado espera por você</h1><p class="lead">Concluam a aventura para celebrar esta conquista.</p><a class="cta" href="#/${a.stamp}">Ir à aventura</a>`;
  const data=dateLabel(id);
  return `<div class="eyebrow" style="text-align:center">${esc(d.titulo)} · concluída</div>
- <h1 style="text-align:center">Parabéns, ${esc(nome())}! 🎉</h1>
+ <h1 style="text-align:center">Parabéns, ${esc(nome())}!</h1>
  <div class="cert"><img class="certificate-art" src="${CERTIFICATE_ART}" alt="Lume e a exploradora celebram a conquista">
  <div class="eyebrow">Certificado oficial</div><h2 style="margin:8px 0">${esc(comNome(a.certTitulo))}</h2>
  ${/^Certificamos/.test(a.certTexto)?`<div class="name">${esc(nome())}</div><p>${esc(comNome(a.certTexto).replace('Certificamos que '+nome(),'').trim().replace(/\s*Data:.*$/,''))}</p>`:`<p>Este certificado prova que</p><div class="name">${esc(nome())}</div><p>${esc(comNome(a.certTexto))}</p>`}
@@ -521,22 +506,13 @@ function certificatePrint(id){if(!earned(id))return '';const v=AVS[id];return `<
 
 function viewPais(){
  const n=S.progress.stamps.length;
- const estado=id=>({not_started:'ainda não começou',preparing:'em preparo',playing:`em andamento · pista ${Math.min(S.progress[AVS[id].step]+1,pistas(id).length)} de ${pistas(id).length}`,finished:'concluída ★'}[S.progress[AVS[id].status]]);
- return `<h1>Área dos pais</h1><p class="lead">Você conduz, a criança brinca longe da tela. Progresso: <strong>${n} de ${TOTAL_CARIMBOS} carimbos</strong> · ${S.progress.storiesRead.length} de ${HISTORIAS.length} histórias lidas.</p>
- <div class="grid">
- <a class="card" href="#/aventura"><div class="icon">🗺️</div><h3>A Chave da Estrela Perdida</h3><p>${estado('aventura')}</p></a>
- <a class="card" href="#/aventura2"><div class="icon">🚪</div><h3>O Mapa das Sete Portas</h3><p>${estado('aventura2')}</p></a>
- <a class="card" href="#/imprimir"><div class="icon">🖨️</div><h3>Imprimir folhas</h3><p>Pistas, mapas, passaporte e certificados</p></a>
- <a class="card" href="#/desafios"><div class="icon">★</div><h3>Banco de desafios com Lume</h3><p>16 cartões ilustrados por idade</p></a><a class="card" href="guia.html"><div class="icon">📕</div><h3>Guia dos Pais V3.1</h3><p>251 páginas · edição consolidada ilustrada</p></a>
- <a class="card" href="#/passaporte"><div class="icon">🎖️</div><h3>Passaporte</h3><p>Carimbos e certificados</p></a>
- <a class="card" href="#/explorar"><div class="icon">🧭</div><h3>Buscar atividades</h3><p>Idade, tempo, material e energia</p></a></div>
- ${['aventura','aventura2'].map(id=>`<h2>Respostas · ${esc(AVS[id].dados.titulo)} (só adulto)</h2>
- <div class="secret">${activePlan(id)?'':'<p>Roteiro de exemplo. Personalize a aventura para obter suas respostas.</p>'}${pistas(id).map((p,i)=>`<p><strong>Pista ${i+1} · ${esc(p.titulo)}:</strong> ${esc(comNome(p.resposta))}</p>`).join('')}</div>`).join('')}
- <h2>Como funciona</h2><div class="card">
- <p>1. Escolha aventura, história ou atividade. 2. Siga um passo de cada vez. 3. Use as dicas só se a criança travar. 4. No final, carimbe o passaporte.</p>
- <p>Não imprima o guia inteiro: só as folhas da criança. Sem impressora, copie cada pista à mão num papel dobrado.</p>
- <p class="small">O progresso fica salvo neste aparelho, no navegador. Sem conta, sem senha.</p></div>
- <h2>Recomeçar</h2><div id="resetArea"><button class="cta ghost" data-action="reset1">Recomeçar do zero</button></div>`;
+ const estado=id=>({not_started:'Ainda não começou',preparing:'Em preparo',playing:`Em andamento · pista ${Math.min(S.progress[AVS[id].step]+1,pistas(id).length)} de ${pistas(id).length}`,finished:'Concluída'}[S.progress[AVS[id].status]]||'Ainda não começou');
+ return `<header class="page-head"><h1>Área dos pais</h1><p class="lead">Tudo o que você precisa para conduzir a brincadeira, imprimir e acompanhar as conquistas.</p></header>
+ <a class="parent-guide card" href="guia.html"><img src="assets/casa.webp" alt="Família explorando a casa"><div><p class="eyebrow">Guia dos Pais V3.1</p><h2>O guia completo</h2><p>251 páginas · histórias, atividades e cartões ilustrados</p><span class="text-link">Abrir guia →</span></div></a>
+ <div class="parent-tools"><a class="card tool-tile" href="#/imprimir"><div class="tool-symbol" aria-hidden="true">▤</div><div><h3>Imprimir folhas</h3><p>Pistas, mapas, fichas e certificados</p></div><span aria-hidden="true">→</span></a><a class="card tool-tile" href="#/desafios"><img src="assets/aventuras/certificado.webp" alt=""><div><h3>Desafios com Lume</h3><p>16 cartões por faixa etária</p></div><span aria-hidden="true">→</span></a><a class="card tool-tile" href="#/passaporte"><div class="tool-symbol" aria-hidden="true">✦</div><div><h3>Passaporte</h3><p>${n} de ${TOTAL_CARIMBOS} carimbos · ${S.progress.storiesRead.length} de ${HISTORIAS.length} histórias lidas</p></div><span aria-hidden="true">→</span></a><a class="card tool-tile" href="#/explorar"><div class="tool-symbol" aria-hidden="true">⌕</div><div><h3>Buscar atividades</h3><p>Por idade, tempo, material e energia</p></div><span aria-hidden="true">→</span></a></div>
+ <h2>Preparar aventuras</h2><div class="parent-tools">${Object.entries(AVS).map(([id,v])=>`<a class="card tool-tile" href="#/${id}"><img src="${v.img}" alt=""><div><h3>${esc(v.dados.titulo)}</h3><p>${estado(id)}</p></div><span aria-hidden="true">→</span></a>`).join('')}</div>
+ <h2>Respostas reservadas ao adulto</h2>${['aventura','aventura2'].map(id=>`<details class="card adult-answers"><summary>${esc(AVS[id].dados.titulo)}</summary><div class="secret">${activePlan(id)?'':'<p>Roteiro de exemplo. Personalize a aventura para obter suas respostas.</p>'}${pistas(id).map((p,i)=>`<p><strong>Pista ${i+1} · ${esc(p.titulo)}:</strong> ${esc(comNome(p.resposta))}</p>`).join('')}</div></details>`).join('')}
+ <h2>Como funciona</h2><div class="card"><ol class="adult-how"><li>Escolha aventura, história ou atividade.</li><li>Siga um passo de cada vez.</li><li>Use as dicas só se a criança travar.</li><li>No final, carimbe o passaporte.</li></ol><p>Não imprima o guia inteiro: só as folhas da criança. Sem impressora, copie cada pista à mão num papel dobrado.</p><p class="small">O progresso fica salvo neste aparelho, no navegador. Sem conta, sem senha.</p></div><details class="card reset-details"><summary>Gerenciar progresso</summary><div id="resetArea"><button class="cta ghost" data-action="reset1">Recomeçar do zero</button></div></details>`;
 }
 function adventureClues(id){const v=AVS[id];return `<section class="print-sheet"><header class="print-brand"><div><p>Aventura em Casa</p><h2>${esc(v.dados.titulo)}</h2><p>Cartões de pistas para recortar. ${activePlan(id)?'Roteiro personalizado.':'Roteiro de exemplo: prepare os locais ou crie sua própria rota antes de jogar.'}</p></div></header><div class="clue-grid">${pistas(id).map((p,i)=>`<div class="clue treasure-clue">${adventureVisual(p)}<span class="clue-number">${i+1}</span><strong>Pista ${i+1}</strong><p>${esc(comNome(p.texto))}</p>${challengeColors(p)}<small>Recorte na linha pontilhada.</small></div>`).join('')}</div></section>`}
 function adventureMap(id){const v=AVS[id];return `<section class="print-sheet"><header class="print-brand"><img src="${v.img}" alt=""><div><p>Aventura em Casa</p><h2>Meu mapa de explorador</h2><p>${esc(v.dados.titulo)} · ${esc(nome())}${activePlan(id)?'':' · Roteiro de exemplo'}</p></div></header><p>Desenhe os lugares que você encontrou, trace seu caminho e marque o tesouro com um X.</p><div class="map-drawing"><span>★</span><span>✦</span><span>✦</span><span>Desenhe aqui o caminho da sua aventura</span></div><h3>Meu registro de pistas</h3><div class="map-checks">${pistas(id).map((p,i)=>`<span>☐ Pista ${i+1}</span>`).join('')}</div><p>O que mais gostei: __________________________________________________</p></section>`}
@@ -555,7 +531,7 @@ function render(manterScroll){
  else if(rota==='agora'){html=viewAgora();nav='explorar'}
  else if(rota==='atalho'){html=viewAtalho(param);nav='explorar'}
  else if(rota==='explorar')html=viewExplorar();
- else if(rota==='categoria'){html=viewCategoria(param);nav='explorar'}
+ else if(rota==='categoria'){html=viewCategoria(param);nav=param==='historias'?'historia':'explorar'}
  else if(rota==='missao'){html=viewMissao(param);nav='explorar'}
  else if(rota==='historia'){html=viewHistoria(param);nav='historia'}
  else if(rota==='aventura'||rota==='aventura2'){html=viewAventura(rota);nav='inicio'}
@@ -577,8 +553,8 @@ function render(manterScroll){
   S.profile.materials=[...form.querySelectorAll('[name=material]:checked')].map(x=>x.value);
   S.profile.hideouts=[...form.querySelectorAll('[name=hideout]:checked')].map(x=>x.value);
   S.progress.plans[id]=makePlan(id,S.profile);S.progress[AVS[id].status]='preparing';S.progress[AVS[id].step]=0;
-  save();$('#preparo').innerHTML=preparoHTML(id);
-  $('#preparo').scrollIntoView({behavior:'smooth'});toast('Personalização salva neste aparelho ★')});
+  save();render(true);
+  $('#preparo').scrollIntoView({behavior:'smooth',block:'start'});toast('Personalização salva neste aparelho ★')});
  const qform=$('#quick');if(qform)qform.addEventListener('submit',e=>{e.preventDefault();quick={age:+$('#qage').value,minutes:+$('#qtime').value,local:$('#qloc').value,materials:$('#qmat').value};$('#quick-result').innerHTML=quickResults();$('#quick-result').scrollIntoView({behavior:'smooth',block:'start'});});
  const busca=$('#busca');
  if(busca)busca.addEventListener('input',()=>{filtros.q=busca.value;atualizarLista()});
@@ -589,7 +565,7 @@ function printOnly(html){if(!html)return;document.getElementById('print-only')?.
 function atualizarLista(){
  const lista=aplicarFiltros();const box=$('#listaAtividades');if(!box)return;
  box.innerHTML=lista.map(cardMissao).join('')||'<div class="card"><p>Nada com esses filtros. Tire um filtro e tente de novo.</p></div>';
- $('#resultado').textContent=`${lista.length} ${lista.length===1?'atividade encontrada':'atividades encontradas'}`;
+ $('#resultado').textContent=`${lista.length} ${lista.length===1?'atividade encontrada':'atividades encontradas'}`;const count=$('#filter-count');if(count){const n=Object.values(filtros).filter(Boolean).length;count.textContent=n?n+' ativos':'Escolher';}
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-action]');if(!b)return;
@@ -597,6 +573,8 @@ document.addEventListener('click',e=>{
  if(a==='carimbar'){if(!missao(b.dataset.id))return;carimbar(b.dataset.id);toast('Carimbo conquistado! 🎖');location.hash='#/passaporte'}
  if(a==='quick-adventure'){const id='aventura';if(!['playing','preparing'].includes(S.progress[AVS[id].status])){S.profile.age=quick.age;S.profile.minutes=quick.minutes>=60?60:quick.minutes>=45?45:20;S.profile.materials=quick.materials==='paper'?['Papel e lápis']:[];S.profile.hideouts=[];save()}location.hash='#/aventura'}
  if(a==='limpar-filtros'){filtros={q:'',idade:'',tempo:'',material:'',local:'',energia:'',cat:''};render(true)}
+ if(a==='jump-section'){const target=document.getElementById(b.dataset.target);if(target){target.scrollIntoView({behavior:'smooth',block:'start'});target.setAttribute('tabindex','-1');target.focus({preventScroll:true});}}
+ if(a==='story-size'){S.profile.largeReading=!S.profile.largeReading;save();render(true);document.querySelector('[data-action=story-size]')?.focus();}
  if(a==='story-next'){S.progress.lastExperience={type:'story',id:storyId};storyIdx++;S.progress.storyPositions[storyId]=storyIdx;save();render()}
  if(a==='story-prev'){S.progress.lastExperience={type:'story',id:storyId};storyIdx=Math.max(0,storyIdx-1);S.progress.storyPositions[storyId]=storyIdx;save();render()}
  if(a==='story-restart'){S.progress.lastExperience={type:'story',id:storyId};storyIdx=0;S.progress.storyPositions[storyId]=0;save();render()}
@@ -620,7 +598,7 @@ document.addEventListener('click',e=>{
  if(a==='print-cert'&&AVS[av]&&earned(av))printOnly(certificatePrint(av));
  if(a==='print-mission'&&missao(b.dataset.id))printOnly(missionPrint(b.dataset.id));
  if(a==='favorite'){const id=b.dataset.id;S.progress.favorites=S.progress.favorites.includes(id)?S.progress.favorites.filter(x=>x!==id):[...S.progress.favorites,id];save();render(true);}
- if(a==='mission-step'){const id=b.dataset.id,m=missao(id);if(!m)return;S.progress.lastExperience={type:'mission',id};S.progress.missionSteps[id]=Math.max(0,Math.min(m.passos.length-1,(S.progress.missionSteps[id]||0)+Number(b.dataset.delta)));save();render(true);$('#mission-guide')?.scrollIntoView({block:'nearest'});}
+ if(a==='mission-step'){const id=b.dataset.id,m=missao(id);if(!m)return;S.progress.lastExperience={type:'mission',id};S.progress.missionSteps[id]=Math.max(0,Math.min(m.passos.length-1,(S.progress.missionSteps[id]||0)+Number(b.dataset.delta)));save();render(true);$('#mission-guide')?.scrollIntoView({block:'start'});}
  if(a==='reset1'){$('#resetArea').innerHTML=`<div class="card"><p><strong>Tem certeza?</strong> Apaga nome, progresso e carimbos deste aparelho.</p>
   <div class="row"><button class="cta ghost" data-action="reset-cancel">Cancelar</button>
   <button class="cta" data-action="reset2">Apagar tudo</button></div></div>`}

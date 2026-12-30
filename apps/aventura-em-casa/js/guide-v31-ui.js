@@ -8,6 +8,9 @@
   for(const item of items){const line=document.createElement('article');line.className='guide-item';const h3=document.createElement('h3');h3.textContent=item.titulo;line.append(h3);const part=PDF31.parts.find(p=>p.id===item.id&&p.type===type);addLink(line,'Abrir no WebApp','./#/'+route+'/'+item.id);addLink(line,'PDF do livreto',part.src,true);section.append(line)}
   lists.append(section);
  }
+ const input=document.getElementById('guide-search'),result=document.getElementById('guide-search-status');
+ const normalize=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ input.addEventListener('input',()=>{const term=normalize(input.value.trim());let count=0;for(const sec of lists.querySelectorAll('section')){let n=0;for(const el of sec.querySelectorAll('.guide-item')){const match=normalize(el.querySelector('h3').textContent).includes(term);el.hidden=!match;if(match)n++;}sec.hidden=!n;count+=n;}result.textContent=term?count+' resultado'+(count===1?'':'s'):'';});
  let worker;
  button.addEventListener('click',()=>{
   if(worker)return;

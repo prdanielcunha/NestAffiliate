@@ -13,6 +13,12 @@ Aplicativo web para os pais conduzirem aventuras, histórias e atividades fora d
 - **Banco de desafios ilustrados**: 16 cartões, 8 por faixa etária, no WebApp e em impressão.
 - Capas, 65 cenas narrativas, 21 pausas e 100 passos com o mesmo recorte das artes do PDF V3.1; ilustrações locais, sem hotlink.
 
+## Experiência editorial premium
+
+- Busca e recomendações locais, catálogo compacto e retomada do progresso.
+- Condução de cada atividade em preparo, brincadeira e encerramento; leitura ilustrada com ajuste de tamanho; respostas de aventuras recolhidas.
+- Testes de regressão: `node tests/logic.cjs` e `node tests/premium.cjs`.
+
 ## Como rodar
 
 Sem build e sem dependências. Abra `index.html` no navegador, ou sirva a pasta:

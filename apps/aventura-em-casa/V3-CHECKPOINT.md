@@ -145,3 +145,11 @@ Sete objetos, cores, posições e toalha mantidos em todas as cenas; teste de co
 - `guia.html` deixa de oferecer o gerador reduzido de 179 páginas ou a V2.9 como download principal. Junta o conteúdo original de 27 livretos e 44 páginas complementares usando pdf-lib local com licenças. Os 32 destinos clicáveis e marcadores são recriados com os mesmos títulos e destinos.
 - Validação local: todos os 251 pares de páginas tiveram igualdade de renderização (0,8x) e texto extraído; 32 links, 32 marcadores, destinos idênticos. Testes das 90 combinações e das 100 etapas aprovados.
 - O arquivo recomposto tem 104.463.117 bytes; não é binariamente idêntico ao original (estrutura PDF diferente), mas mantém as páginas. A entrega comercial e a liberação em produção não foram executadas; a execução no navegador real ainda requer homologação. Nenhum material anterior foi apagado.
+
+## V3.1 — Interface editorial premium e condução guiada
+
+- Estilo responsivo com paleta editorial creme/petróleo/dourado, hierarquia tipográfica, contraste, foco visível e alvos de toque; sem substituir ou distorcer os recortes do PDF.
+- Início com atalhos e retomada, biblioteca compacta por categoria, busca e filtros recolhíveis, recomendação local por idade, tempo, ambiente e materiais, com prioridade para atividades não concluídas.
+- Atividades em três etapas navegáveis: preparo/checklist e segurança, execução com imagem e instruções juntas, encerramento com dicas, variações e ficha. Histórias com progresso, tamanho de leitura ajustável e transições simples; aventura com preparo numerado e respostas recolhidas para o adulto.
+- Área dos pais com acesso direto ao guia de 251 páginas, pesquisa de livretos, impressão, passaporte e desafios. Mantidos os dados e o estado local.
+- Regressão aprovada em `node tests/logic.cjs` e `node tests/premium.cjs`: 90 combinações de planos, 100 etapas, 86 telas de leitura/pausa e 16 cartões. Referência do PDF inalterada. A renderização e o toque reais em navegador/dispositivo precisam de homologação: o executável Chromium não está instalado. Não houve publicação de produção nesta revisão.
